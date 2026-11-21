@@ -107,7 +107,7 @@ describe('transcribe', () => {
 
   it('lỗi mạng (Safari: Load failed) được thử lại và báo đúng loại', async () => {
     const errs = Array.from({ length: 5 }, () => ({ error: new TypeError('Load failed') }));
-    await expect(run(errs, { duration: 300 })).rejects.toMatchObject({ kind: 'network' });
+    await expect(run(errs, { duration: 300, maxAttempts: 5 })).rejects.toMatchObject({ kind: 'network' });
   });
 
   it('đọc retryDelay trong JSON lỗi và báo lý do khi chờ', async () => {
@@ -143,13 +143,13 @@ describe('transcribe', () => {
 
   it('thử lại tối đa rồi báo lỗi quota', async () => {
     const errs = Array.from({ length: 5 }, () => ({ error: apiErr(429) }));
-    await expect(run(errs, { duration: 300 })).rejects.toMatchObject({ kind: 'quota' });
+    await expect(run(errs, { duration: 300, maxAttempts: 5 })).rejects.toMatchObject({ kind: 'quota' });
   });
 });
 
 describe('model dự phòng', () => {
   const opts = { duration: 600, model: 'main', fallbackModel: 'backup' };
-  it('503 hai lần liên tiếp thì chuyển sang model dự phòng và chép tiếp', async () => {
+  it('503 thì chờ rồi luân phiên giữa hai model, chép tiếp từ câu cuối', async () => {
     const models = [];
     const { got, ai } = await run(
       [
@@ -159,9 +159,30 @@ describe('model dự phòng', () => {
       ],
       { ...opts, onProgress: (p) => models.push(p.model) },
     );
-    expect(ai.calls.map((c) => c.model)).toEqual(['main', 'main', 'backup']);
+    expect(ai.calls.map((c) => c.model)).toEqual(['main', 'backup', 'main']);
     expect(got.map((s) => s.orig)).toEqual(['a', 'b']);
-    expect(models.at(-1)).toBe('backup');
+  });
+
+  it('cả hai model cùng quá tải: vẫn kiên nhẫn thử lại, có câu mới thì không tính là thất bại', async () => {
+    const { got } = await run(
+      [
+        { chunks: [t('0:01|0:02|a|a|a\n'), { error: apiErr(503) }] },
+        { chunks: [t('0:03|0:04|b|b|b\n'), { error: apiErr(503) }] },
+        { chunks: [t('0:05|0:06|c|c|c\n'), { error: apiErr(503) }] },
+        { chunks: [t('0:07|0:08|d|d|d\n')] },
+      ],
+      { ...opts, maxAttempts: 2 },
+    );
+    expect(got.map((s) => s.orig)).toEqual(['a', 'b', 'c', 'd']);
+  });
+
+  it('một model hết lượt trong ngày thì chỉ dùng model còn lại', async () => {
+    const day = JSON.stringify({ error: { code: 429, message: 'quotaId: GenerateRequestsPerDayPerProjectPerModel-FreeTier' } });
+    const { ai } = await run(
+      [{ error: apiErr(429, day) }, { error: apiErr(503) }, { chunks: [t('0:01|0:02|a|a|a')] }],
+      opts,
+    );
+    expect(ai.calls.map((c) => c.model)).toEqual(['main', 'backup', 'backup']);
   });
   it('hết lượt trong ngày ở model chính thì chuyển ngay', async () => {
     const msg = JSON.stringify({ error: { code: 429, message: 'limit, quotaId: GenerateRequestsPerDayPerProjectPerModel-FreeTier' } });
