@@ -170,6 +170,8 @@ function Watch({ videoId, settings, setLang, needKey }) {
   const [showList, setShowList] = useState(false);
   const [theater, setTheater] = useState(false);
 
+  const stageStyle = useTheaterBox(theater);
+
   // Chế độ toàn màn hình của app: khoá cuộn trang phía sau.
   useEffect(() => {
     document.documentElement.classList.toggle('no-scroll', theater);
@@ -279,7 +281,7 @@ function Watch({ videoId, settings, setLang, needKey }) {
   return (
     <main className="watch">
       {/* Giữ nguyên div player khi bật/tắt toàn màn hình, để video không bị tải lại. */}
-      <div className={theater ? 'stage theater' : 'stage'}>
+      <div className={theater ? `stage theater${stageStyle?.rotated ? ' rotated' : ''}` : 'stage'} style={stageStyle?.style}>
         <div className="player">
           <div ref={boxRef} className="player-inner" />
         </div>
@@ -390,6 +392,45 @@ function Watch({ videoId, settings, setLang, needKey }) {
       )}
     </main>
   );
+}
+
+// Đo đúng vùng đang nhìn thấy trên màn hình (Safari có thanh công cụ nên CSS vh/dvh
+// không đáng tin). Màn hình đang dọc thì xoay khung 90° để xem ngang.
+function useTheaterBox(active) {
+  const [box, setBox] = useState(null);
+  useEffect(() => {
+    if (!active) {
+      setBox(null);
+      return undefined;
+    }
+    const measure = () => {
+      const vv = window.visualViewport;
+      const w = Math.round(vv?.width || window.innerWidth);
+      const h = Math.round(vv?.height || window.innerHeight);
+      const top = Math.round(vv?.offsetTop || 0);
+      const left = Math.round(vv?.offsetLeft || 0);
+      if (h > w) {
+        setBox({
+          rotated: true,
+          style: { top, left, width: h, height: w, transform: `translateX(${w}px) rotate(90deg)`, transformOrigin: 'top left' },
+        });
+      } else {
+        setBox({ rotated: false, style: { top, left, width: w, height: h } });
+      }
+    };
+    measure();
+    const later = setTimeout(measure, 400); // Safari cập nhật kích thước sau khi xoay
+    window.addEventListener('resize', measure);
+    window.addEventListener('orientationchange', measure);
+    window.visualViewport?.addEventListener('resize', measure);
+    return () => {
+      clearTimeout(later);
+      window.removeEventListener('resize', measure);
+      window.removeEventListener('orientationchange', measure);
+      window.visualViewport?.removeEventListener('resize', measure);
+    };
+  }, [active]);
+  return box;
 }
 
 function SegmentList({ segments, activeIdx, lang, onPick }) {
