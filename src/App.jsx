@@ -1,0 +1,439 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { parseVideoId, watchUrl } from './lib/youtube.js';
+import { fmtTs } from './lib/time.js';
+import { normalize, findActive, textFor } from './lib/segments.js';
+import { transcribe, createClient, DEFAULT_MODEL } from './lib/gemini.js';
+import { loadSettings, saveSettings, loadVideo, saveVideo, deleteVideo, listVideos } from './lib/storage.js';
+import { useYouTube } from './lib/useYouTube.js';
+
+const LANGS = [
+  { id: 'vi', label: 'Việt' },
+  { id: 'en', label: 'Anh' },
+  { id: 'orig', label: 'Gốc' },
+];
+
+export default function App() {
+  const [settings, setSettings] = useState(loadSettings);
+  const [showSettings, setShowSettings] = useState(() => !loadSettings().apiKey);
+  const [videoId, setVideoId] = useState(null);
+
+  const updateSettings = (patch) => {
+    setSettings((s) => {
+      const next = { ...s, ...patch };
+      saveSettings(next);
+      return next;
+    });
+  };
+
+  return (
+    <div className="app">
+      <header className="bar">
+        {videoId ? (
+          <button className="ghost" onClick={() => setVideoId(null)} aria-label="Quay lại">
+            ‹ Video khác
+          </button>
+        ) : (
+          <h1>YT Sub</h1>
+        )}
+        <button className="ghost" onClick={() => setShowSettings(true)} aria-label="Cài đặt">
+          ⚙︎ Cài đặt
+        </button>
+      </header>
+
+      {videoId ? (
+        <Watch
+          key={videoId}
+          videoId={videoId}
+          settings={settings}
+          setLang={(lang) => updateSettings({ lang })}
+          needKey={() => setShowSettings(true)}
+        />
+      ) : (
+        <Home onOpen={setVideoId} />
+      )}
+
+      {showSettings && (
+        <Settings
+          settings={settings}
+          onSave={(patch) => {
+            updateSettings(patch);
+            setShowSettings(false);
+          }}
+          onClose={() => setShowSettings(false)}
+        />
+      )}
+    </div>
+  );
+}
+
+function Home({ onOpen }) {
+  const [input, setInput] = useState('');
+  const [error, setError] = useState('');
+  const [recent, setRecent] = useState(listVideos);
+
+  const open = (text = input) => {
+    const id = parseVideoId(text);
+    if (!id) {
+      setError('Link chưa đúng. Dán link YouTube dạng youtube.com/watch?v=… hoặc youtu.be/…');
+      return;
+    }
+    setError('');
+    onOpen(id);
+  };
+
+  const paste = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      setInput(text);
+      if (parseVideoId(text)) open(text);
+    } catch {
+      setError('Không đọc được bộ nhớ tạm. Bạn chạm giữ ô nhập rồi chọn Dán nhé.');
+    }
+  };
+
+  return (
+    <main className="home">
+      <form
+        className="open"
+        onSubmit={(e) => {
+          e.preventDefault();
+          open();
+        }}
+      >
+        <input
+          type="url"
+          inputMode="url"
+          placeholder="Dán link YouTube vào đây"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          autoCapitalize="off"
+          autoCorrect="off"
+        />
+        <div className="row">
+          <button type="button" className="secondary" onClick={paste}>
+            Dán
+          </button>
+          <button type="submit" className="primary">
+            Mở video
+          </button>
+        </div>
+        {error && <p className="error">{error}</p>}
+      </form>
+
+      {recent.length > 0 && (
+        <section className="recent">
+          <h2>Đã xem gần đây</h2>
+          <ul>
+            {recent.map((v) => (
+              <li key={v.id}>
+                <button className="item" onClick={() => onOpen(v.id)}>
+                  <span className="title">{v.title || v.id}</span>
+                  <span className="meta">
+                    {v.count} câu{v.complete ? '' : ' · chưa xong'}
+                  </span>
+                </button>
+                <button
+                  className="ghost del"
+                  aria-label="Xoá"
+                  onClick={() => {
+                    deleteVideo(v.id);
+                    setRecent(listVideos());
+                  }}
+                >
+                  ✕
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <p className="hint">
+        Phụ đề tạo xong được lưu trên máy này, mở lại không tốn thêm lượt Gemini.
+      </p>
+    </main>
+  );
+}
+
+function Watch({ videoId, settings, setLang, needKey }) {
+  const boxRef = useRef(null);
+  const { playerRef, info } = useYouTube(boxRef, videoId);
+  const cached = useRef(loadVideo(videoId)).current;
+
+  const [segments, setSegments] = useState(cached?.segments || []);
+  const [doneUntil, setDoneUntil] = useState(cached?.doneUntil || 0);
+  const [complete, setComplete] = useState(!!cached?.complete);
+  const [offset, setOffset] = useState(cached?.offset || 0);
+  const [job, setJob] = useState({ running: false, waitingMs: 0, error: '', windowIndex: 0, windowCount: 1 });
+  const [activeIdx, setActiveIdx] = useState(-1);
+  const [showList, setShowList] = useState(false);
+  const abortRef = useRef(null);
+  const lang = settings.lang || 'vi';
+
+  const segRef = useRef(segments);
+  const offsetRef = useRef(offset);
+  segRef.current = segments;
+  offsetRef.current = offset;
+
+  // Lưu lại mỗi khi có thay đổi.
+  useEffect(() => {
+    if (!segments.length && !doneUntil && !cached) return;
+    saveVideo(videoId, { title: info.title || cached?.title || '', segments, doneUntil, complete, offset });
+  }, [videoId, segments, doneUntil, complete, offset, info.title, cached]);
+
+  // Đồng bộ phụ đề với thời gian video.
+  useEffect(() => {
+    const id = setInterval(() => {
+      const p = playerRef.current;
+      if (!p?.getCurrentTime) return;
+      const t = p.getCurrentTime() - offsetRef.current;
+      const idx = findActive(segRef.current, t);
+      setActiveIdx((prev) => (prev === idx ? prev : idx));
+    }, 150);
+    return () => clearInterval(id);
+  }, [playerRef]);
+
+  useEffect(() => () => abortRef.current?.abort(), []);
+
+  const start = useCallback(
+    async (mode) => {
+      if (!settings.apiKey) {
+        needKey();
+        return;
+      }
+      const from = mode === 'resume' ? doneUntil + 0.1 : 0;
+      if (mode === 'new') {
+        setSegments([]);
+        setDoneUntil(0);
+        setComplete(false);
+      }
+      const ctrl = new AbortController();
+      abortRef.current = ctrl;
+      setJob({ running: true, waitingMs: 0, error: '', windowIndex: 0, windowCount: 1 });
+      try {
+        // SDK được tải khi cần, để trang mở nhanh hơn.
+        const ai = await createClient(settings.apiKey);
+        await transcribe({
+          ai,
+          model: settings.model?.trim() || DEFAULT_MODEL,
+          videoId,
+          duration: info.duration,
+          startFrom: from,
+          signal: ctrl.signal,
+          onSegments: (segs) =>
+            setSegments((prev) => {
+              const last = prev.length ? prev[prev.length - 1].start : -Infinity;
+              const fresh = mode === 'resume' ? segs.filter((s) => s.start > last + 0.05) : segs;
+              return normalize([...prev, ...fresh]);
+            }),
+          onProgress: (p) => {
+            setDoneUntil((d) => Math.max(d, p.doneUntil));
+            setJob((j) => ({ ...j, waitingMs: p.waitingMs, windowIndex: p.windowIndex, windowCount: p.windowCount }));
+          },
+        });
+        setComplete(true);
+        setJob((j) => ({ ...j, running: false, waitingMs: 0 }));
+      } catch (e) {
+        setJob((j) => ({ ...j, running: false, waitingMs: 0, error: e.kind === 'abort' ? '' : e.message || String(e) }));
+      }
+    },
+    [settings.apiKey, settings.model, doneUntil, videoId, info.duration, needKey],
+  );
+
+  const seekTo = (seg) => {
+    const p = playerRef.current;
+    if (!p?.seekTo) return;
+    p.seekTo(Math.max(0, seg.start + offset), true);
+    p.playVideo?.();
+  };
+
+  const active = activeIdx >= 0 ? segments[activeIdx] : null;
+  const total = info.duration ? ` / ${fmtTs(info.duration)}` : '';
+
+  let caption = textFor(active, lang);
+  let captionClass = 'caption';
+  if (!caption) {
+    captionClass += ' empty';
+    caption = job.running && !segments.length ? 'Đang chờ những câu đầu tiên…' : '';
+  }
+
+  return (
+    <main className="watch">
+      <div className="player">
+        <div ref={boxRef} className="player-inner" />
+      </div>
+
+      {info.error ? (
+        <div className="notice error">
+          <p>{info.error}</p>
+          <a href={watchUrl(videoId)} target="_blank" rel="noreferrer">
+            Mở trên YouTube
+          </a>
+        </div>
+      ) : (
+        <>
+          <div className={captionClass} aria-live="polite">
+            {caption}
+          </div>
+
+          <div className="controls">
+            <div className="seg" role="group" aria-label="Ngôn ngữ phụ đề">
+              {LANGS.map((l) => (
+                <button key={l.id} className={lang === l.id ? 'on' : ''} onClick={() => setLang(l.id)}>
+                  {l.label}
+                </button>
+              ))}
+            </div>
+            <div className="offset" role="group" aria-label="Chỉnh lệch phụ đề">
+              <button onClick={() => setOffset((o) => Math.round((o - 0.5) * 10) / 10)}>Sớm hơn</button>
+              <span>{offset > 0 ? '+' : ''}{offset.toFixed(1)}s</span>
+              <button onClick={() => setOffset((o) => Math.round((o + 0.5) * 10) / 10)}>Trễ hơn</button>
+            </div>
+          </div>
+
+          <div className="status">
+            {job.running ? (
+              <>
+                <p>
+                  {job.waitingMs > 0
+                    ? `Gemini đang giới hạn lượt gọi, tự thử lại sau ~${Math.round(job.waitingMs / 1000)} giây…`
+                    : `Đang tạo phụ đề… đã tới ${fmtTs(doneUntil)}${total} · ${segments.length} câu`}
+                </p>
+                <button className="secondary" onClick={() => abortRef.current?.abort()}>
+                  Dừng
+                </button>
+              </>
+            ) : complete ? (
+              <>
+                <p>Xong · {segments.length} câu</p>
+                <button
+                  className="ghost"
+                  onClick={() => window.confirm('Tạo lại phụ đề từ đầu? Sẽ tốn thêm lượt Gemini.') && start('new')}
+                >
+                  Tạo lại
+                </button>
+              </>
+            ) : segments.length || doneUntil ? (
+              <>
+                <p>Tạm dừng ở {fmtTs(doneUntil)}{total} · {segments.length} câu</p>
+                <button className="primary" onClick={() => start('resume')} disabled={!info.ready}>
+                  Tiếp tục
+                </button>
+              </>
+            ) : (
+              <>
+                <p>Chưa có phụ đề. Mất khoảng vài phút, câu nào xong sẽ hiện trước.</p>
+                <button className="primary" onClick={() => start('new')} disabled={!info.ready}>
+                  {info.ready ? 'Tạo phụ đề' : 'Đang tải video…'}
+                </button>
+              </>
+            )}
+          </div>
+          {job.error && <p className="error">{job.error}</p>}
+
+          {segments.length > 0 && (
+            <button className="ghost list-toggle" onClick={() => setShowList((v) => !v)}>
+              {showList ? 'Ẩn danh sách câu' : `Xem danh sách câu (${segments.length})`}
+            </button>
+          )}
+          {showList && <SegmentList segments={segments} activeIdx={activeIdx} lang={lang} onPick={seekTo} />}
+        </>
+      )}
+    </main>
+  );
+}
+
+function SegmentList({ segments, activeIdx, lang, onPick }) {
+  const listRef = useRef(null);
+  useEffect(() => {
+    const list = listRef.current;
+    const el = list?.querySelector('.on');
+    if (!list || !el) return;
+    const top = el.offsetTop - list.offsetTop;
+    if (top < list.scrollTop || top > list.scrollTop + list.clientHeight - el.offsetHeight) {
+      list.scrollTo({ top: top - list.clientHeight / 3, behavior: 'smooth' });
+    }
+  }, [activeIdx]);
+
+  return (
+    <ol className="list" ref={listRef}>
+      {segments.map((s, i) => (
+        <li key={`${s.start}-${i}`} className={i === activeIdx ? 'on' : ''}>
+          <button onClick={() => onPick(s)}>
+            <time>{fmtTs(s.start)}</time>
+            <span>{textFor(s, lang)}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Settings({ settings, onSave, onClose }) {
+  const [apiKey, setApiKey] = useState(settings.apiKey || '');
+  const [model, setModel] = useState(settings.model || '');
+  const [show, setShow] = useState(false);
+
+  return (
+    <div className="sheet-bg" onClick={onClose}>
+      <form
+        className="sheet"
+        onClick={(e) => e.stopPropagation()}
+        onSubmit={(e) => {
+          e.preventDefault();
+          onSave({ apiKey: apiKey.trim(), model: model.trim() });
+        }}
+      >
+        <h2>Cài đặt</h2>
+
+        <label>
+          Gemini API key
+          <div className="row">
+            <input
+              type={show ? 'text' : 'password'}
+              value={apiKey}
+              onChange={(e) => setApiKey(e.target.value)}
+              placeholder="Dán key từ Google AI Studio"
+              autoCapitalize="off"
+              autoCorrect="off"
+              autoComplete="off"
+              spellCheck={false}
+            />
+            <button type="button" className="ghost" onClick={() => setShow((v) => !v)}>
+              {show ? 'Ẩn' : 'Hiện'}
+            </button>
+          </div>
+        </label>
+        <p className="hint">
+          Key chỉ lưu trên điện thoại này, không nằm trong code hay gửi đi đâu ngoài Google. Lấy key ở{' '}
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">
+            aistudio.google.com/apikey
+          </a>
+          .
+        </p>
+
+        <label>
+          Model
+          <input
+            value={model}
+            onChange={(e) => setModel(e.target.value)}
+            placeholder={DEFAULT_MODEL}
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+          />
+        </label>
+        <p className="hint">Để trống là dùng {DEFAULT_MODEL}. Chỉ đổi khi Google đổi tên model.</p>
+
+        <div className="row end">
+          <button type="button" className="ghost" onClick={onClose}>
+            Đóng
+          </button>
+          <button type="submit" className="primary">
+            Lưu
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}

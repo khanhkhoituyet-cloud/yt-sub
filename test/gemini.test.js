@@ -1,0 +1,132 @@
+import { describe, it, expect, vi } from 'vitest';
+import { transcribe, buildRequest, describeError } from '../src/lib/gemini.js';
+
+// Client giả: mỗi lần gọi lấy kịch bản tiếp theo trong danh sách.
+function fakeAi(script) {
+  const calls = [];
+  return {
+    calls,
+    models: {
+      async generateContentStream(req) {
+        calls.push(req);
+        const step = script.shift();
+        if (!step) throw new Error('hết kịch bản');
+        if (step.error) throw step.error;
+        return (async function* () {
+          for (const c of step.chunks) {
+            if (c.error) throw c.error;
+            yield c;
+          }
+        })();
+      },
+    },
+  };
+}
+const t = (text, finishReason) => ({ text, candidates: finishReason ? [{ finishReason }] : [] });
+const apiErr = (status, message = `HTTP ${status}`) => Object.assign(new Error(message), { status });
+const noSleep = vi.fn(async () => {});
+
+async function run(script, opts = {}) {
+  const ai = fakeAi(script);
+  const got = [];
+  const res = await transcribe({ ai, videoId: 'dQw4w9WgXcQ', sleep: noSleep, onSegments: (s) => got.push(...s), ...opts });
+  return { ai, got, res };
+}
+
+describe('buildRequest', () => {
+  it('gửi link YouTube + prompt, cấu hình đầy đủ', () => {
+    const r = buildRequest({ model: 'm', videoId: 'dQw4w9WgXcQ', win: { start: 0, end: 600 }, minimal: false });
+    expect(r.contents[0].parts[0].fileData.fileUri).toBe('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+    expect(r.contents[0].parts[1].text).toContain('START|END|ORIGINAL|ENGLISH|VIETNAMESE');
+    expect(r.config.mediaResolution).toBe('MEDIA_RESOLUTION_LOW');
+  });
+  it('bản tối giản bỏ cấu hình phụ', () => {
+    const r = buildRequest({ model: 'm', videoId: 'dQw4w9WgXcQ', win: { start: 0, end: null }, minimal: true });
+    expect(r.config.mediaResolution).toBeUndefined();
+    expect(r.contents[0].parts[1].text).toContain('whole video');
+  });
+  it('nêu khoảng thời gian khi chia đoạn', () => {
+    const r = buildRequest({ model: 'm', videoId: 'dQw4w9WgXcQ', win: { start: 1200, end: 2400 }, minimal: false });
+    expect(r.contents[0].parts[1].text).toContain('from 20:00 to 40:00');
+  });
+});
+
+describe('transcribe', () => {
+  it('stream một lần cho video ngắn', async () => {
+    const { got, ai } = await run([{ chunks: [t('0:01|0:03|안녕|Hi|Chào\n0:04|0:0'), t('6|네|Yes|Vâng\n', 'STOP')] }], { duration: 600 });
+    expect(got.map((s) => s.vi)).toEqual(['Chào', 'Vâng']);
+    expect(ai.calls).toHaveLength(1);
+  });
+
+  it('video dài: gọi từng khoảng và lọc câu chép lố', async () => {
+    const { got, ai } = await run(
+      [
+        { chunks: [t('0:10|0:12|a|a|a\n19:50|19:55|b|b|b\n21:00|21:02|lố|x|x\n')] },
+        { chunks: [t('0:10|0:12|lố|x|x\n20:30|20:33|c|c|c\n39:00|39:03|d|d|d\n')] },
+      ],
+      { duration: 2400 },
+    );
+    expect(ai.calls).toHaveLength(2);
+    expect(got.map((s) => s.orig)).toEqual(['a', 'b', 'c', 'd']);
+  });
+
+  it('429 thì chờ rồi chép tiếp từ câu cuối, không trùng', async () => {
+    noSleep.mockClear();
+    const { got, ai } = await run(
+      [
+        { chunks: [t('0:01|0:02|a|a|a\n0:05|0:06|b|b|b\n'), { error: apiErr(429, 'quota. Please retry in 7.5s') }] },
+        { chunks: [t('0:05|0:06|b|b|b\n0:09|0:10|c|c|c\n')] },
+      ],
+      { duration: 600 },
+    );
+    expect(got.map((s) => s.orig)).toEqual(['a', 'b', 'c']);
+    expect(noSleep).toHaveBeenCalledWith(8000, undefined);
+    expect(ai.calls[1].contents[0].parts[1].text).toContain('from 0:05');
+  });
+
+  it('400 lần đầu thì thử lại bản tối giản', async () => {
+    const { got, ai } = await run([{ error: apiErr(400) }, { chunks: [t('0:01|0:02|a|a|a')] }], { duration: 300 });
+    expect(got).toHaveLength(1);
+    expect(ai.calls[1].config.mediaResolution).toBeUndefined();
+  });
+
+  it('400 hai lần thì báo lỗi', async () => {
+    await expect(run([{ error: apiErr(400) }, { error: apiErr(400) }], { duration: 300 })).rejects.toMatchObject({ kind: 'request' });
+  });
+
+  it('key sai thì dừng ngay, không thử lại', async () => {
+    await expect(run([{ error: apiErr(400, 'API key not valid. Please pass a valid API key.') }, { error: apiErr(400, 'API key not valid') }], { duration: 300 })).rejects.toMatchObject({ kind: 'key' });
+  });
+
+  it('bị cắt vì hết token thì chép tiếp', async () => {
+    const { got, ai } = await run(
+      [
+        { chunks: [t('0:01|0:02|a|a|a\n1:00|1:02|b|b|b\n', 'MAX_TOKENS')] },
+        { chunks: [t('2:00|2:02|c|c|c\n', 'STOP')] },
+      ],
+      { duration: 600 },
+    );
+    expect(ai.calls).toHaveLength(2);
+    expect(got.map((s) => s.orig)).toEqual(['a', 'b', 'c']);
+  });
+
+  it('tiếp tục từ giữa video (startFrom)', async () => {
+    const { ai } = await run([{ chunks: [t('25:00|25:02|x|x|x')] }, { chunks: [t('41:00|41:01|y|y|y')] }], { duration: 3600, startFrom: 1500 });
+    expect(ai.calls).toHaveLength(2);
+    expect(ai.calls[0].contents[0].parts[1].text).toContain('from 25:00 to 40:00');
+  });
+
+  it('thử lại tối đa rồi báo lỗi quota', async () => {
+    const errs = Array.from({ length: 5 }, () => ({ error: apiErr(429) }));
+    await expect(run(errs, { duration: 300 })).rejects.toMatchObject({ kind: 'quota' });
+  });
+});
+
+describe('describeError', () => {
+  it('phân loại lỗi', () => {
+    expect(describeError(apiErr(403)).kind).toBe('key');
+    expect(describeError(apiErr(404)).kind).toBe('model');
+    expect(describeError(apiErr(503)).kind).toBe('network');
+    expect(describeError({ name: 'AbortError' }).kind).toBe('abort');
+  });
+});
