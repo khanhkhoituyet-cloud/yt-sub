@@ -4,6 +4,8 @@ import { fmtTs } from './time.js';
 import { watchUrl } from './youtube.js';
 
 export const DEFAULT_MODEL = 'gemini-4-hydrogen';
+// Dùng khi model chính quá tải (503), hết lượt (429) hoặc không tìm thấy (404).
+export const DEFAULT_FALLBACK_MODEL = 'gemini-3.8-flash';
 
 // Tài liệu Gemini dùng v1beta cho tính năng nhận link YouTube; SDK mặc định là v1.
 export const API_VERSION = 'v1beta';
@@ -47,7 +49,7 @@ export function buildRequest({ model, videoId, win, level = 0 }) {
   const req = {
     model,
     contents: [{ role: 'user', parts: [video, { text: buildPrompt(win) }] }],
-    config: { temperature: 0.2 },
+    config: {},
   };
   if (level < 2) {
     req.config.mediaResolution = 'MEDIA_RESOLUTION_LOW';
@@ -78,7 +80,15 @@ export function apiMessage(err) {
     const j = JSON.parse(raw.slice(raw.indexOf('{')));
     if (j?.error?.message) return String(j.error.message);
   } catch {
-    /* không phải JSON */
+    /* không phải JSON hoàn chỉnh */
+  }
+  const m = /"message"\s*:\s*"((?:[^"\\]|\\.)*)"/.exec(raw);
+  if (m) {
+    try {
+      return JSON.parse(`"${m[1]}"`);
+    } catch {
+      return m[1];
+    }
   }
   return raw;
 }
@@ -143,6 +153,7 @@ const sleepDefault = (ms, signal) =>
 export async function transcribe({
   ai,
   model = DEFAULT_MODEL,
+  fallbackModel = DEFAULT_FALLBACK_MODEL,
   videoId,
   duration,
   startFrom = 0,
@@ -155,6 +166,9 @@ export async function transcribe({
   const windows = planWindows(duration);
   let level = 0;
   let doneUntil = startFrom;
+  const models = [model, fallbackModel].filter((m, i, arr) => m && arr.indexOf(m) === i);
+  let mi = 0;
+  const progress = (p) => onProgress({ model: models[mi], fallback: mi > 0, reason: '', waitingMs: 0, ...p });
 
   for (let wi = 0; wi < windows.length; wi++) {
     const win = windows[wi];
@@ -166,11 +180,11 @@ export async function transcribe({
 
     while (true) {
       if (signal?.aborted) throw describeError({ name: 'AbortError' });
-      onProgress({ doneUntil, windowIndex: wi, windowCount: windows.length, waitingMs: 0, reason: '' });
+      progress({ doneUntil, windowIndex: wi, windowCount: windows.length });
 
       let finishReason = null;
       try {
-        const stream = await ai.models.generateContentStream(buildRequest({ model, videoId, win: cur, level }));
+        const stream = await ai.models.generateContentStream(buildRequest({ model: models[mi], videoId, win: cur, level }));
         const parser = createLineParser();
         const emit = (segs) => {
           const fresh = keepInWindow(segs, cur).filter((s) => s.start > lastStart);
@@ -178,7 +192,7 @@ export async function transcribe({
           lastStart = fresh[fresh.length - 1].start;
           doneUntil = Math.max(doneUntil, lastStart);
           onSegments(fresh);
-          onProgress({ doneUntil, windowIndex: wi, windowCount: windows.length, waitingMs: 0, reason: '' });
+          progress({ doneUntil, windowIndex: wi, windowCount: windows.length });
         };
         for await (const chunk of stream) {
           if (signal?.aborted) throw Object.assign(new Error('aborted'), { name: 'AbortError' });
@@ -192,7 +206,18 @@ export async function transcribe({
         if (err?.name === 'AbortError') throw describeError(err);
         const status = statusOf(err);
         const kind = describeError(err).kind;
-        if (kind === 'key' || kind === 'quota-day') throw describeError(err);
+        if (kind === 'key') throw describeError(err);
+        // Model chính quá tải / hết lượt / không tồn tại: chuyển sang model dự phòng.
+        const switchable = kind === 'quota-day' || status === 404 || ((status === 503 || status === 429) && attempt >= 1);
+        if (switchable && mi < models.length - 1) {
+          mi++;
+          attempt = 0;
+          level = 0;
+          progress({ doneUntil, windowIndex: wi, windowCount: windows.length, reason: shortReason(err) });
+          if (lastStart > -Infinity) cur = { start: lastStart + 0.1, end: cur.end };
+          continue;
+        }
+        if (kind === 'quota-day') throw describeError(err);
         if (status === 400 && level < MAX_LEVEL) {
           level++; // thử lại với cấu hình đơn giản hơn
           continue;
@@ -201,7 +226,7 @@ export async function transcribe({
         if (!retryable || attempt >= maxAttempts - 1) throw describeError(err);
         const wait = retryDelayMs(err, attempt);
         attempt++;
-        onProgress({ doneUntil, windowIndex: wi, windowCount: windows.length, waitingMs: wait, reason: shortReason(err) });
+        progress({ doneUntil, windowIndex: wi, windowCount: windows.length, waitingMs: wait, reason: shortReason(err) });
         await sleep(wait, signal);
         if (lastStart > -Infinity) cur = { start: lastStart + 0.1, end: cur.end };
         continue;
@@ -220,6 +245,6 @@ export async function transcribe({
     doneUntil = Math.max(doneUntil, win.end ?? doneUntil);
   }
 
-  onProgress({ doneUntil, windowIndex: windows.length, windowCount: windows.length, waitingMs: 0 });
+  progress({ doneUntil, windowIndex: windows.length, windowCount: windows.length });
   return { doneUntil, complete: true };
 }

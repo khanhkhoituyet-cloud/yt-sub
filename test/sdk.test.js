@@ -32,7 +32,7 @@ describe('SDK thật + mạng giả', () => {
     expect(body.contents[0].parts[0].fileData.fileUri).toBe('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
     expect(body.generationConfig.mediaResolution).toBe('MEDIA_RESOLUTION_LOW');
     expect(body.contents[0].parts[0].videoMetadata).toEqual({ contentLayers: ['AUDIO'] });
-    expect(body.generationConfig.temperature).toBe(0.2);
+    expect(body.generationConfig?.temperature).toBeUndefined();
   });
 
   it('429 thật từ SDK: đọc được mã, lý do và thời gian chờ', async () => {
@@ -40,10 +40,19 @@ describe('SDK thật + mạng giả', () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(body), { status: 429, headers: { 'content-type': 'application/json' } })));
     const ai = await createClient('k');
     const waits = [];
-    const err = await transcribe({ ai, videoId: 'dQw4w9WgXcQ', duration: 300, maxAttempts: 2, sleep: async (ms) => waits.push(ms) }).catch((e) => e);
+    const err = await transcribe({ ai, videoId: 'dQw4w9WgXcQ', duration: 300, maxAttempts: 2, fallbackModel: null, sleep: async (ms) => waits.push(ms) }).catch((e) => e);
     expect(err.kind).toBe('quota');
     expect(err.message).toContain('limit: 125000');
     expect(waits).toEqual([38000]);
+  });
+
+  it('503 dạng JSON có xuống dòng (như trên iPhone) vẫn đọc được câu báo lỗi', async () => {
+    const raw = '{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",\n    "status": "UNAVAILABLE"\n  }\n}\n';
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(raw, { status: 503, headers: { 'content-type': 'application/json' } })));
+    const ai = await createClient('k');
+    const reasons = [];
+    await transcribe({ ai, videoId: 'dQw4w9WgXcQ', duration: 300, maxAttempts: 2, fallbackModel: null, sleep: async () => {}, onProgress: (p) => p.reason && reasons.push(p.reason) }).catch(() => {});
+    expect(reasons[0]).toBe('503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.');
   });
 
   it('lỗi HTTP từ API được nhận diện đúng mã', async () => {
@@ -51,6 +60,6 @@ describe('SDK thật + mạng giả', () => {
       new Response(JSON.stringify({ error: { code: 400, message: 'API key not valid. Please pass a valid API key.', status: 'INVALID_ARGUMENT' } }), { status: 400, headers: { 'content-type': 'application/json' } }),
     ));
     const ai = await createClient('bad');
-    await expect(transcribe({ ai, videoId: 'dQw4w9WgXcQ', duration: 300 })).rejects.toMatchObject({ kind: 'key' });
+    await expect(transcribe({ ai, videoId: 'dQw4w9WgXcQ', duration: 300, fallbackModel: null })).rejects.toMatchObject({ kind: 'key' });
   });
 });

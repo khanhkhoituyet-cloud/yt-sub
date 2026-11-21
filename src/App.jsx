@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { parseVideoId, watchUrl } from './lib/youtube.js';
 import { fmtTs } from './lib/time.js';
 import { normalize, findActive, textFor } from './lib/segments.js';
-import { transcribe, createClient, DEFAULT_MODEL } from './lib/gemini.js';
+import { transcribe, createClient, DEFAULT_MODEL, DEFAULT_FALLBACK_MODEL } from './lib/gemini.js';
 import { loadSettings, saveSettings, loadVideo, saveVideo, deleteVideo, listVideos } from './lib/storage.js';
 import { useYouTube } from './lib/useYouTube.js';
 
@@ -95,6 +95,7 @@ function Home({ onOpen }) {
     <main className="home">
       <form
         className="open"
+        noValidate
         onSubmit={(e) => {
           e.preventDefault();
           open();
@@ -216,6 +217,7 @@ function Watch({ videoId, settings, setLang, needKey }) {
         await transcribe({
           ai,
           model: settings.model?.trim() || DEFAULT_MODEL,
+          fallbackModel: settings.fallbackModel?.trim() || DEFAULT_FALLBACK_MODEL,
           videoId,
           duration: info.duration,
           startFrom: from,
@@ -228,7 +230,7 @@ function Watch({ videoId, settings, setLang, needKey }) {
             }),
           onProgress: (p) => {
             setDoneUntil((d) => Math.max(d, p.doneUntil));
-            setJob((j) => ({ ...j, waitingMs: p.waitingMs, reason: p.reason || '', windowIndex: p.windowIndex, windowCount: p.windowCount }));
+            setJob((j) => ({ ...j, waitingMs: p.waitingMs, reason: p.reason || '', model: p.model, fallback: p.fallback, windowIndex: p.windowIndex, windowCount: p.windowCount }));
           },
         });
         setComplete(true);
@@ -237,7 +239,7 @@ function Watch({ videoId, settings, setLang, needKey }) {
         setJob((j) => ({ ...j, running: false, waitingMs: 0, error: e.kind === 'abort' ? '' : e.message || String(e) }));
       }
     },
-    [settings.apiKey, settings.model, doneUntil, videoId, info.duration, needKey],
+    [settings.apiKey, settings.model, settings.fallbackModel, doneUntil, videoId, info.duration, needKey],
   );
 
   const seekTo = (seg) => {
@@ -298,6 +300,12 @@ function Watch({ videoId, settings, setLang, needKey }) {
                   {job.waitingMs > 0
                     ? `Gemini báo lỗi, tự thử lại sau ~${Math.round(job.waitingMs / 1000)} giây…`
                     : `Đang tạo phụ đề… đã tới ${fmtTs(doneUntil)}${total} · ${segments.length} câu`}
+                  {job.model && (
+                    <small className="model">
+                      Model: {job.model}
+                      {job.fallback ? ' (dự phòng, vì model chính đang lỗi)' : ''}
+                    </small>
+                  )}
                   {job.waitingMs > 0 && job.reason && <small className="reason">{job.reason}</small>}
                 </p>
                 <button className="secondary" onClick={() => abortRef.current?.abort()}>
@@ -373,6 +381,7 @@ function SegmentList({ segments, activeIdx, lang, onPick }) {
 function Settings({ settings, onSave, onClose }) {
   const [apiKey, setApiKey] = useState(settings.apiKey || '');
   const [model, setModel] = useState(settings.model || '');
+  const [fallbackModel, setFallbackModel] = useState(settings.fallbackModel || '');
   const [show, setShow] = useState(false);
 
   return (
@@ -382,7 +391,7 @@ function Settings({ settings, onSave, onClose }) {
         onClick={(e) => e.stopPropagation()}
         onSubmit={(e) => {
           e.preventDefault();
-          onSave({ apiKey: apiKey.trim(), model: model.trim() });
+          onSave({ apiKey: apiKey.trim(), model: model.trim(), fallbackModel: fallbackModel.trim() });
         }}
       >
         <h2>Cài đặt</h2>
@@ -425,6 +434,19 @@ function Settings({ settings, onSave, onClose }) {
           />
         </label>
         <p className="hint">Để trống là dùng {DEFAULT_MODEL}. Chỉ đổi khi Google đổi tên model.</p>
+
+        <label>
+          Model dự phòng
+          <input
+            value={fallbackModel}
+            onChange={(e) => setFallbackModel(e.target.value)}
+            placeholder={DEFAULT_FALLBACK_MODEL}
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+          />
+        </label>
+        <p className="hint">Tự chuyển sang model này khi model chính quá tải hoặc hết lượt. Để trống là dùng {DEFAULT_FALLBACK_MODEL}.</p>
 
         <div className="row end">
           <button type="button" className="ghost" onClick={onClose}>
