@@ -228,7 +228,7 @@ function Watch({ videoId, settings, setLang, needKey }) {
             }),
           onProgress: (p) => {
             setDoneUntil((d) => Math.max(d, p.doneUntil));
-            setJob((j) => ({ ...j, waitingMs: p.waitingMs, windowIndex: p.windowIndex, windowCount: p.windowCount }));
+            setJob((j) => ({ ...j, waitingMs: p.waitingMs, reason: p.reason || '', windowIndex: p.windowIndex, windowCount: p.windowCount }));
           },
         });
         setComplete(true);
@@ -296,8 +296,9 @@ function Watch({ videoId, settings, setLang, needKey }) {
               <>
                 <p>
                   {job.waitingMs > 0
-                    ? `Gemini đang giới hạn lượt gọi, tự thử lại sau ~${Math.round(job.waitingMs / 1000)} giây…`
+                    ? `Gemini báo lỗi, tự thử lại sau ~${Math.round(job.waitingMs / 1000)} giây…`
                     : `Đang tạo phụ đề… đã tới ${fmtTs(doneUntil)}${total} · ${segments.length} câu`}
+                  {job.waitingMs > 0 && job.reason && <small className="reason">{job.reason}</small>}
                 </p>
                 <button className="secondary" onClick={() => abortRef.current?.abort()}>
                   Dừng

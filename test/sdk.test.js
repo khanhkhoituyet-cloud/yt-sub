@@ -31,7 +31,19 @@ describe('SDK thật + mạng giả', () => {
     expect(url).toContain('alt=sse');
     expect(body.contents[0].parts[0].fileData.fileUri).toBe('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
     expect(body.generationConfig.mediaResolution).toBe('MEDIA_RESOLUTION_LOW');
+    expect(body.contents[0].parts[0].videoMetadata).toEqual({ contentLayers: ['AUDIO'] });
     expect(body.generationConfig.temperature).toBe(0.2);
+  });
+
+  it('429 thật từ SDK: đọc được mã, lý do và thời gian chờ', async () => {
+    const body = { error: { code: 429, message: 'Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 125000', status: 'RESOURCE_EXHAUSTED', details: [{ '@type': 'type.googleapis.com/google.rpc.RetryInfo', retryDelay: '37s' }] } };
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(body), { status: 429, headers: { 'content-type': 'application/json' } })));
+    const ai = await createClient('k');
+    const waits = [];
+    const err = await transcribe({ ai, videoId: 'dQw4w9WgXcQ', duration: 300, maxAttempts: 2, sleep: async (ms) => waits.push(ms) }).catch((e) => e);
+    expect(err.kind).toBe('quota');
+    expect(err.message).toContain('limit: 125000');
+    expect(waits).toEqual([38000]);
   });
 
   it('lỗi HTTP từ API được nhận diện đúng mã', async () => {

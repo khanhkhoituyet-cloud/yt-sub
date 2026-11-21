@@ -34,19 +34,23 @@ async function run(script, opts = {}) {
 }
 
 describe('buildRequest', () => {
-  it('gửi link YouTube + prompt, cấu hình đầy đủ', () => {
-    const r = buildRequest({ model: 'm', videoId: 'dQw4w9WgXcQ', win: { start: 0, end: 600 }, minimal: false });
+  it('gửi link YouTube + prompt, mặc định chỉ lấy âm thanh', () => {
+    const r = buildRequest({ model: 'm', videoId: 'dQw4w9WgXcQ', win: { start: 0, end: 600 } });
     expect(r.contents[0].parts[0].fileData.fileUri).toBe('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+    expect(r.contents[0].parts[0].videoMetadata.contentLayers).toEqual(['AUDIO']);
     expect(r.contents[0].parts[1].text).toContain('START|END|ORIGINAL|ENGLISH|VIETNAMESE');
     expect(r.config.mediaResolution).toBe('MEDIA_RESOLUTION_LOW');
   });
   it('bản tối giản bỏ cấu hình phụ', () => {
-    const r = buildRequest({ model: 'm', videoId: 'dQw4w9WgXcQ', win: { start: 0, end: null }, minimal: true });
+    const r1 = buildRequest({ model: 'm', videoId: 'dQw4w9WgXcQ', win: { start: 0, end: 600 }, level: 1 });
+    expect(r1.contents[0].parts[0].videoMetadata).toBeUndefined();
+    expect(r1.config.mediaResolution).toBe('MEDIA_RESOLUTION_LOW');
+    const r = buildRequest({ model: 'm', videoId: 'dQw4w9WgXcQ', win: { start: 0, end: null }, level: 2 });
     expect(r.config.mediaResolution).toBeUndefined();
     expect(r.contents[0].parts[1].text).toContain('whole video');
   });
   it('nêu khoảng thời gian khi chia đoạn', () => {
-    const r = buildRequest({ model: 'm', videoId: 'dQw4w9WgXcQ', win: { start: 1200, end: 2400 }, minimal: false });
+    const r = buildRequest({ model: 'm', videoId: 'dQw4w9WgXcQ', win: { start: 1200, end: 2400 } });
     expect(r.contents[0].parts[1].text).toContain('from 20:00 to 40:00');
   });
 });
@@ -80,18 +84,39 @@ describe('transcribe', () => {
       { duration: 600 },
     );
     expect(got.map((s) => s.orig)).toEqual(['a', 'b', 'c']);
-    expect(noSleep).toHaveBeenCalledWith(8000, undefined);
+    expect(noSleep).toHaveBeenCalledWith(8500, undefined);
     expect(ai.calls[1].contents[0].parts[1].text).toContain('from 0:05');
   });
 
-  it('400 lần đầu thì thử lại bản tối giản', async () => {
-    const { got, ai } = await run([{ error: apiErr(400) }, { chunks: [t('0:01|0:02|a|a|a')] }], { duration: 300 });
+  it('400 thì lùi dần về cấu hình đơn giản hơn', async () => {
+    const { got, ai } = await run([{ error: apiErr(400) }, { error: apiErr(400) }, { chunks: [t('0:01|0:02|a|a|a')] }], { duration: 300 });
     expect(got).toHaveLength(1);
-    expect(ai.calls[1].config.mediaResolution).toBeUndefined();
+    expect(ai.calls[0].contents[0].parts[0].videoMetadata).toBeDefined();
+    expect(ai.calls[1].contents[0].parts[0].videoMetadata).toBeUndefined();
+    expect(ai.calls[2].config.mediaResolution).toBeUndefined();
   });
 
-  it('400 hai lần thì báo lỗi', async () => {
-    await expect(run([{ error: apiErr(400) }, { error: apiErr(400) }], { duration: 300 })).rejects.toMatchObject({ kind: 'request' });
+  it('400 ở cả 3 mức thì báo lỗi', async () => {
+    await expect(run([{ error: apiErr(400) }, { error: apiErr(400) }, { error: apiErr(400) }], { duration: 300 })).rejects.toMatchObject({ kind: 'request' });
+  });
+
+  it('hết lượt trong ngày thì dừng ngay, không thử lại', async () => {
+    const msg = JSON.stringify({ error: { code: 429, message: 'Quota exceeded for metric: generate_content_free_tier_requests, limit: 20, quotaId: GenerateRequestsPerDayPerProjectPerModel-FreeTier', status: 'RESOURCE_EXHAUSTED' } });
+    await expect(run([{ error: apiErr(429, msg) }], { duration: 300 })).rejects.toMatchObject({ kind: 'quota-day' });
+  });
+
+  it('lỗi mạng (Safari: Load failed) được thử lại và báo đúng loại', async () => {
+    const errs = Array.from({ length: 5 }, () => ({ error: new TypeError('Load failed') }));
+    await expect(run(errs, { duration: 300 })).rejects.toMatchObject({ kind: 'network' });
+  });
+
+  it('đọc retryDelay trong JSON lỗi và báo lý do khi chờ', async () => {
+    noSleep.mockClear();
+    const msg = JSON.stringify({ error: { code: 429, message: 'Quota exceeded for metric: input_token_count, limit: 125000', details: [{ retryDelay: '37s' }] } });
+    const reasons = [];
+    await run([{ error: apiErr(429, msg) }, { chunks: [t('0:01|0:02|a|a|a')] }], { duration: 300, onProgress: (p) => p.waitingMs && reasons.push(p.reason) });
+    expect(noSleep).toHaveBeenCalledWith(38000, undefined);
+    expect(reasons[0]).toBe('429: Quota exceeded for metric: input_token_count, limit: 125000');
   });
 
   it('key sai thì dừng ngay, không thử lại', async () => {
@@ -126,7 +151,8 @@ describe('describeError', () => {
   it('phân loại lỗi', () => {
     expect(describeError(apiErr(403)).kind).toBe('key');
     expect(describeError(apiErr(404)).kind).toBe('model');
-    expect(describeError(apiErr(503)).kind).toBe('network');
+    expect(describeError(apiErr(503)).kind).toBe('server');
+    expect(describeError(new TypeError('Failed to fetch')).kind).toBe('network');
     expect(describeError({ name: 'AbortError' }).kind).toBe('abort');
   });
 });

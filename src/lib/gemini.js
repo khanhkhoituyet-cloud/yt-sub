@@ -36,19 +36,20 @@ export function buildPrompt(win) {
   ].join('\n');
 }
 
-export function buildRequest({ model, videoId, win, minimal }) {
+// level 0: chỉ gửi phần âm thanh (ít token nhất, vì mình chỉ cần lời thoại)
+// level 1: gửi cả hình ở độ phân giải thấp + âm thanh
+// level 2: cấu hình tối giản (khi Gemini không nhận các tuỳ chọn trên)
+export const MAX_LEVEL = 2;
+
+export function buildRequest({ model, videoId, win, level = 0 }) {
+  const video = { fileData: { fileUri: watchUrl(videoId) } };
+  if (level === 0) video.videoMetadata = { contentLayers: ['AUDIO'] };
   const req = {
     model,
-    contents: [
-      {
-        role: 'user',
-        parts: [{ fileData: { fileUri: watchUrl(videoId) } }, { text: buildPrompt(win) }],
-      },
-    ],
+    contents: [{ role: 'user', parts: [video, { text: buildPrompt(win) }] }],
     config: { temperature: 0.2 },
   };
-  if (!minimal) {
-    // Mình chỉ cần lời thoại, nên hình ảnh độ phân giải thấp là đủ và tốn ít token hơn.
+  if (level < 2) {
     req.config.mediaResolution = 'MEDIA_RESOLUTION_LOW';
     req.config.maxOutputTokens = 65536;
   }
@@ -66,33 +67,61 @@ export class TranscribeError extends Error {
 function statusOf(err) {
   const n = Number(err?.status ?? err?.code);
   if (Number.isFinite(n) && n > 0) return n;
-  const m = /\b(4\d\d|5\d\d)\b/.exec(String(err?.message || ''));
+  const m = /"code":\s*(\d{3})/.exec(String(err?.message || ''));
   return m ? Number(m[1]) : 0;
 }
 
+// Lấy câu báo lỗi gốc của Google (SDK gói nó trong chuỗi JSON).
+export function apiMessage(err) {
+  const raw = String(err?.message || err || '');
+  try {
+    const j = JSON.parse(raw.slice(raw.indexOf('{')));
+    if (j?.error?.message) return String(j.error.message);
+  } catch {
+    /* không phải JSON */
+  }
+  return raw;
+}
+
 function retryDelayMs(err, attempt) {
-  const m = /retry in ([\d.]+)\s*s/i.exec(String(err?.message || ''));
-  if (m) return Math.ceil(Number(m[1]) * 1000) + 500;
+  const raw = String(err?.message || '');
+  const m = /retry in ([\d.]+)\s*s/i.exec(raw) || /"retryDelay":\s*"([\d.]+)s"/.exec(raw);
+  if (m) return Math.min(120000, Math.ceil(Number(m[1]) * 1000) + 1000);
   return [10, 20, 40, 60][Math.min(attempt, 3)] * 1000;
 }
 
-export function describeError(err) {
+const isPerDay = (msg) => /per.?day|PerDay|_per_day|daily/i.test(msg);
+
+export function shortReason(err) {
   const status = statusOf(err);
-  const msg = String(err?.message || err);
-  if (/api key not valid|API_KEY_INVALID|permission|unauthori[sz]ed/i.test(msg) || status === 401 || status === 403) {
-    return new TranscribeError('key', 'API key không hợp lệ hoặc chưa có quyền. Kiểm tra lại key trong phần Cài đặt.', err);
+  const msg = apiMessage(err).replace(/\s+/g, ' ').trim();
+  return `${status || 'mạng'}: ${msg.slice(0, 160)}`;
+}
+
+export function describeError(err) {
+  if (err?.name === 'AbortError') return new TranscribeError('abort', 'Đã dừng.', err);
+  const status = statusOf(err);
+  const msg = apiMessage(err);
+  const detail = `\n(Chi tiết từ Gemini — ${shortReason(err)})`;
+  if (/api key not valid|API_KEY_INVALID|unauthori[sz]ed/i.test(msg) || status === 401 || status === 403) {
+    return new TranscribeError('key', `API key không hợp lệ hoặc chưa có quyền. Kiểm tra lại key trong phần Cài đặt.${detail}`, err);
+  }
+  if (status === 429 && isPerDay(msg)) {
+    return new TranscribeError('quota-day', `Đã hết lượt miễn phí trong ngày của model này. Lượt mới có lại lúc khoảng 15h chiều (giờ VN).${detail}`, err);
   }
   if (status === 429) {
-    return new TranscribeError('quota', 'Đã hết lượt miễn phí tạm thời. Đợi một lúc rồi bấm Tiếp tục.', err);
+    return new TranscribeError('quota', `Gemini đang giới hạn lượt gọi. Đợi vài phút rồi bấm Tiếp tục.${detail}`, err);
   }
-  if (status === 404 || /not found/i.test(msg)) {
-    return new TranscribeError('model', 'Không tìm thấy model hoặc video. Kiểm tra tên model trong Cài đặt, và video phải là video công khai.', err);
+  if (status === 404) {
+    return new TranscribeError('model', `Không tìm thấy model hoặc video. Kiểm tra tên model trong Cài đặt; video phải là video công khai.${detail}`, err);
   }
   if (status === 400) {
-    return new TranscribeError('request', `Gemini từ chối yêu cầu (video riêng tư, quá dài, hoặc không hỗ trợ). Chi tiết: ${msg.slice(0, 200)}`, err);
+    return new TranscribeError('request', `Gemini từ chối yêu cầu (video riêng tư, quá dài, hoặc không hỗ trợ).${detail}`, err);
   }
-  if (err?.name === 'AbortError') return new TranscribeError('abort', 'Đã dừng.', err);
-  return new TranscribeError('network', `Lỗi kết nối hoặc lỗi máy chủ Gemini. Bấm Tiếp tục để thử lại. (${msg.slice(0, 120)})`, err);
+  if (!status) {
+    return new TranscribeError('network', `Không kết nối được tới Gemini. Kiểm tra mạng rồi bấm Tiếp tục.${detail}`, err);
+  }
+  return new TranscribeError('server', `Máy chủ Gemini đang lỗi. Bấm Tiếp tục để thử lại.${detail}`, err);
 }
 
 const sleepDefault = (ms, signal) =>
@@ -124,7 +153,7 @@ export async function transcribe({
   maxAttempts = 5,
 }) {
   const windows = planWindows(duration);
-  let minimal = false;
+  let level = 0;
   let doneUntil = startFrom;
 
   for (let wi = 0; wi < windows.length; wi++) {
@@ -137,11 +166,11 @@ export async function transcribe({
 
     while (true) {
       if (signal?.aborted) throw describeError({ name: 'AbortError' });
-      onProgress({ doneUntil, windowIndex: wi, windowCount: windows.length, waitingMs: 0 });
+      onProgress({ doneUntil, windowIndex: wi, windowCount: windows.length, waitingMs: 0, reason: '' });
 
       let finishReason = null;
       try {
-        const stream = await ai.models.generateContentStream(buildRequest({ model, videoId, win: cur, minimal }));
+        const stream = await ai.models.generateContentStream(buildRequest({ model, videoId, win: cur, level }));
         const parser = createLineParser();
         const emit = (segs) => {
           const fresh = keepInWindow(segs, cur).filter((s) => s.start > lastStart);
@@ -149,7 +178,7 @@ export async function transcribe({
           lastStart = fresh[fresh.length - 1].start;
           doneUntil = Math.max(doneUntil, lastStart);
           onSegments(fresh);
-          onProgress({ doneUntil, windowIndex: wi, windowCount: windows.length, waitingMs: 0 });
+          onProgress({ doneUntil, windowIndex: wi, windowCount: windows.length, waitingMs: 0, reason: '' });
         };
         for await (const chunk of stream) {
           if (signal?.aborted) throw Object.assign(new Error('aborted'), { name: 'AbortError' });
@@ -162,16 +191,17 @@ export async function transcribe({
       } catch (err) {
         if (err?.name === 'AbortError') throw describeError(err);
         const status = statusOf(err);
-        if (describeError(err).kind === 'key') throw describeError(err);
-        if (status === 400 && !minimal) {
-          minimal = true; // thử lại với cấu hình tối giản
+        const kind = describeError(err).kind;
+        if (kind === 'key' || kind === 'quota-day') throw describeError(err);
+        if (status === 400 && level < MAX_LEVEL) {
+          level++; // thử lại với cấu hình đơn giản hơn
           continue;
         }
         const retryable = status === 429 || status >= 500 || status === 0;
         if (!retryable || attempt >= maxAttempts - 1) throw describeError(err);
         const wait = retryDelayMs(err, attempt);
         attempt++;
-        onProgress({ doneUntil, windowIndex: wi, windowCount: windows.length, waitingMs: wait });
+        onProgress({ doneUntil, windowIndex: wi, windowCount: windows.length, waitingMs: wait, reason: shortReason(err) });
         await sleep(wait, signal);
         if (lastStart > -Infinity) cur = { start: lastStart + 0.1, end: cur.end };
         continue;
