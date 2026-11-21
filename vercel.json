@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/api/g/(.*)", "destination": "/api/gemini?p=$1" }]
+}

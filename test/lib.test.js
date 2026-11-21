@@ -86,11 +86,13 @@ describe('planWindows', () => {
     expect(planWindows(NaN)).toEqual([{ start: 0, end: null }]);
     expect(planWindows(0)).toEqual([{ start: 0, end: null }]);
   });
-  it('video dài: chia 20 phút, đoạn cuối quá ngắn thì gộp', () => {
-    expect(planWindows(3600)).toEqual([
-      { start: 0, end: 1200 }, { start: 1200, end: 2400 }, { start: 2400, end: 3600 },
+  it('video dài: chia 10 phút, đoạn cuối quá ngắn thì gộp', () => {
+    expect(planWindows(720)).toEqual([{ start: 0, end: 720 }]);
+    expect(planWindows(1800)).toEqual([
+      { start: 0, end: 600 }, { start: 600, end: 1200 }, { start: 1200, end: 1800 },
     ]);
-    expect(planWindows(2460)).toEqual([{ start: 0, end: 1200 }, { start: 1200, end: 2460 }]);
+    expect(planWindows(1260)).toEqual([{ start: 0, end: 600 }, { start: 600, end: 1260 }]);
+    expect(planWindows(1945)).toHaveLength(4); // đoạn cuối 2:25 đủ dài nên giữ riêng
   });
 });
 

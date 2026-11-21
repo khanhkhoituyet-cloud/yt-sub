@@ -1,6 +1,7 @@
-// Video ngắn hơn ngưỡng này thì gửi một lần; dài hơn thì chia cửa sổ.
-export const SINGLE_PASS_MAX = 25 * 60;
-export const WINDOW_SIZE = 20 * 60;
+// Video ngắn hơn ngưỡng này thì gửi một lần; dài hơn thì chia cửa sổ 10 phút
+// (mỗi lần gọi xong trong vài chục giây, câu đầu hiện sớm, lỗi thì mất ít).
+export const SINGLE_PASS_MAX = 12 * 60;
+export const WINDOW_SIZE = 10 * 60;
 
 export function planWindows(duration) {
   if (!Number.isFinite(duration) || duration <= 0 || duration <= SINGLE_PASS_MAX) {

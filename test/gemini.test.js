@@ -65,10 +65,10 @@ describe('transcribe', () => {
   it('video dài: gọi từng khoảng và lọc câu chép lố', async () => {
     const { got, ai } = await run(
       [
-        { chunks: [t('0:10|0:12|a|a|a\n19:50|19:55|b|b|b\n21:00|21:02|lố|x|x\n')] },
-        { chunks: [t('0:10|0:12|lố|x|x\n20:30|20:33|c|c|c\n39:00|39:03|d|d|d\n')] },
+        { chunks: [t('0:10|0:12|a|a|a\n9:50|9:55|b|b|b\n11:00|11:02|lố|x|x\n')] },
+        { chunks: [t('0:10|0:12|lố|x|x\n10:30|10:33|c|c|c\n19:00|19:03|d|d|d\n')] },
       ],
-      { duration: 2400 },
+      { duration: 1200 },
     );
     expect(ai.calls).toHaveLength(2);
     expect(got.map((s) => s.orig)).toEqual(['a', 'b', 'c', 'd']);
@@ -136,9 +136,9 @@ describe('transcribe', () => {
   });
 
   it('tiếp tục từ giữa video (startFrom)', async () => {
-    const { ai } = await run([{ chunks: [t('25:00|25:02|x|x|x')] }, { chunks: [t('41:00|41:01|y|y|y')] }], { duration: 3600, startFrom: 1500 });
-    expect(ai.calls).toHaveLength(2);
-    expect(ai.calls[0].contents[0].parts[1].text).toContain('from 25:00 to 40:00');
+    const { ai } = await run([{ chunks: [t('25:00|25:02|x|x|x')] }], { duration: 1800, startFrom: 1500 });
+    expect(ai.calls).toHaveLength(1);
+    expect(ai.calls[0].contents[0].parts[1].text).toContain('from 25:00 to 30:00');
   });
 
   it('thử lại tối đa rồi báo lỗi quota', async () => {

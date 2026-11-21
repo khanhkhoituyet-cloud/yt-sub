@@ -10,9 +10,21 @@ export const DEFAULT_FALLBACK_MODEL = 'gemini-3.8-flash';
 // Tài liệu Gemini dùng v1beta cho tính năng nhận link YouTube; SDK mặc định là v1.
 export const API_VERSION = 'v1beta';
 
-export async function createClient(apiKey) {
+// baseUrl: đi qua trạm trung chuyển trên Vercel (xem api/gemini.js); bỏ trống = gọi thẳng Google.
+export async function createClient(apiKey, { baseUrl } = {}) {
   const { GoogleGenAI } = await import('@google/genai');
-  return new GoogleGenAI({ apiKey, apiVersion: API_VERSION });
+  return new GoogleGenAI({ apiKey, apiVersion: API_VERSION, ...(baseUrl ? { httpOptions: { baseUrl } } : {}) });
+}
+
+// Dùng trạm trung chuyển nếu nó đang chạy (trên Vercel); không thì gọi thẳng Google.
+export async function pickBaseUrl(origin, fetchImpl = (...a) => fetch(...a)) {
+  try {
+    const res = await fetchImpl(`${origin}/api/g/health`, { cache: 'no-store' });
+    const j = res.ok ? await res.json() : null;
+    return j?.ok ? `${origin}/api/g` : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 export function buildPrompt(win) {

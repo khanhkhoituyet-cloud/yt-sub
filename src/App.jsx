@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { parseVideoId, watchUrl } from './lib/youtube.js';
 import { fmtTs } from './lib/time.js';
 import { normalize, findActive, textFor } from './lib/segments.js';
-import { transcribe, createClient, DEFAULT_MODEL, DEFAULT_FALLBACK_MODEL } from './lib/gemini.js';
+import { transcribe, createClient, pickBaseUrl, DEFAULT_MODEL, DEFAULT_FALLBACK_MODEL } from './lib/gemini.js';
 import { loadSettings, saveSettings, loadVideo, saveVideo, deleteVideo, listVideos } from './lib/storage.js';
 import { useYouTube } from './lib/useYouTube.js';
 
@@ -211,9 +211,17 @@ function Watch({ videoId, settings, setLang, needKey }) {
       const ctrl = new AbortController();
       abortRef.current = ctrl;
       setJob({ running: true, waitingMs: 0, error: '', windowIndex: 0, windowCount: 1 });
+      // Giữ màn hình sáng trong lúc chạy (iPhone khoá màn hình sẽ làm đứt kết nối).
+      let wakeLock = null;
+      try {
+        wakeLock = await navigator.wakeLock?.request('screen');
+      } catch {
+        /* không hỗ trợ */
+      }
       try {
         // SDK được tải khi cần, để trang mở nhanh hơn.
-        const ai = await createClient(settings.apiKey);
+        const baseUrl = await pickBaseUrl(window.location.origin);
+        const ai = await createClient(settings.apiKey, { baseUrl });
         await transcribe({
           ai,
           model: settings.model?.trim() || DEFAULT_MODEL,
@@ -237,6 +245,8 @@ function Watch({ videoId, settings, setLang, needKey }) {
         setJob((j) => ({ ...j, running: false, waitingMs: 0 }));
       } catch (e) {
         setJob((j) => ({ ...j, running: false, waitingMs: 0, error: e.kind === 'abort' ? '' : e.message || String(e) }));
+      } finally {
+        wakeLock?.release?.().catch?.(() => {});
       }
     },
     [settings.apiKey, settings.model, settings.fallbackModel, doneUntil, videoId, info.duration, needKey],
