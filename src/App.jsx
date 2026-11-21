@@ -168,6 +168,13 @@ function Watch({ videoId, settings, setLang, needKey }) {
   const [job, setJob] = useState({ running: false, waitingMs: 0, error: '', windowIndex: 0, windowCount: 1 });
   const [activeIdx, setActiveIdx] = useState(-1);
   const [showList, setShowList] = useState(false);
+  const [theater, setTheater] = useState(false);
+
+  // Chế độ toàn màn hình của app: khoá cuộn trang phía sau.
+  useEffect(() => {
+    document.documentElement.classList.toggle('no-scroll', theater);
+    return () => document.documentElement.classList.remove('no-scroll');
+  }, [theater]);
   const abortRef = useRef(null);
   const lang = settings.lang || 'vi';
 
@@ -271,8 +278,27 @@ function Watch({ videoId, settings, setLang, needKey }) {
 
   return (
     <main className="watch">
-      <div className="player">
-        <div ref={boxRef} className="player-inner" />
+      {/* Giữ nguyên div player khi bật/tắt toàn màn hình, để video không bị tải lại. */}
+      <div className={theater ? 'stage theater' : 'stage'}>
+        <div className="player">
+          <div ref={boxRef} className="player-inner" />
+        </div>
+        {theater && (
+          <>
+            {textFor(active, lang) && <div className="overlay-caption">{textFor(active, lang)}</div>}
+            <div className="theater-bar">
+              <button
+                onClick={() => setLang(LANGS[(LANGS.findIndex((l) => l.id === lang) + 1) % LANGS.length].id)}
+                aria-label="Đổi ngôn ngữ phụ đề"
+              >
+                {LANGS.find((l) => l.id === lang)?.label}
+              </button>
+              <button onClick={() => setTheater(false)} aria-label="Thoát toàn màn hình">
+                ✕
+              </button>
+            </div>
+          </>
+        )}
       </div>
 
       {info.error ? (
@@ -287,6 +313,10 @@ function Watch({ videoId, settings, setLang, needKey }) {
           <div className={captionClass} aria-live="polite">
             {caption}
           </div>
+
+          <button className="secondary full-btn" onClick={() => setTheater(true)}>
+            ⛶ Xem toàn màn hình (có phụ đề)
+          </button>
 
           <div className="controls">
             <div className="seg" role="group" aria-label="Ngôn ngữ phụ đề">
