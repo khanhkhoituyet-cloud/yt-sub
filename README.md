@@ -5,21 +5,22 @@ Dùng Gemini API (model `gemini-4-hydrogen`, gói miễn phí) để nghe video,
 
 ## Cách hoạt động
 
-- App là trang web tĩnh (React + Vite). Không có server riêng.
-- Điện thoại gọi thẳng Gemini API, gửi link YouTube kèm yêu cầu chép lời và dịch. Kết quả được stream về, câu nào xong thì hiện câu đó.
-- Video dài hơn 25 phút được chia thành các khoảng 20 phút và gọi lần lượt.
+- App là trang web React + Vite, kèm một function nhỏ `api/gemini.js` trên Vercel.
+- Điện thoại gửi link YouTube kèm yêu cầu chép lời và dịch tới Gemini, qua function đó. Kết quả được stream về, câu nào xong thì hiện câu đó.
+- Function chỉ chuyển tiếp dữ liệu và chèn dòng `: ping` mỗi 8 giây, vì Safari trên iPhone tự cắt request nếu ~60 giây không nhận được gì. Function không lưu key hay dữ liệu. Nếu không có function (ví dụ chạy local), app gọi thẳng Google.
+- Video dài hơn 12 phút được chia thành các đoạn 10 phút và gọi lần lượt.
 - Gặp giới hạn lượt gọi (429) hoặc lỗi mạng thì app tự chờ và thử lại, tiếp tục từ câu cuối đã có.
 - Phụ đề và API key chỉ lưu trong `localStorage` của trình duyệt trên máy đó.
 
 ## Bảo mật API key
 
-- Key **không** nằm trong code, repo hay bản build. Bạn tự nhập key trong phần Cài đặt của app.
+- Key **không** nằm trong code, repo hay bản build. Bạn tự nhập key trong phần Cài đặt của app. Mỗi lần gọi, key đi kèm request qua function của bạn trên Vercel rồi tới Google, không bị lưu lại.
 - Tạo key trong một **project riêng, không bật thanh toán**. Như vậy dù key có bị lộ thì cũng không phát sinh tiền.
 
 ## Deploy (Vercel)
 
 1. vercel.com → Add New → Project → import repo này.
-2. Framework: Vite (Vercel tự nhận). Không cần biến môi trường.
+2. Framework: Vite (Vercel tự nhận). Không cần biến môi trường. `vercel.json` đã cấu hình đường dẫn `/api/g/*` cho function.
 3. Deploy → mở link trên Safari → Chia sẻ → **Thêm vào MH chính**.
 4. Mở app → Cài đặt → dán API key → Lưu.
 
