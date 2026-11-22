@@ -34,8 +34,9 @@ async function run(script, opts = {}) {
 }
 
 describe('buildRequest', () => {
-  it('gửi link YouTube + prompt, mặc định chỉ lấy âm thanh', () => {
+  it('gửi link YouTube + prompt, mặc định chỉ lấy âm thanh, suy nghĩ ít', () => {
     const r = buildRequest({ model: 'm', videoId: 'dQw4w9WgXcQ', win: { start: 0, end: 600 } });
+    expect(r.config.thinkingConfig).toEqual({ thinkingLevel: 'LOW' });
     expect(r.contents[0].parts[0].fileData.fileUri).toBe('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
     expect(r.contents[0].parts[0].videoMetadata.contentLayers).toEqual(['AUDIO']);
     expect(r.contents[0].parts[1].text).toContain('START|END|ORIGINAL|ENGLISH|VIETNAMESE');
@@ -43,9 +44,12 @@ describe('buildRequest', () => {
   });
   it('bản tối giản bỏ cấu hình phụ', () => {
     const r1 = buildRequest({ model: 'm', videoId: 'dQw4w9WgXcQ', win: { start: 0, end: 600 }, level: 1 });
-    expect(r1.contents[0].parts[0].videoMetadata).toBeUndefined();
-    expect(r1.config.mediaResolution).toBe('MEDIA_RESOLUTION_LOW');
-    const r = buildRequest({ model: 'm', videoId: 'dQw4w9WgXcQ', win: { start: 0, end: null }, level: 2 });
+    expect(r1.config.thinkingConfig).toBeUndefined();
+    expect(r1.contents[0].parts[0].videoMetadata).toBeDefined();
+    const r2 = buildRequest({ model: 'm', videoId: 'dQw4w9WgXcQ', win: { start: 0, end: 600 }, level: 2 });
+    expect(r2.contents[0].parts[0].videoMetadata).toBeUndefined();
+    expect(r2.config.mediaResolution).toBe('MEDIA_RESOLUTION_LOW');
+    const r = buildRequest({ model: 'm', videoId: 'dQw4w9WgXcQ', win: { start: 0, end: null }, level: 3 });
     expect(r.config.mediaResolution).toBeUndefined();
     expect(r.contents[0].parts[1].text).toContain('whole video');
   });
@@ -84,20 +88,25 @@ describe('transcribe', () => {
       { duration: 600 },
     );
     expect(got.map((s) => s.orig)).toEqual(['a', 'b', 'c']);
-    expect(noSleep).toHaveBeenCalledWith(8500, undefined);
+    expect(noSleep).toHaveBeenCalledWith(8500, expect.anything());
     expect(ai.calls[1].contents[0].parts[1].text).toContain('from 0:05');
   });
 
   it('400 thì lùi dần về cấu hình đơn giản hơn', async () => {
-    const { got, ai } = await run([{ error: apiErr(400) }, { error: apiErr(400) }, { chunks: [t('0:01|0:02|a|a|a')] }], { duration: 300 });
+    const { got, ai } = await run(
+      [{ error: apiErr(400) }, { error: apiErr(400) }, { error: apiErr(400) }, { chunks: [t('0:01|0:02|a|a|a')] }],
+      { duration: 300 },
+    );
     expect(got).toHaveLength(1);
-    expect(ai.calls[0].contents[0].parts[0].videoMetadata).toBeDefined();
-    expect(ai.calls[1].contents[0].parts[0].videoMetadata).toBeUndefined();
-    expect(ai.calls[2].config.mediaResolution).toBeUndefined();
+    expect(ai.calls[0].config.thinkingConfig).toBeDefined();
+    expect(ai.calls[1].config.thinkingConfig).toBeUndefined();
+    expect(ai.calls[2].contents[0].parts[0].videoMetadata).toBeUndefined();
+    expect(ai.calls[3].config.mediaResolution).toBeUndefined();
   });
 
-  it('400 ở cả 3 mức thì báo lỗi', async () => {
-    await expect(run([{ error: apiErr(400) }, { error: apiErr(400) }, { error: apiErr(400) }], { duration: 300 })).rejects.toMatchObject({ kind: 'request' });
+  it('400 ở cả 4 mức thì báo lỗi', async () => {
+    const errs = Array.from({ length: 4 }, () => ({ error: apiErr(400) }));
+    await expect(run(errs, { duration: 300 })).rejects.toMatchObject({ kind: 'request' });
   });
 
   it('hết lượt trong ngày thì dừng ngay, không thử lại', async () => {
@@ -115,7 +124,7 @@ describe('transcribe', () => {
     const msg = JSON.stringify({ error: { code: 429, message: 'Quota exceeded for metric: input_token_count, limit: 125000', details: [{ retryDelay: '37s' }] } });
     const reasons = [];
     await run([{ error: apiErr(429, msg) }, { chunks: [t('0:01|0:02|a|a|a')] }], { duration: 300, onProgress: (p) => p.waitingMs && reasons.push(p.reason) });
-    expect(noSleep).toHaveBeenCalledWith(38000, undefined);
+    expect(noSleep).toHaveBeenCalledWith(38000, expect.anything());
     expect(reasons[0]).toBe('429: Quota exceeded for metric: input_token_count, limit: 125000');
   });
 
@@ -133,6 +142,36 @@ describe('transcribe', () => {
     );
     expect(ai.calls).toHaveLength(2);
     expect(got.map((s) => s.orig)).toEqual(['a', 'b', 'c']);
+  });
+
+  it('gọi song song 2 khoảng, doneUntil chỉ tính phần liền mạch', async () => {
+    const prog = [];
+    let release;
+    const gate = new Promise((r) => { release = r; });
+    const ai = {
+      calls: [],
+      models: {
+        async generateContentStream(req) {
+          ai.calls.push(req);
+          const n = ai.calls.length;
+          return (async function* () {
+            if (n === 1) { await gate; yield t('0:30|0:32|a|a|a\n'); }       // khoảng 1 chậm
+            if (n === 2) { yield t('10:30|10:32|b|b|b\n'); release(); }        // khoảng 2 xong trước
+            if (n === 3) yield t('20:30|20:32|c|c|c\n');
+          })();
+        },
+      },
+    };
+    const got = [];
+    const res = await transcribe({ ai, videoId: 'dQw4w9WgXcQ', duration: 1800, fallbackModel: null,
+      onSegments: (s) => got.push(...s), onProgress: (p) => prog.push(p) });
+    expect(ai.calls).toHaveLength(3);
+    // Khoảng 2 bắt đầu trước khi khoảng 1 xong -> đang chạy song song.
+    expect(got[0].orig).toBe('b');
+    // Khi mới có khoảng 2 xong, phần liền mạch vẫn là 0 (khoảng 1 chưa có câu nào).
+    const afterB = prog.find((p) => p.windowsDone === 1);
+    expect(afterB.doneUntil).toBe(0);
+    expect(res.doneUntil).toBe(1800);
   });
 
   it('tiếp tục từ giữa video (startFrom)', async () => {

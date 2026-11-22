@@ -50,20 +50,23 @@ export function buildPrompt(win) {
   ].join('\n');
 }
 
-// level 0: chỉ gửi phần âm thanh (ít token nhất, vì mình chỉ cần lời thoại)
-// level 1: gửi cả hình ở độ phân giải thấp + âm thanh
-// level 2: cấu hình tối giản (khi Gemini không nhận các tuỳ chọn trên)
-export const MAX_LEVEL = 2;
+// Các mức cấu hình, Gemini từ chối (400) thì lùi xuống mức sau:
+// 0: chỉ âm thanh + suy nghĩ ít (nhanh nhất, ít token nhất)
+// 1: chỉ âm thanh, suy nghĩ mặc định
+// 2: hình độ phân giải thấp + âm thanh
+// 3: tối giản
+export const MAX_LEVEL = 3;
 
 export function buildRequest({ model, videoId, win, level = 0 }) {
   const video = { fileData: { fileUri: watchUrl(videoId) } };
-  if (level === 0) video.videoMetadata = { contentLayers: ['AUDIO'] };
+  if (level <= 1) video.videoMetadata = { contentLayers: ['AUDIO'] };
   const req = {
     model,
     contents: [{ role: 'user', parts: [video, { text: buildPrompt(win) }] }],
     config: {},
   };
-  if (level < 2) {
+  if (level === 0) req.config.thinkingConfig = { thinkingLevel: 'LOW' };
+  if (level <= 2) {
     req.config.mediaResolution = 'MEDIA_RESOLUTION_LOW';
     req.config.maxOutputTokens = 65536;
   }
@@ -156,11 +159,12 @@ const sleepDefault = (ms, signal) =>
   });
 
 /**
- * Tạo phụ đề cho video, gọi lần lượt từng khoảng thời gian và stream kết quả.
+ * Tạo phụ đề cho video. Chia video thành các khoảng, gọi song song (mặc định 2 khoảng
+ * cùng lúc), stream kết quả về.
  * - onSegments(segs): mỗi khi có câu mới (mốc thời gian tính từ đầu video)
- * - onProgress({ doneUntil, windowIndex, windowCount, waitingMs })
+ * - onProgress({ doneUntil, windowsDone, windowCount, waitingMs, reason, model, fallback })
+ *   doneUntil: phụ đề đã liền mạch từ startFrom tới mốc này (dùng để Tiếp tục)
  * - startFrom: tiếp tục từ giây này (sau khi bị gián đoạn)
- * Trả về { doneUntil, complete }.
  */
 export async function transcribe({
   ai,
@@ -174,12 +178,15 @@ export async function transcribe({
   signal,
   sleep = sleepDefault,
   maxAttempts = 10,
+  concurrency = 2,
 }) {
-  const windows = planWindows(duration);
-  let level = 0;
-  let doneUntil = startFrom;
+  const windows = planWindows(duration)
+    .filter((w) => w.end == null || w.end > startFrom)
+    .map((w) => ({ ...w, start: Math.max(w.start, startFrom), done: false, lastStart: -Infinity, waitingMs: 0 }));
+
   const models = [model, fallbackModel].filter((m, i, arr) => m && arr.indexOf(m) === i);
   let mi = 0;
+  let level = 0;
   const dead = new Set(); // model hết lượt trong ngày hoặc không tồn tại
   const nextAlive = () => {
     for (let k = 1; k <= models.length; k++) {
@@ -188,36 +195,61 @@ export async function transcribe({
     }
     return -1;
   };
-  const progress = (p) => onProgress({ model: models[mi], fallback: mi > 0, reason: '', waitingMs: 0, ...p });
 
-  for (let wi = 0; wi < windows.length; wi++) {
-    const win = windows[wi];
-    if (win.end != null && win.end <= startFrom) continue;
+  // Phụ đề liền mạch tới đâu: các khoảng đã xong liên tiếp từ đầu, cộng phần đang làm dở.
+  const contiguous = () => {
+    let until = startFrom;
+    for (const w of windows) {
+      if (w.done) {
+        until = w.end ?? Math.max(until, w.lastStart);
+        continue;
+      }
+      if (w.lastStart > -Infinity) until = Math.max(until, w.lastStart);
+      break;
+    }
+    return until;
+  };
+  const progress = (reason = '') =>
+    onProgress({
+      doneUntil: contiguous(),
+      windowsDone: windows.filter((w) => w.done).length,
+      windowCount: windows.length,
+      waitingMs: Math.max(0, ...windows.filter((w) => !w.done).map((w) => w.waitingMs)),
+      reason,
+      model: models[mi],
+      fallback: mi > 0,
+    });
 
-    let cur = { start: Math.max(win.start, startFrom), end: win.end };
+  // Một khoảng lỗi hẳn thì dừng các khoảng khác.
+  const stop = new AbortController();
+  const onOuterAbort = () => stop.abort();
+  signal?.addEventListener('abort', onOuterAbort);
+  const aborted = () => signal?.aborted || stop.signal.aborted;
+  const abortErr = () => Object.assign(new Error('aborted'), { name: 'AbortError' });
+
+  async function runWindow(win) {
+    let cur = { start: win.start, end: win.end };
     let attempt = 0;
-    let lastStart = -Infinity;
 
     while (true) {
-      if (signal?.aborted) throw describeError({ name: 'AbortError' });
-      progress({ doneUntil, windowIndex: wi, windowCount: windows.length });
-
+      if (aborted()) throw abortErr();
       let finishReason = null;
       let gotAny = false;
+      const usedModel = mi;
+      const usedLevel = level;
       try {
         const stream = await ai.models.generateContentStream(buildRequest({ model: models[mi], videoId, win: cur, level }));
         const parser = createLineParser();
         const emit = (segs) => {
-          const fresh = keepInWindow(segs, cur).filter((s) => s.start > lastStart);
+          const fresh = keepInWindow(segs, cur).filter((x) => x.start > win.lastStart);
           if (!fresh.length) return;
           gotAny = true;
-          lastStart = fresh[fresh.length - 1].start;
-          doneUntil = Math.max(doneUntil, lastStart);
+          win.lastStart = fresh[fresh.length - 1].start;
           onSegments(fresh);
-          progress({ doneUntil, windowIndex: wi, windowCount: windows.length });
+          progress();
         };
         for await (const chunk of stream) {
-          if (signal?.aborted) throw Object.assign(new Error('aborted'), { name: 'AbortError' });
+          if (aborted()) throw abortErr();
           const text = chunk?.text;
           if (text) emit(parser.push(text));
           const fr = chunk?.candidates?.[0]?.finishReason;
@@ -225,26 +257,30 @@ export async function transcribe({
         }
         emit(parser.flush());
       } catch (err) {
-        if (err?.name === 'AbortError') throw describeError(err);
+        if (err?.name === 'AbortError') throw err;
         const status = statusOf(err);
         const kind = describeError(err).kind;
         if (kind === 'key') throw describeError(err);
         if (gotAny) attempt = 0; // có tiến triển thì không tính là thất bại liên tiếp
+        const resumeAfter = () => {
+          if (win.lastStart > -Infinity) cur = { start: win.lastStart + 0.1, end: cur.end };
+        };
 
         // Model hết lượt trong ngày / không tồn tại: bỏ hẳn, chuyển ngay sang model khác.
         if (kind === 'quota-day' || status === 404) {
-          dead.add(mi);
-          const j = nextAlive();
-          if (j === -1) throw describeError(err);
-          mi = j;
+          dead.add(usedModel);
+          if (dead.has(mi)) {
+            const j = nextAlive();
+            if (j === -1) throw describeError(err);
+            mi = j;
+          }
           attempt = 0;
-          level = 0;
-          progress({ doneUntil, windowIndex: wi, windowCount: windows.length, reason: shortReason(err) });
-          if (lastStart > -Infinity) cur = { start: lastStart + 0.1, end: cur.end };
+          progress(shortReason(err));
+          resumeAfter();
           continue;
         }
-        if (status === 400 && level < MAX_LEVEL) {
-          level++; // thử lại với cấu hình đơn giản hơn
+        if (status === 400 && usedLevel < MAX_LEVEL) {
+          if (level === usedLevel) level++; // thử cấu hình đơn giản hơn (khoảng khác có thể đã hạ rồi)
           continue;
         }
         const retryable = status === 429 || status >= 500 || status === 0;
@@ -252,32 +288,52 @@ export async function transcribe({
         const wait = retryDelayMs(err, attempt);
         attempt++;
         // Quá tải / giới hạn tạm thời: lần thử sau dùng model còn lại (luân phiên).
-        if (status === 503 || status === 429) {
+        if ((status === 503 || status === 429) && usedModel === mi) {
           const j = nextAlive();
-          if (j !== -1 && j !== mi) {
-            mi = j;
-            level = 0;
-          }
+          if (j !== -1) mi = j;
         }
-        progress({ doneUntil, windowIndex: wi, windowCount: windows.length, waitingMs: wait, reason: shortReason(err) });
-        await sleep(wait, signal);
-        if (lastStart > -Infinity) cur = { start: lastStart + 0.1, end: cur.end };
+        win.waitingMs = wait;
+        progress(shortReason(err));
+        await sleep(wait, stop.signal);
+        win.waitingMs = 0;
+        resumeAfter();
         continue;
       }
 
       // Bị cắt vì hết token output: chép tiếp phần còn lại của khoảng này.
       const windowEnd = cur.end ?? duration;
-      const truncated =
-        finishReason === 'MAX_TOKENS' && lastStart > -Infinity && (windowEnd == null || lastStart < windowEnd - 10);
-      if (truncated) {
-        cur = { start: lastStart + 0.1, end: cur.end };
+      if (
+        finishReason === 'MAX_TOKENS' &&
+        win.lastStart > -Infinity &&
+        (windowEnd == null || win.lastStart < windowEnd - 10)
+      ) {
+        cur = { start: win.lastStart + 0.1, end: cur.end };
         continue;
       }
-      break;
+      win.done = true;
+      progress();
+      return;
     }
-    doneUntil = Math.max(doneUntil, win.end ?? doneUntil);
   }
 
-  progress({ doneUntil, windowIndex: windows.length, windowCount: windows.length });
-  return { doneUntil, complete: true };
+  let next = 0;
+  const worker = async () => {
+    while (next < windows.length) {
+      const win = windows[next++];
+      await runWindow(win);
+    }
+  };
+
+  progress();
+  try {
+    await Promise.all(Array.from({ length: Math.max(1, Math.min(concurrency, windows.length)) }, worker));
+  } catch (err) {
+    stop.abort();
+    if (err?.name === 'AbortError') throw describeError(err);
+    throw err;
+  } finally {
+    signal?.removeEventListener('abort', onOuterAbort);
+  }
+  progress();
+  return { doneUntil: contiguous(), complete: true };
 }

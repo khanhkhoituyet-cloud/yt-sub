@@ -32,6 +32,7 @@ describe('SDK thật + mạng giả', () => {
     expect(body.contents[0].parts[0].fileData.fileUri).toBe('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
     expect(body.generationConfig.mediaResolution).toBe('MEDIA_RESOLUTION_LOW');
     expect(body.contents[0].parts[0].videoMetadata).toEqual({ contentLayers: ['AUDIO'] });
+    expect(body.generationConfig.thinkingConfig).toEqual({ thinkingLevel: 'LOW' });
     expect(body.generationConfig?.temperature).toBeUndefined();
   });
 

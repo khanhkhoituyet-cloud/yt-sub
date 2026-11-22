@@ -165,7 +165,7 @@ function Watch({ videoId, settings, setLang, needKey }) {
   const [doneUntil, setDoneUntil] = useState(cached?.doneUntil || 0);
   const [complete, setComplete] = useState(!!cached?.complete);
   const [offset, setOffset] = useState(cached?.offset || 0);
-  const [job, setJob] = useState({ running: false, waitingMs: 0, error: '', windowIndex: 0, windowCount: 1 });
+  const [job, setJob] = useState({ running: false, waitingMs: 0, error: '', windowsDone: 0, windowCount: 1 });
   const [activeIdx, setActiveIdx] = useState(-1);
   const [showList, setShowList] = useState(false);
   const [theater, setTheater] = useState(false);
@@ -211,7 +211,12 @@ function Watch({ videoId, settings, setLang, needKey }) {
         needKey();
         return;
       }
-      const from = mode === 'resume' ? doneUntil + 0.1 : 0;
+      const resumeAt = doneUntil;
+      const from = mode === 'resume' ? resumeAt + 0.1 : 0;
+      if (mode === 'resume') {
+        // Các khoảng chạy song song nên có thể còn câu lẻ phía sau chỗ liền mạch: bỏ, làm lại cho đều.
+        setSegments((prev) => prev.filter((s) => s.start <= resumeAt));
+      }
       if (mode === 'new') {
         setSegments([]);
         setDoneUntil(0);
@@ -219,7 +224,7 @@ function Watch({ videoId, settings, setLang, needKey }) {
       }
       const ctrl = new AbortController();
       abortRef.current = ctrl;
-      setJob({ running: true, waitingMs: 0, error: '', windowIndex: 0, windowCount: 1 });
+      setJob({ running: true, waitingMs: 0, error: '', windowsDone: 0, windowCount: 1 });
       // Giữ màn hình sáng trong lúc chạy (iPhone khoá màn hình sẽ làm đứt kết nối).
       let wakeLock = null;
       try {
@@ -241,13 +246,12 @@ function Watch({ videoId, settings, setLang, needKey }) {
           signal: ctrl.signal,
           onSegments: (segs) =>
             setSegments((prev) => {
-              const last = prev.length ? prev[prev.length - 1].start : -Infinity;
-              const fresh = mode === 'resume' ? segs.filter((s) => s.start > last + 0.05) : segs;
+              const fresh = mode === 'resume' ? segs.filter((s) => s.start > resumeAt + 0.05) : segs;
               return normalize([...prev, ...fresh]);
             }),
           onProgress: (p) => {
             setDoneUntil((d) => Math.max(d, p.doneUntil));
-            setJob((j) => ({ ...j, waitingMs: p.waitingMs, reason: p.reason || '', model: p.model, fallback: p.fallback, windowIndex: p.windowIndex, windowCount: p.windowCount }));
+            setJob((j) => ({ ...j, waitingMs: p.waitingMs, reason: p.reason || '', model: p.model, fallback: p.fallback, windowsDone: p.windowsDone, windowCount: p.windowCount }));
           },
         });
         setComplete(true);
@@ -341,7 +345,9 @@ function Watch({ videoId, settings, setLang, needKey }) {
                 <p>
                   {job.waitingMs > 0
                     ? `Gemini báo lỗi, tự thử lại sau ~${Math.round(job.waitingMs / 1000)} giây…`
-                    : `Đang tạo phụ đề… đã tới ${fmtTs(doneUntil)}${total} · ${segments.length} câu`}
+                    : `Đang tạo phụ đề… đã tới ${fmtTs(doneUntil)}${total} · ${segments.length} câu${
+                        job.windowCount > 1 ? ` · xong ${job.windowsDone}/${job.windowCount} phần` : ''
+                      }`}
                   {job.model && (
                     <small className="model">
                       Model: {job.model}
