@@ -165,6 +165,8 @@ function Watch({ videoId, settings, setLang, needKey }) {
   const [doneUntil, setDoneUntil] = useState(cached?.doneUntil || 0);
   const [complete, setComplete] = useState(!!cached?.complete);
   const [offset, setOffset] = useState(cached?.offset || 0);
+  // Trạng thái từng đoạn (xong / làm dở tới đâu), để Tiếp tục không làm lại phần đã có.
+  const [plan, setPlan] = useState(cached?.plan || null);
   const [job, setJob] = useState({ running: false, waitingMs: 0, error: '', windowsDone: 0, windowCount: 1 });
   const [activeIdx, setActiveIdx] = useState(-1);
   const [showList, setShowList] = useState(false);
@@ -188,8 +190,8 @@ function Watch({ videoId, settings, setLang, needKey }) {
   // Lưu lại mỗi khi có thay đổi.
   useEffect(() => {
     if (!segments.length && !doneUntil && !cached) return;
-    saveVideo(videoId, { title: info.title || cached?.title || '', segments, doneUntil, complete, offset });
-  }, [videoId, segments, doneUntil, complete, offset, info.title, cached]);
+    saveVideo(videoId, { title: info.title || cached?.title || '', segments, doneUntil, complete, offset, plan });
+  }, [videoId, segments, doneUntil, complete, offset, plan, info.title, cached]);
 
   // Đồng bộ phụ đề với thời gian video.
   useEffect(() => {
@@ -212,15 +214,14 @@ function Watch({ videoId, settings, setLang, needKey }) {
         return;
       }
       const resumeAt = doneUntil;
-      const from = mode === 'resume' ? resumeAt + 0.1 : 0;
-      if (mode === 'resume') {
-        // Các khoảng chạy song song nên có thể còn câu lẻ phía sau chỗ liền mạch: bỏ, làm lại cho đều.
-        setSegments((prev) => prev.filter((s) => s.start <= resumeAt));
-      }
+      // Có trạng thái từng đoạn thì làm tiếp đúng chỗ dở; dữ liệu cũ (chưa có) thì tiếp từ chỗ liền mạch.
+      const resumePlan = mode === 'resume' && plan?.length ? plan : null;
+      const from = mode === 'resume' && !resumePlan ? resumeAt + 0.1 : 0;
       if (mode === 'new') {
         setSegments([]);
         setDoneUntil(0);
         setComplete(false);
+        setPlan(null);
       }
       const ctrl = new AbortController();
       abortRef.current = ctrl;
@@ -243,14 +244,18 @@ function Watch({ videoId, settings, setLang, needKey }) {
           videoId,
           duration: info.duration,
           startFrom: from,
+          plan: resumePlan,
           signal: ctrl.signal,
           onSegments: (segs) =>
             setSegments((prev) => {
-              const fresh = mode === 'resume' ? segs.filter((s) => s.start > resumeAt + 0.05) : segs;
+              // Phòng trùng: bỏ câu mới nằm sát (dưới 1 giây) một câu đã có.
+              const fresh =
+                mode === 'resume' ? segs.filter((s) => !prev.some((o) => Math.abs(o.start - s.start) < 1)) : segs;
               return normalize([...prev, ...fresh]);
             }),
           onProgress: (p) => {
             setDoneUntil((d) => Math.max(d, p.doneUntil));
+            if (p.plan) setPlan(p.plan);
             setJob((j) => ({ ...j, waitingMs: p.waitingMs, reason: p.reason || '', model: p.model, fallback: p.fallback, windowsDone: p.windowsDone, windowCount: p.windowCount }));
           },
         });
@@ -372,7 +377,10 @@ function Watch({ videoId, settings, setLang, needKey }) {
               </>
             ) : segments.length || doneUntil ? (
               <>
-                <p>Tạm dừng ở {fmtTs(doneUntil)}{total} · {segments.length} câu</p>
+                <p>
+                  Tạm dừng · {segments.length} câu
+                  {plan?.length > 1 ? ` · xong ${plan.filter((w) => w.done).length}/${plan.length} phần` : ` · tới ${fmtTs(doneUntil)}${total}`}
+                </p>
                 <button className="primary" onClick={() => start('resume')} disabled={!info.ready}>
                   Tiếp tục
                 </button>

@@ -174,6 +174,46 @@ describe('transcribe', () => {
     expect(res.doneUntil).toBe(1800);
   });
 
+  it('tiếp tục theo plan đã lưu: bỏ qua đoạn xong, làm tiếp đoạn dở ngay sau câu cuối', async () => {
+    const plan = [
+      { start: 0, end: 600, done: false, lastStart: 300 },
+      { start: 600, end: 1200, done: true, lastStart: 1190 },
+      { start: 1200, end: 1800, done: false, lastStart: null },
+    ];
+    const plans = [];
+    const { ai, got, res } = await run(
+      [{ chunks: [t('5:00|5:02|cũ|x|x\n5:10|5:12|a|a|a\n')] }, { chunks: [t('20:30|20:32|b|b|b\n')] }],
+      { duration: 1800, plan, concurrency: 1, onProgress: (p) => plans.push(p.plan) },
+    );
+    expect(ai.calls).toHaveLength(2);
+    expect(ai.calls[0].contents[0].parts[1].text).toContain('from 5:00 to 10:00');
+    expect(ai.calls[1].contents[0].parts[1].text).toContain('from 20:00 to 30:00');
+    expect(got.map((s) => s.orig)).toEqual(['a', 'b']); // câu 5:00 đã có nên không lấy lại
+    expect(res.plan.every((w) => w.done)).toBe(true);
+    expect(res.doneUntil).toBe(1800);
+    // Trạng thái gửi ra ngoài lưu được bằng JSON (không có Infinity)
+    expect(JSON.parse(JSON.stringify(plans[0]))).toEqual(plans[0]);
+  });
+
+  it('lỗi giữa chừng: plan cuối cùng vẫn ghi lại phần đã làm', async () => {
+    const plans = [];
+    const err = await run(
+      [
+        { chunks: [t('0:10|0:12|a|a|a\n'), { error: apiErr(400, 'API key not valid') }] },
+      ],
+      { duration: 1200, concurrency: 1, onProgress: (p) => plans.push(p.plan) },
+    ).catch((e) => e);
+    expect(err.kind).toBe('key');
+    expect(plans.at(-1)[0]).toMatchObject({ start: 0, end: 600, done: false, lastStart: 10 });
+  });
+
+  it('cả hai model hết lượt trong ngày: báo rõ cả hai', async () => {
+    const day = JSON.stringify({ error: { code: 429, message: 'quotaId: GenerateRequestsPerDayPerProjectPerModel-FreeTier' } });
+    const err = await run([{ error: apiErr(429, day) }, { error: apiErr(429, day) }], { duration: 300, model: 'main', fallbackModel: 'backup' }).catch((e) => e);
+    expect(err.kind).toBe('quota-day');
+    expect(err.message).toContain('Cả model chính và model dự phòng');
+  });
+
   it('tiếp tục từ giữa video (startFrom)', async () => {
     const { ai } = await run([{ chunks: [t('25:00|25:02|x|x|x')] }], { duration: 1800, startFrom: 1500 });
     expect(ai.calls).toHaveLength(1);

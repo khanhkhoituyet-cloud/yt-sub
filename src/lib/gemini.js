@@ -179,10 +179,18 @@ export async function transcribe({
   sleep = sleepDefault,
   maxAttempts = 10,
   concurrency = 2,
+  plan = null,
 }) {
-  const windows = planWindows(duration)
-    .filter((w) => w.end == null || w.end > startFrom)
-    .map((w) => ({ ...w, start: Math.max(w.start, startFrom), done: false, lastStart: -Infinity, waitingMs: 0 }));
+  // plan: trạng thái từng khoảng đã lưu từ lần chạy trước -> chỉ làm tiếp phần còn thiếu.
+  const windows = (
+    Array.isArray(plan) && plan.length
+      ? plan.map((w) => ({ start: w.start, end: w.end ?? null, done: !!w.done, lastStart: w.lastStart ?? -Infinity }))
+      : planWindows(duration)
+          .filter((w) => w.end == null || w.end > startFrom)
+          .map((w) => ({ ...w, start: Math.max(w.start, startFrom), done: false, lastStart: -Infinity }))
+  ).map((w) => ({ ...w, waitingMs: 0 }));
+  const snapshot = () =>
+    windows.map((w) => ({ start: w.start, end: w.end, done: w.done, lastStart: Number.isFinite(w.lastStart) ? w.lastStart : null }));
 
   const models = [model, fallbackModel].filter((m, i, arr) => m && arr.indexOf(m) === i);
   let mi = 0;
@@ -218,6 +226,7 @@ export async function transcribe({
       reason,
       model: models[mi],
       fallback: mi > 0,
+      plan: snapshot(),
     });
 
   // Một khoảng lỗi hẳn thì dừng các khoảng khác.
@@ -228,7 +237,8 @@ export async function transcribe({
   const abortErr = () => Object.assign(new Error('aborted'), { name: 'AbortError' });
 
   async function runWindow(win) {
-    let cur = { start: win.start, end: win.end };
+    // Khoảng làm dở: chép tiếp ngay sau câu cuối đã có.
+    let cur = { start: Number.isFinite(win.lastStart) ? win.lastStart + 0.1 : win.start, end: win.end };
     let attempt = 0;
 
     while (true) {
@@ -271,7 +281,16 @@ export async function transcribe({
           dead.add(usedModel);
           if (dead.has(mi)) {
             const j = nextAlive();
-            if (j === -1) throw describeError(err);
+            if (j === -1) {
+              const e = describeError(err);
+              if (models.length > 1) {
+                e.message = e.message.replace(
+                  'Đã hết lượt miễn phí trong ngày của model này.',
+                  'Cả model chính và model dự phòng đều đã hết lượt miễn phí hôm nay. Phụ đề đã có vẫn được giữ.',
+                );
+              }
+              throw e;
+            }
             mi = j;
           }
           attempt = 0;
@@ -320,7 +339,7 @@ export async function transcribe({
   const worker = async () => {
     while (next < windows.length) {
       const win = windows[next++];
-      await runWindow(win);
+      if (!win.done) await runWindow(win);
     }
   };
 
@@ -335,5 +354,5 @@ export async function transcribe({
     signal?.removeEventListener('abort', onOuterAbort);
   }
   progress();
-  return { doneUntil: contiguous(), complete: true };
+  return { doneUntil: contiguous(), complete: true, plan: snapshot() };
 }
