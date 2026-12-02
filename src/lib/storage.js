@@ -59,3 +59,34 @@ export function listVideos() {
   }
   return out.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
 }
+
+// Model hết lượt miễn phí trong ngày: nhớ tới lúc reset (nửa đêm giờ Thái Bình Dương,
+// khoảng 15h chiều giờ VN) để lần sau dùng thẳng model còn lại, khỏi tốn một lượt gọi.
+const DEAD_KEY = 'ytsub.deadModels';
+
+export function nextPacificMidnight(now = new Date()) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Los_Angeles',
+      hourCycle: 'h23',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    })
+      .formatToParts(now)
+      .map((p) => [p.type, p.value]),
+  );
+  const passed = Number(parts.hour) * 3600 + Number(parts.minute) * 60 + Number(parts.second);
+  return now.getTime() + (86400 - passed) * 1000;
+}
+
+export function loadDeadModels(now = Date.now()) {
+  const map = safeGet(DEAD_KEY) || {};
+  return Object.keys(map).filter((m) => map[m] > now);
+}
+
+export function markModelDead(model, now = new Date()) {
+  const map = safeGet(DEAD_KEY) || {};
+  map[model] = nextPacificMidnight(now);
+  safeSet(DEAD_KEY, map);
+}

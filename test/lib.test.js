@@ -138,3 +138,12 @@ describe('textFor', () => {
     expect(textFor(null, 'vi')).toBe('');
   });
 });
+
+import { nextPacificMidnight } from '../src/lib/storage.js';
+describe('nextPacificMidnight', () => {
+  it('tính đúng lúc reset lượt (nửa đêm giờ Mỹ = 15h giờ VN mùa đông)', () => {
+    // 22:56 giờ VN ngày 2/12 = 07:56 sáng 2/12 giờ Mỹ (PST) -> reset 00:00 3/12 PST = 15:00 3/12 giờ VN
+    const now = new Date('2026-12-02T15:56:00Z');
+    expect(new Date(nextPacificMidnight(now)).toISOString()).toBe('2026-12-03T08:00:00.000Z');
+  });
+});

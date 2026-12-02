@@ -277,6 +277,24 @@ describe('model dự phòng', () => {
   });
 });
 
+describe('chuyển model không chờ', () => {
+  const opts = { duration: 600, model: 'main', fallbackModel: 'backup' };
+  it('model đã biết hết lượt từ lần trước: dùng thẳng model dự phòng', async () => {
+    const { ai } = await run([{ chunks: [t('0:01|0:02|a|a|a')] }], { ...opts, deadModels: ['main'] });
+    expect(ai.calls.map((c) => c.model)).toEqual(['backup']);
+  });
+  it('đều bị đánh dấu hết lượt thì vẫn thử lại (có thể đã reset)', async () => {
+    const { ai } = await run([{ chunks: [t('0:01|0:02|a|a|a')] }], { ...opts, deadModels: ['main', 'backup'] });
+    expect(ai.calls.map((c) => c.model)).toEqual(['main']);
+  });
+  it('503 ở model chính: thử ngay model dự phòng, không chờ', async () => {
+    noSleep.mockClear();
+    const { ai } = await run([{ error: apiErr(503) }, { chunks: [t('0:01|0:02|a|a|a')] }], opts);
+    expect(ai.calls.map((c) => c.model)).toEqual(['main', 'backup']);
+    expect(noSleep).not.toHaveBeenCalled();
+  });
+});
+
 describe('describeError', () => {
   it('phân loại lỗi', () => {
     expect(describeError(apiErr(403)).kind).toBe('key');

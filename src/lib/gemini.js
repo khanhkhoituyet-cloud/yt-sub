@@ -131,7 +131,8 @@ export function describeError(err) {
   if (/api key not valid|API_KEY_INVALID|unauthori[sz]ed/i.test(msg) || status === 401 || status === 403) {
     return new TranscribeError('key', `API key không hợp lệ hoặc chưa có quyền. Kiểm tra lại key trong phần Cài đặt.${detail}`, err);
   }
-  if (status === 429 && isPerDay(msg)) {
+  // Chữ "PerDay" thường chỉ nằm trong phần details (quotaId), không nằm trong câu báo lỗi.
+  if (status === 429 && (isPerDay(msg) || isPerDay(String(err?.message || '')))) {
     return new TranscribeError('quota-day', `Đã hết lượt miễn phí trong ngày của model này. Lượt mới có lại lúc khoảng 15h chiều (giờ VN).${detail}`, err);
   }
   if (status === 429) {
@@ -180,6 +181,8 @@ export async function transcribe({
   maxAttempts = 10,
   concurrency = 2,
   plan = null,
+  deadModels = [], // model đã biết là hết lượt hôm nay (lưu từ lần chạy trước)
+  onModelDead = () => {},
 }) {
   // plan: trạng thái từng khoảng đã lưu từ lần chạy trước -> chỉ làm tiếp phần còn thiếu.
   const windows = (
@@ -196,6 +199,10 @@ export async function transcribe({
   let mi = 0;
   let level = 0;
   const dead = new Set(); // model hết lượt trong ngày hoặc không tồn tại
+  models.forEach((m, i) => deadModels.includes(m) && dead.add(i));
+  if (dead.size >= models.length) dead.clear(); // đều bị đánh dấu thì cứ thử lại (có thể đã reset)
+  while (dead.has(mi)) mi++;
+  const failedAt = new Map(); // model -> lúc vừa lỗi tạm thời (quá tải / giới hạn phút)
   const nextAlive = () => {
     for (let k = 1; k <= models.length; k++) {
       const j = (mi + k) % models.length;
@@ -278,6 +285,7 @@ export async function transcribe({
 
         // Model hết lượt trong ngày / không tồn tại: bỏ hẳn, chuyển ngay sang model khác.
         if (kind === 'quota-day' || status === 404) {
+          if (!dead.has(usedModel) && kind === 'quota-day') onModelDead(models[usedModel]);
           dead.add(usedModel);
           if (dead.has(mi)) {
             const j = nextAlive();
@@ -306,10 +314,19 @@ export async function transcribe({
         if (!retryable || attempt >= maxAttempts - 1) throw describeError(err);
         const wait = retryDelayMs(err, attempt);
         attempt++;
-        // Quá tải / giới hạn tạm thời: lần thử sau dùng model còn lại (luân phiên).
-        if ((status === 503 || status === 429) && usedModel === mi) {
-          const j = nextAlive();
-          if (j !== -1) mi = j;
+        // Quá tải / giới hạn tạm thời: chuyển sang model còn lại. Nếu model đó chưa lỗi gần đây
+        // thì thử ngay, không chờ; cả hai cùng vừa lỗi thì mới chờ.
+        if (status === 503 || status === 429) {
+          failedAt.set(usedModel, Date.now());
+          if (usedModel === mi) {
+            const j = nextAlive();
+            if (j !== -1) mi = j;
+          }
+          if (mi !== usedModel && Date.now() - (failedAt.get(mi) ?? 0) > 60000) {
+            progress(shortReason(err));
+            resumeAfter();
+            continue;
+          }
         }
         win.waitingMs = wait;
         progress(shortReason(err));

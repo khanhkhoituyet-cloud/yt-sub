@@ -3,7 +3,7 @@ import { parseVideoId, watchUrl } from './lib/youtube.js';
 import { fmtTs } from './lib/time.js';
 import { normalize, findActive, textFor } from './lib/segments.js';
 import { transcribe, createClient, pickBaseUrl, DEFAULT_MODEL, DEFAULT_FALLBACK_MODEL } from './lib/gemini.js';
-import { loadSettings, saveSettings, loadVideo, saveVideo, deleteVideo, listVideos } from './lib/storage.js';
+import { loadSettings, saveSettings, loadVideo, saveVideo, deleteVideo, listVideos, loadDeadModels, markModelDead } from './lib/storage.js';
 import { useYouTube } from './lib/useYouTube.js';
 
 const LANGS = [
@@ -245,6 +245,8 @@ function Watch({ videoId, settings, setLang, needKey }) {
           duration: info.duration,
           startFrom: from,
           plan: resumePlan,
+          deadModels: loadDeadModels(),
+          onModelDead: (m) => markModelDead(m),
           signal: ctrl.signal,
           onSegments: (segs) =>
             setSegments((prev) => {

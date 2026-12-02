@@ -110,3 +110,32 @@ describe('proxy', () => {
     expect(await pickBaseUrl('https://x.test', async () => { throw new TypeError('Load failed'); })).toBeUndefined();
   });
 });
+
+describe('hết lượt trong ngày (lỗi thật của Google, chữ PerDay chỉ nằm trong details)', () => {
+  const dayBody = (model) => JSON.stringify({ error: { code: 429,
+    message: `You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: ${model}\nPlease retry in 41.5s.`,
+    status: 'RESOURCE_EXHAUSTED',
+    details: [
+      { '@type': 'type.googleapis.com/google.rpc.QuotaFailure', violations: [{ quotaId: 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', quotaValue: '20' }] },
+      { '@type': 'type.googleapis.com/google.rpc.RetryInfo', retryDelay: '41s' },
+    ] } }, null, 2);
+
+  it('chuyển ngay sang model dự phòng, không chờ, và báo để nhớ model hết lượt', async () => {
+    const upstream = async (url) => {
+      const model = /models\/([^:]+):/.exec(url)[1];
+      if (model === 'gemini-4-hydrogen') return new Response(dayBody(model), { status: 429 });
+      return slowUpstream([ev('0:01|0:02|a|a|a\n')], 1);
+    };
+    const handler = createProxy({ fetchImpl: upstream, heartbeatMs: 5 });
+    vi.stubGlobal('fetch', async (input, init) => handler(new Request(input, init)));
+    const ai = await createClient('k', { baseUrl: 'https://app.test/api/g' });
+    const sleeps = [];
+    const dead = [];
+    const got = [];
+    await transcribe({ ai, videoId: 'dQw4w9WgXcQ', duration: 1500, sleep: async (ms) => sleeps.push(ms),
+      onModelDead: (m) => dead.push(m), onSegments: (s) => got.push(...s) });
+    expect(sleeps).toEqual([]);
+    expect(dead).toEqual(['gemini-4-hydrogen']);
+    expect(got.length).toBeGreaterThan(0);
+  });
+});
