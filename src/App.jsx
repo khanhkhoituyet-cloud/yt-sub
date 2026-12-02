@@ -130,7 +130,7 @@ function Home({ onOpen }) {
                 <button className="item" onClick={() => onOpen(v.id)}>
                   <span className="title">{v.title || v.id}</span>
                   <span className="meta">
-                    {v.count} câu{v.complete ? '' : ' · chưa xong'}
+                    {v.count === 0 ? 'Chưa có phụ đề' : `${v.count} câu${v.complete ? '' : ' · chưa xong'}`}
                   </span>
                 </button>
                 <button
@@ -187,9 +187,9 @@ function Watch({ videoId, settings, setLang, needKey }) {
   segRef.current = segments;
   offsetRef.current = offset;
 
-  // Lưu lại mỗi khi có thay đổi.
+  // Lưu lại mỗi khi có thay đổi. Mở video là lưu luôn vào "Đã xem gần đây",
+  // kể cả khi chưa tạo được phụ đề (VD đang hết lượt), để lần sau khỏi dán lại link.
   useEffect(() => {
-    if (!segments.length && !doneUntil && !cached) return;
     saveVideo(videoId, { title: info.title || cached?.title || '', segments, doneUntil, complete, offset, plan });
   }, [videoId, segments, doneUntil, complete, offset, plan, info.title, cached]);
 
