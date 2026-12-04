@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { parseVideoId, watchUrl } from './lib/youtube.js';
 import { fmtTs } from './lib/time.js';
-import { normalize, findActive, textFor } from './lib/segments.js';
-import { transcribe, createClient, pickBaseUrl, DEFAULT_MODEL, DEFAULT_FALLBACK_MODEL } from './lib/gemini.js';
-import { loadSettings, saveSettings, loadVideo, saveVideo, deleteVideo, listVideos, loadDeadModels, markModelDead } from './lib/storage.js';
+import { findActive, textFor } from './lib/segments.js';
+import { DEFAULT_MODEL, DEFAULT_FALLBACK_MODEL } from './lib/gemini.js';
+import { useJobStore, getVideo, getStatus, updateVideo, startJob, stopJob, removeVideo } from './lib/jobs.js';
+import { loadSettings, saveSettings, listVideos } from './lib/storage.js';
 import { useYouTube } from './lib/useYouTube.js';
 
 const LANGS = [
@@ -69,7 +70,8 @@ export default function App() {
 function Home({ onOpen }) {
   const [input, setInput] = useState('');
   const [error, setError] = useState('');
-  const [recent, setRecent] = useState(listVideos);
+  useJobStore('*'); // cập nhật danh sách khi có video đang dịch ngầm
+  const recent = listVideos();
 
   const open = (text = input) => {
     const id = parseVideoId(text);
@@ -129,16 +131,19 @@ function Home({ onOpen }) {
               <li key={v.id}>
                 <button className="item" onClick={() => onOpen(v.id)}>
                   <span className="title">{v.title || v.id}</span>
-                  <span className="meta">
-                    {v.count === 0 ? 'Chưa có phụ đề' : `${v.count} câu${v.complete ? '' : ' · chưa xong'}`}
+                  <span className={getStatus(v.id).running ? 'meta busy' : 'meta'}>
+                    {getStatus(v.id).running
+                      ? `Đang dịch… ${v.count} câu`
+                      : v.count === 0
+                        ? 'Chưa có phụ đề'
+                        : `${v.count} câu${v.complete ? '' : ' · chưa xong'}`}
                   </span>
                 </button>
                 <button
                   className="ghost del"
                   aria-label="Xoá"
                   onClick={() => {
-                    deleteVideo(v.id);
-                    setRecent(listVideos());
+                    removeVideo(v.id);
                   }}
                 >
                   ✕
@@ -159,15 +164,13 @@ function Home({ onOpen }) {
 function Watch({ videoId, settings, setLang, needKey }) {
   const boxRef = useRef(null);
   const { playerRef, info } = useYouTube(boxRef, videoId);
-  const cached = useRef(loadVideo(videoId)).current;
 
-  const [segments, setSegments] = useState(cached?.segments || []);
-  const [doneUntil, setDoneUntil] = useState(cached?.doneUntil || 0);
-  const [complete, setComplete] = useState(!!cached?.complete);
-  const [offset, setOffset] = useState(cached?.offset || 0);
-  // Trạng thái từng đoạn (xong / làm dở tới đâu), để Tiếp tục không làm lại phần đã có.
-  const [plan, setPlan] = useState(cached?.plan || null);
-  const [job, setJob] = useState({ running: false, waitingMs: 0, error: '', windowsDone: 0, windowCount: 1 });
+  // Phụ đề + trạng thái dịch nằm ở jobs.js (chạy ngầm, rời màn hình này vẫn tiếp tục).
+  useJobStore(videoId);
+  const { segments, doneUntil, complete, offset, plan } = getVideo(videoId);
+  const job = getStatus(videoId);
+  const setOffset = (fn) => updateVideo(videoId, { offset: fn(getVideo(videoId).offset) });
+
   const [activeIdx, setActiveIdx] = useState(-1);
   const [showList, setShowList] = useState(false);
   const [theater, setTheater] = useState(false);
@@ -179,7 +182,6 @@ function Watch({ videoId, settings, setLang, needKey }) {
     document.documentElement.classList.toggle('no-scroll', theater);
     return () => document.documentElement.classList.remove('no-scroll');
   }, [theater]);
-  const abortRef = useRef(null);
   const lang = settings.lang || 'vi';
 
   const segRef = useRef(segments);
@@ -187,11 +189,10 @@ function Watch({ videoId, settings, setLang, needKey }) {
   segRef.current = segments;
   offsetRef.current = offset;
 
-  // Lưu lại mỗi khi có thay đổi. Mở video là lưu luôn vào "Đã xem gần đây",
-  // kể cả khi chưa tạo được phụ đề (VD đang hết lượt), để lần sau khỏi dán lại link.
+  // Mở video là lưu luôn vào "Đã xem gần đây", kể cả khi chưa có phụ đề, để lần sau khỏi dán lại link.
   useEffect(() => {
-    saveVideo(videoId, { title: info.title || cached?.title || '', segments, doneUntil, complete, offset, plan });
-  }, [videoId, segments, doneUntil, complete, offset, plan, info.title, cached]);
+    updateVideo(videoId, info.title ? { title: info.title } : {});
+  }, [videoId, info.title]);
 
   // Đồng bộ phụ đề với thời gian video.
   useEffect(() => {
@@ -205,72 +206,13 @@ function Watch({ videoId, settings, setLang, needKey }) {
     return () => clearInterval(id);
   }, [playerRef]);
 
-  useEffect(() => () => abortRef.current?.abort(), []);
-
-  const start = useCallback(
-    async (mode) => {
-      if (!settings.apiKey) {
-        needKey();
-        return;
-      }
-      const resumeAt = doneUntil;
-      // Có trạng thái từng đoạn thì làm tiếp đúng chỗ dở; dữ liệu cũ (chưa có) thì tiếp từ chỗ liền mạch.
-      const resumePlan = mode === 'resume' && plan?.length ? plan : null;
-      const from = mode === 'resume' && !resumePlan ? resumeAt + 0.1 : 0;
-      if (mode === 'new') {
-        setSegments([]);
-        setDoneUntil(0);
-        setComplete(false);
-        setPlan(null);
-      }
-      const ctrl = new AbortController();
-      abortRef.current = ctrl;
-      setJob({ running: true, waitingMs: 0, error: '', windowsDone: 0, windowCount: 1 });
-      // Giữ màn hình sáng trong lúc chạy (iPhone khoá màn hình sẽ làm đứt kết nối).
-      let wakeLock = null;
-      try {
-        wakeLock = await navigator.wakeLock?.request('screen');
-      } catch {
-        /* không hỗ trợ */
-      }
-      try {
-        // SDK được tải khi cần, để trang mở nhanh hơn.
-        const baseUrl = await pickBaseUrl(window.location.origin);
-        const ai = await createClient(settings.apiKey, { baseUrl });
-        await transcribe({
-          ai,
-          model: settings.model?.trim() || DEFAULT_MODEL,
-          fallbackModel: settings.fallbackModel?.trim() || DEFAULT_FALLBACK_MODEL,
-          videoId,
-          duration: info.duration,
-          startFrom: from,
-          plan: resumePlan,
-          deadModels: loadDeadModels(),
-          onModelDead: (m) => markModelDead(m),
-          signal: ctrl.signal,
-          onSegments: (segs) =>
-            setSegments((prev) => {
-              // Phòng trùng: bỏ câu mới nằm sát (dưới 1 giây) một câu đã có.
-              const fresh =
-                mode === 'resume' ? segs.filter((s) => !prev.some((o) => Math.abs(o.start - s.start) < 1)) : segs;
-              return normalize([...prev, ...fresh]);
-            }),
-          onProgress: (p) => {
-            setDoneUntil((d) => Math.max(d, p.doneUntil));
-            if (p.plan) setPlan(p.plan);
-            setJob((j) => ({ ...j, waitingMs: p.waitingMs, reason: p.reason || '', model: p.model, fallback: p.fallback, windowsDone: p.windowsDone, windowCount: p.windowCount }));
-          },
-        });
-        setComplete(true);
-        setJob((j) => ({ ...j, running: false, waitingMs: 0 }));
-      } catch (e) {
-        setJob((j) => ({ ...j, running: false, waitingMs: 0, error: e.kind === 'abort' ? '' : e.message || String(e) }));
-      } finally {
-        wakeLock?.release?.().catch?.(() => {});
-      }
-    },
-    [settings.apiKey, settings.model, settings.fallbackModel, doneUntil, videoId, info.duration, needKey],
-  );
+  const start = (mode) => {
+    if (!settings.apiKey) {
+      needKey();
+      return;
+    }
+    startJob({ id: videoId, mode, settings, duration: info.duration });
+  };
 
   const seekTo = (seg) => {
     const p = playerRef.current;
@@ -363,7 +305,7 @@ function Watch({ videoId, settings, setLang, needKey }) {
                   )}
                   {job.waitingMs > 0 && job.reason && <small className="reason">{job.reason}</small>}
                 </p>
-                <button className="secondary" onClick={() => abortRef.current?.abort()}>
+                <button className="secondary" onClick={() => stopJob(videoId)}>
                   Dừng
                 </button>
               </>
