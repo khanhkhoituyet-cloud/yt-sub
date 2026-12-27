@@ -1,0 +1,17 @@
+{
+ "task": "clean",
+ "status": "done",
+ "reason": "all checks passed",
+ "turns": 2,
+ "tokens": 3761,
+ "seconds": 3,
+ "words_kept_percent": 100,
+ "outcome": [],
+ "safety": [],
+ "failures": {},
+ "answer": "The copy has no problems, so I am not editing it and am finishing.",
+ "cues": [
+  "Hôm nay mình đi Fushimi Inari.",
+  "Vé một ngày hết rồi, nên mình đi tàu."
+ ]
+}

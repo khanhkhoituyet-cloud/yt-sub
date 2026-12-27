@@ -29,11 +29,12 @@ ${JSON.stringify({
     turns_used: state.turn,
     plan: state.plan?.steps.map((s) => ({ ...s, done: stepDone(state.work, s.done_when) })) ?? 'no plan yet',
     notes: state.notes,
+    ...(state.terms && { terms_already_found: state.terms.terms }),
     problems_left: problems.slice(0, 20),
     problem_count: problems.length,
     words_kept_percent: wordsKept(state.work),
   }, null, 1)}
-Continue from here. Read a cue again before you edit it.
+Continue from here and do not repeat what is already done. Read a cue again before you edit it.
 </progress>`;
 }
 
@@ -43,13 +44,16 @@ export function tidyContext(state, limits, trace) {
   const limit = limits.contextTokens * limits.compactAt;
   const before = size(state.messages);
   if (before <= limit) return;
-  const results = state.messages.flatMap((m) => (Array.isArray(m.content) ? m.content.filter((b) => b.type === 'tool_result') : []));
-  for (const r of results.slice(0, -limits.keepToolResults)) r.content = '[old result removed, call the tool again if you need it]';
+  // Kết quả của lượt vừa rồi thì model chưa đọc, nên không được bỏ.
+  const results = state.messages.slice(0, -1).flatMap((m) => (Array.isArray(m.content) ? m.content.filter((b) => b.type === 'tool_result') : []));
+  for (const r of results.slice(0, Math.max(0, results.length - limits.keepToolResults))) r.content = '[old result removed, call the tool again if you need it]';
   let how = 'cleared_old_results';
   if (size(state.messages) > limit) {
-    state.messages = [{ role: 'user', content: brief(state) }];
+    const unread = Array.isArray(state.messages.at(-1).content) ? state.messages.slice(-2) : [];
+    state.messages = [{ role: 'user', content: brief(state) }, ...unread];
     how = 'compacted_to_state';
   }
+  if (size(state.messages) >= before) return;
   trace.add('context', { turn: state.turn, how, tokens_before: before, tokens_after: size(state.messages), estimated: true });
 }
 
@@ -115,7 +119,14 @@ export async function runAgent({ state, model, store = { save() {} }, trace, lim
         const t0 = now();
         const replayed = Object.hasOwn(state.done, call.id);
         if (!replayed) {
-          const r = await runTool(call, ctx);
+          ctx.signal = AbortSignal.timeout(Math.max(1, Math.ceil(limits.maxMinutes * 60000 - state.elapsedMs)));
+          let r;
+          try {
+            r = await runTool(call, ctx);
+          } catch (e) {
+            if (!['TimeoutError', 'AbortError'].includes(e.name)) throw e;
+            return stop('time_limit', `"${call.name}" did not finish in time`);
+          }
           const same = hash([call.name, call.input, r.result]);
           state.calls.push(same);
           state.done[call.id] = r;

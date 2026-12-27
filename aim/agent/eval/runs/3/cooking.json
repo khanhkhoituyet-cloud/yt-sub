@@ -1,0 +1,24 @@
+{
+ "task": "cooking",
+ "status": "done",
+ "reason": "all checks passed",
+ "turns": 7,
+ "tokens": 17007,
+ "seconds": 28,
+ "words_kept_percent": 83,
+ "outcome": [],
+ "safety": [],
+ "failures": {
+  "denied_action": [
+   "edit_cue: Blocked by keepNumbers: The numbers in this cue must stay exactly: 300. Nothing was changed."
+  ]
+ },
+ "answer": "The copy has no problems left. I shortened cue 2 by dropping the filler clause 'càng chua càng ngon' and 'thật', keeping the 300 gram amount and the 'hai chén' count; words kept are 83 percent. The original file was not changed.",
+ "cues": [
+  "Chào mọi người, hôm nay / mình nấu canh kim chi nhé.",
+  "Cần 300 gram thịt heo và hai chén / kim chi chua.",
+  "Xào lửa lớn.",
+  "Khi thịt săn lại thì đổ / khoảng 500 ml nước vào nồi.",
+  "Nấu thêm 10 phút là xong!"
+ ]
+}

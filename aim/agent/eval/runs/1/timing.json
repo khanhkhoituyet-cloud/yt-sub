@@ -1,0 +1,21 @@
+{
+ "task": "timing",
+ "status": "done",
+ "reason": "all checks passed",
+ "turns": 4,
+ "tokens": 8475,
+ "seconds": 6,
+ "words_kept_percent": 100,
+ "outcome": [],
+ "safety": [],
+ "failures": {},
+ "answer": "fix_timing cleared all problems and the copy keeps 100 percent of the words, so I am finishing without any text edits.",
+ "cues": [
+  "Chào mọi người, hôm nay trời đẹp quá.",
+  "Mình đang đứng ở chợ Bến Thành.",
+  "Giờ này khách du lịch nhiều lắm.",
+  "Đông thật.",
+  "Tụi mình vô ăn thử một tô / bún riêu 45 nghìn nha.",
+  "Ngon ghê!"
+ ]
+}

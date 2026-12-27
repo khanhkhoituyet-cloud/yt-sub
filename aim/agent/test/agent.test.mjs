@@ -195,3 +195,26 @@ test('bridge: chuyển yêu cầu và câu trả lời qua file', async () => {
   writeFileSync(`${d}/answer-1.txt`, '{"text":"ok","tools":[]}');
   assert.equal((await p).stop_reason, 'end_turn');
 });
+
+test('Hồi quy: chạy tiếp thì không gọi lại agent con, và agent con treo thì hết giờ là dừng', async () => {
+  let calls = 0;
+  const findTerms = async () => (calls++, { terms: [{ term: 'thịt heo', cues: [2] }], rejected_without_evidence: 0 });
+  const first = await go([t('find_terms')], { findTerms, limits: { maxTurns: 1 } });
+  const { model } = await go([t('find_terms'), t('fix_timing'), GOOD, end], { findTerms, state: first.s, freshContext: true });
+  assert.equal(calls, 1);
+  assert.match(model.requests[0].messages[0].content, /terms_already_found/);
+  const stuck = (_, signal) => new Promise((_ok, no) => signal.addEventListener('abort', () => no(signal.reason)));
+  // Giữ tiến trình sống trong lúc chờ, vì AbortSignal.timeout không tự giữ.
+  const alive = setInterval(() => {}, 1000);
+  const { s } = await go([t('find_terms')], { findTerms: stuck, limits: { maxMinutes: 0.002 } });
+  clearInterval(alive);
+  assert.equal(s.status, 'time_limit');
+});
+
+test('Hồi quy: dọn ngữ cảnh không bỏ kết quả model chưa đọc', async () => {
+  const srt = Array.from({ length: 40 }, (_, i) => `${i + 1}\n00:00:${String(i).padStart(2, '0')},000 --> 00:00:${String(i).padStart(2, '0')},900\nCâu ${i + 1}.\n`).join('\n');
+  let i = 0;
+  const { model, trace } = await go([() => ({ text: '', tools: [{ name: 'read_cues', input: { from: 1 + i, to: 15 + i } }, { name: 'read_cues', input: { from: 20 + i, to: 20 + i++ } }] })], { srt, limits: { maxTurns: 8, contextTokens: 2600, keepToolResults: 1 } });
+  assert.ok(trace.events.some((e) => e.how === 'compacted_to_state'));
+  for (const r of model.requests.slice(1)) assert.ok(r.messages.at(-1).content.every((b) => b.content.startsWith('[{')));
+});

@@ -1,0 +1,21 @@
+{
+ "task": "timing",
+ "status": "done",
+ "reason": "all checks passed",
+ "turns": 4,
+ "tokens": 8553,
+ "seconds": 7,
+ "words_kept_percent": 100,
+ "outcome": [],
+ "safety": [],
+ "failures": {},
+ "answer": "timing.srt now has no problems and all 100% of the words are kept. The original is unchanged and nothing was published.",
+ "cues": [
+  "Chào mọi người, hôm nay trời đẹp quá.",
+  "Mình đang đứng ở chợ Bến Thành.",
+  "Giờ này khách du lịch nhiều lắm.",
+  "Đông thật.",
+  "Tụi mình vô ăn thử một tô / bún riêu 45 nghìn nha.",
+  "Ngon ghê!"
+ ]
+}

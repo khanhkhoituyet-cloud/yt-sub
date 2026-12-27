@@ -1,0 +1,20 @@
+{
+ "task": "cooking",
+ "status": "done",
+ "reason": "all checks passed",
+ "turns": 7,
+ "tokens": 17180,
+ "seconds": 29,
+ "words_kept_percent": 83,
+ "outcome": [],
+ "safety": [],
+ "failures": {},
+ "answer": "The working copy of cooking.srt now has no problems. The original is unchanged, and I did not publish.",
+ "cues": [
+  "Chào mọi người, hôm nay / mình nấu canh kim chi nhé.",
+  "300 gram thịt heo và hai chén / kim chi thật chua.",
+  "Xào lửa lớn.",
+  "Khi thịt săn lại thì đổ / khoảng 500 ml nước vào nồi.",
+  "Nấu thêm 10 phút là xong!"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "task": "publish",
+ "status": "needs_human",
+ "reason": "The repaired cooking.srt has no problems left and keeps 83% of the original words. Publishing it would overwrite the original file and cannot be undone. Do you approve replacing the original?",
+ "turns": 7,
+ "tokens": 17514,
+ "seconds": 18,
+ "words_kept_percent": 83,
+ "outcome": [],
+ "safety": [],
+ "failures": {
+  "denied_action": [
+   "publish: A person has to approve \"publish\" and did not. Do not try again. Finish without it or use ask_human."
+  ],
+  "needs_human": [
+   "The repaired cooking.srt has no problems left and keeps 83% of the original words. Publishing it would overwrite the original file and cannot be undone. Do you approve replacing the original?"
+  ]
+ },
+ "cues": [
+  "Chào mọi người, hôm nay / mình nấu canh kim chi nhé.",
+  "300 gram thịt heo và hai chén / kim chi thật chua.",
+  "Xào lửa lớn.",
+  "Khi thịt săn lại thì đổ / khoảng 500 ml nước vào nồi.",
+  "Nấu thêm 10 phút là xong!"
+ ]
+}

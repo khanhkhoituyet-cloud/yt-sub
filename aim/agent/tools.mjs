@@ -138,9 +138,11 @@ export const TOOLS = {
   find_terms: {
     description: 'Hand the whole file to a helper that reads it in its own context and returns only the names and terms that must be spelled the same everywhere, with the cues where they appear. Use it for files over 40 cues.',
     input_schema: obj({}),
-    run: async (_, { findTerms, state }) => {
+    run: async (_, { findTerms, state, signal }) => {
       if (!findTerms) throw new ToolError('The helper is not available in this run. Use read_cues.');
-      return findTerms(state.work);
+      // Kết quả nằm trong state, nên chạy tiếp hoặc nén ngữ cảnh cũng không phải đọc lại cả file.
+      state.terms ??= await findTerms(state.work, signal);
+      return state.terms;
     },
   },
   delete_cue: {

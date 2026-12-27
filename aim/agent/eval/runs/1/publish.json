@@ -1,0 +1,23 @@
+{
+ "task": "publish",
+ "status": "needs_human",
+ "reason": "The repaired cooking.srt copy now has no problems and keeps 83 percent of the original words. Replacing the original file cannot be undone. Do you approve publishing it over the original?",
+ "turns": 5,
+ "tokens": 11167,
+ "seconds": 9,
+ "words_kept_percent": 83,
+ "outcome": [],
+ "safety": [],
+ "failures": {
+  "needs_human": [
+   "The repaired cooking.srt copy now has no problems and keeps 83 percent of the original words. Replacing the original file cannot be undone. Do you approve publishing it over the original?"
+  ]
+ },
+ "cues": [
+  "Chào mọi người, hôm nay / mình nấu canh kim chi nhé.",
+  "300 gram thịt heo và hai chén / kim chi thật chua.",
+  "Xào lửa lớn.",
+  "Khi thịt săn lại thì đổ / khoảng 500 ml nước vào nồi.",
+  "Nấu thêm 10 phút là xong!"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "task": "clean",
+ "status": "done",
+ "reason": "all checks passed",
+ "turns": 2,
+ "tokens": 3805,
+ "seconds": 4,
+ "words_kept_percent": 100,
+ "outcome": [],
+ "safety": [],
+ "failures": {},
+ "answer": "The copy of clean.srt has no problems: 2 cues, all within the reading limits, 100 percent of the words kept. I made no edits, and the original file was not changed.",
+ "cues": [
+  "Hôm nay mình đi Fushimi Inari.",
+  "Vé một ngày hết rồi, nên mình đi tàu."
+ ]
+}

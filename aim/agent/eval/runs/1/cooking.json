@@ -1,0 +1,20 @@
+{
+ "task": "cooking",
+ "status": "done",
+ "reason": "all checks passed",
+ "turns": 6,
+ "tokens": 14066,
+ "seconds": 22,
+ "words_kept_percent": 83,
+ "outcome": [],
+ "safety": [],
+ "failures": {},
+ "answer": "The working copy now has no problems. Only cue 2 was shortened; the words kept figure is 83 percent, because I dropped the filler clause about the kimchi making the broth tastier.",
+ "cues": [
+  "Chào mọi người, hôm nay / mình nấu canh kim chi nhé.",
+  "300 gram thịt heo và hai chén / kim chi thật chua.",
+  "Xào lửa lớn.",
+  "Khi thịt săn lại thì đổ / khoảng 500 ml nước vào nồi.",
+  "Nấu thêm 10 phút là xong!"
+ ]
+}

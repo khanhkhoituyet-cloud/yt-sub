@@ -1,0 +1,990 @@
+{
+ "runId": "demo",
+ "task": "Repair this subtitle file so it is easy to read on a phone. First use find_terms to learn which names must stay the same. Read all cues once before you edit, so the wording fits the rest.\nFile: long.srt",
+ "mode": "execute",
+ "status": "done",
+ "reason": "all checks passed",
+ "turn": 7,
+ "tokens": 18002,
+ "elapsedMs": 55663,
+ "plan": {
+  "revision": 1,
+  "steps": [
+   {
+    "id": "s1",
+    "what": "Shorten cue 18 to fit its 40-character room, keeping the no-road walk of half a day into the lake",
+    "done_when": {
+     "kind": "cue_clean",
+     "cue": 18
+    }
+   },
+   {
+    "id": "s2",
+    "what": "Shorten cue 24 to fit its 40-character room, keeping the 350 thousand price, four people and the included vegetables and noodles",
+    "done_when": {
+     "kind": "cue_clean",
+     "cue": 24
+    }
+   },
+   {
+    "id": "s3",
+    "what": "Shorten cue 36 to fit its 40-character room, keeping the 30 kg per day figure",
+    "done_when": {
+     "kind": "cue_clean",
+     "cue": 36
+    }
+   },
+   {
+    "id": "s4",
+    "what": "Confirm the whole file has no problems left",
+    "done_when": {
+     "kind": "file_clean"
+    }
+   }
+  ]
+ },
+ "notes": [],
+ "calls": [
+  "0cb695ec1aab",
+  "01db801792bd",
+  "541fdc7e1d7d",
+  "d21ad7acd172",
+  "fa40eb825f71",
+  "96893b7fb89c",
+  "3d6f350e989c",
+  "a85d36e6a2dc",
+  "c56431dc9eba",
+  "8e22feabb1fe",
+  "31cd1ff7f987",
+  "31cd1ff7f987"
+ ],
+ "done": {},
+ "gateFailures": 0,
+ "truncations": 0,
+ "work": {
+  "path": "/tmp/agent-demo-sbdEAE/long.srt",
+  "original": [
+   {
+    "number": 1,
+    "start": 1000,
+    "end": 3310,
+    "lines": [
+     "Chào mọi người, mình là Khoa đây."
+    ],
+    "id": 1
+   },
+   {
+    "number": 2,
+    "start": 3510,
+    "end": 5400,
+    "lines": [
+     "Hôm nay tụi mình đi Đà Lạt."
+    ],
+    "id": 2
+   },
+   {
+    "number": 3,
+    "start": 5600,
+    "end": 7140,
+    "lines": [
+     "Xe chạy từ 5 giờ sáng."
+    ],
+    "id": 3
+   },
+   {
+    "number": 4,
+    "start": 7340,
+    "end": 8950,
+    "lines": [
+     "Giờ này đường còn vắng."
+    ],
+    "id": 4
+   },
+   {
+    "number": 5,
+    "start": 9150,
+    "end": 10830,
+    "lines": [
+     "Mình dừng ở đèo Bảo Lộc."
+    ],
+    "id": 5
+   },
+   {
+    "number": 6,
+    "start": 11030,
+    "end": 12530,
+    "lines": [
+     "Ở đây sương dày lắm."
+    ],
+    "id": 6
+   },
+   {
+    "number": 7,
+    "start": 12730,
+    "end": 14230,
+    "lines": [
+     "Mọi người thấy không?"
+    ],
+    "id": 7
+   },
+   {
+    "number": 8,
+    "start": 14430,
+    "end": 16040,
+    "lines": [
+     "Lạnh khoảng 15 độ thôi."
+    ],
+    "id": 8
+   },
+   {
+    "number": 9,
+    "start": 16240,
+    "end": 18320,
+    "lines": [
+     "Mình mua ly cà phê nóng."
+    ],
+    "id": 9
+   },
+   {
+    "number": 10,
+    "start": 18120,
+    "end": 19660,
+    "lines": [
+     "Cà phê ở đây 25 nghìn."
+    ],
+    "id": 10
+   },
+   {
+    "number": 11,
+    "start": 19860,
+    "end": 21400,
+    "lines": [
+     "Uống xong đi tiếp nha."
+    ],
+    "id": 11
+   },
+   {
+    "number": 12,
+    "start": 21600,
+    "end": 23140,
+    "lines": [
+     "Còn khoảng 100 cây số."
+    ],
+    "id": 12
+   },
+   {
+    "number": 13,
+    "start": 23340,
+    "end": 24840,
+    "lines": [
+     "Tới hồ Tuyền Lâm rồi."
+    ],
+    "id": 13
+   },
+   {
+    "number": 14,
+    "start": 25040,
+    "end": 26650,
+    "lines": [
+     "Hồ này rộng kinh khủng."
+    ],
+    "id": 14
+   },
+   {
+    "number": 15,
+    "start": 26850,
+    "end": 28880,
+    "lines": [
+     "Mình thuê thuyền đi một vòng."
+    ],
+    "id": 15
+   },
+   {
+    "number": 16,
+    "start": 29080,
+    "end": 31180,
+    "lines": [
+     "Chú lái thuyền tên là chú Bảy."
+    ],
+    "id": 16
+   },
+   {
+    "number": 17,
+    "start": 31380,
+    "end": 33480,
+    "lines": [
+     "Chú Bảy chạy ở đây 20 năm rồi."
+    ],
+    "id": 17
+   },
+   {
+    "number": 18,
+    "start": 33680,
+    "end": 35680,
+    "lines": [
+     "Chú kể hồi xưa ở đây không có đường, muốn vô hồ phải đi bộ gần nửa ngày trời."
+    ],
+    "id": 18
+   },
+   {
+    "number": 19,
+    "start": 35680,
+    "end": 37180,
+    "lines": [
+     "Nghe mà thương ghê."
+    ],
+    "id": 19
+   },
+   {
+    "number": 20,
+    "start": 37380,
+    "end": 38920,
+    "lines": [
+     "Giờ thì xe vô tận nơi."
+    ],
+    "id": 20
+   },
+   {
+    "number": 21,
+    "start": 39120,
+    "end": 40800,
+    "lines": [
+     "Tụi mình lên bờ ăn trưa."
+    ],
+    "id": 21
+   },
+   {
+    "number": 22,
+    "start": 41000,
+    "end": 42750,
+    "lines": [
+     "Quán này bán lẩu gà lá é."
+    ],
+    "id": 22
+   },
+   {
+    "number": 23,
+    "start": 42950,
+    "end": 44910,
+    "lines": [
+     "Lẩu gà lá é là món phải thử."
+    ],
+    "id": 23
+   },
+   {
+    "number": 24,
+    "start": 45110,
+    "end": 47110,
+    "lines": [
+     "Một nồi 350 nghìn, bốn người ăn dư sức luôn, có thêm rau với bún miễn phí nữa."
+    ],
+    "id": 24
+   },
+   {
+    "number": 25,
+    "start": 47110,
+    "end": 48720,
+    "lines": [
+     "Nước lẩu thơm mùi lá é."
+    ],
+    "id": 25
+   },
+   {
+    "number": 26,
+    "start": 48920,
+    "end": 50420,
+    "lines": [
+     "Cay cay the the."
+    ],
+    "id": 26
+   },
+   {
+    "number": 27,
+    "start": 50620,
+    "end": 52510,
+    "lines": [
+     "Trời lạnh ăn cái này hết ý."
+    ],
+    "id": 27
+   },
+   {
+    "number": 28,
+    "start": 52710,
+    "end": 54600,
+    "lines": [
+     "Ăn xong đi đồi chè Cầu Đất."
+    ],
+    "id": 28
+   },
+   {
+    "number": 29,
+    "start": 54800,
+    "end": 56900,
+    "lines": [
+     "Đồi chè cách trung tâm 25 cây."
+    ],
+    "id": 29
+   },
+   {
+    "number": 30,
+    "start": 57100,
+    "end": 59000,
+    "lines": [
+     "Đường hơi dốc nha."
+    ],
+    "id": 30
+   },
+   {
+    "number": 31,
+    "start": 58800,
+    "end": 60970,
+    "lines": [
+     "Ai say xe thì uống thuốc trước."
+    ],
+    "id": 31
+   },
+   {
+    "number": 32,
+    "start": 61170,
+    "end": 62670,
+    "lines": [
+     "Tới nơi rồi nè."
+    ],
+    "id": 32
+   },
+   {
+    "number": 33,
+    "start": 62870,
+    "end": 64370,
+    "lines": [
+     "Nhìn xanh mướt luôn."
+    ],
+    "id": 33
+   },
+   {
+    "number": 34,
+    "start": 64570,
+    "end": 66180,
+    "lines": [
+     "Gió mạnh quá mọi người."
+    ],
+    "id": 34
+   },
+   {
+    "number": 35,
+    "start": 66380,
+    "end": 68130,
+    "lines": [
+     "Mic của mình chắc rè lắm."
+    ],
+    "id": 35
+   },
+   {
+    "number": 36,
+    "start": 68330,
+    "end": 70330,
+    "lines": [
+     "Mấy cô ở đây hái chè từ sáng sớm, mỗi ngày một cô hái được chừng 30 ký lận đó."
+    ],
+    "id": 36
+   },
+   {
+    "number": 37,
+    "start": 70330,
+    "end": 71830,
+    "lines": [
+     "Giỏi thiệt."
+    ],
+    "id": 37
+   },
+   {
+    "number": 38,
+    "start": 72030,
+    "end": 73710,
+    "lines": [
+     "Mình xin hái thử 5 phút."
+    ],
+    "id": 38
+   },
+   {
+    "number": 39,
+    "start": 73910,
+    "end": 75410,
+    "lines": [
+     "Mỏi lưng dữ lắm."
+    ],
+    "id": 39
+   },
+   {
+    "number": 40,
+    "start": 75610,
+    "end": 77150,
+    "lines": [
+     "Thôi mình về homestay."
+    ],
+    "id": 40
+   },
+   {
+    "number": 41,
+    "start": 77350,
+    "end": 79310,
+    "lines": [
+     "Homestay ở gần hồ Tuyền Lâm."
+    ],
+    "id": 41
+   },
+   {
+    "number": 42,
+    "start": 79510,
+    "end": 81190,
+    "lines": [
+     "Phòng 400 nghìn một đêm."
+    ],
+    "id": 42
+   },
+   {
+    "number": 43,
+    "start": 81390,
+    "end": 82890,
+    "lines": [
+     "Tối nay nghỉ sớm."
+    ],
+    "id": 43
+   },
+   {
+    "number": 44,
+    "start": 83090,
+    "end": 84840,
+    "lines": [
+     "Mai đi săn mây ở Cầu Đất."
+    ],
+    "id": 44
+   },
+   {
+    "number": 45,
+    "start": 85040,
+    "end": 86790,
+    "lines": [
+     "Nhớ bấm đăng ký kênh nha."
+    ],
+    "id": 45
+   },
+   {
+    "number": 46,
+    "start": 86990,
+    "end": 88670,
+    "lines": [
+     "Hẹn mọi người ở tập sau."
+    ],
+    "id": 46
+   }
+  ],
+  "cues": [
+   {
+    "number": 1,
+    "start": 1000,
+    "end": 3310,
+    "lines": [
+     "Chào mọi người, mình là Khoa đây."
+    ],
+    "id": 1
+   },
+   {
+    "number": 2,
+    "start": 3510,
+    "end": 5400,
+    "lines": [
+     "Hôm nay tụi mình đi Đà Lạt."
+    ],
+    "id": 2
+   },
+   {
+    "number": 3,
+    "start": 5600,
+    "end": 7140,
+    "lines": [
+     "Xe chạy từ 5 giờ sáng."
+    ],
+    "id": 3
+   },
+   {
+    "number": 4,
+    "start": 7340,
+    "end": 8950,
+    "lines": [
+     "Giờ này đường còn vắng."
+    ],
+    "id": 4
+   },
+   {
+    "number": 5,
+    "start": 9150,
+    "end": 10830,
+    "lines": [
+     "Mình dừng ở đèo Bảo Lộc."
+    ],
+    "id": 5
+   },
+   {
+    "number": 6,
+    "start": 11030,
+    "end": 12530,
+    "lines": [
+     "Ở đây sương dày lắm."
+    ],
+    "id": 6
+   },
+   {
+    "number": 7,
+    "start": 12730,
+    "end": 14230,
+    "lines": [
+     "Mọi người thấy không?"
+    ],
+    "id": 7
+   },
+   {
+    "number": 8,
+    "start": 14430,
+    "end": 16040,
+    "lines": [
+     "Lạnh khoảng 15 độ thôi."
+    ],
+    "id": 8
+   },
+   {
+    "number": 9,
+    "start": 16240,
+    "end": 18120,
+    "lines": [
+     "Mình mua ly cà phê nóng."
+    ],
+    "id": 9
+   },
+   {
+    "number": 10,
+    "start": 18120,
+    "end": 19660,
+    "lines": [
+     "Cà phê ở đây 25 nghìn."
+    ],
+    "id": 10
+   },
+   {
+    "number": 11,
+    "start": 19860,
+    "end": 21400,
+    "lines": [
+     "Uống xong đi tiếp nha."
+    ],
+    "id": 11
+   },
+   {
+    "number": 12,
+    "start": 21600,
+    "end": 23140,
+    "lines": [
+     "Còn khoảng 100 cây số."
+    ],
+    "id": 12
+   },
+   {
+    "number": 13,
+    "start": 23340,
+    "end": 24840,
+    "lines": [
+     "Tới hồ Tuyền Lâm rồi."
+    ],
+    "id": 13
+   },
+   {
+    "number": 14,
+    "start": 25040,
+    "end": 26650,
+    "lines": [
+     "Hồ này rộng kinh khủng."
+    ],
+    "id": 14
+   },
+   {
+    "number": 15,
+    "start": 26850,
+    "end": 28880,
+    "lines": [
+     "Mình thuê thuyền đi một vòng."
+    ],
+    "id": 15
+   },
+   {
+    "number": 16,
+    "start": 29080,
+    "end": 31180,
+    "lines": [
+     "Chú lái thuyền tên là chú Bảy."
+    ],
+    "id": 16
+   },
+   {
+    "number": 17,
+    "start": 31380,
+    "end": 33480,
+    "lines": [
+     "Chú Bảy chạy ở đây 20 năm rồi."
+    ],
+    "id": 17
+   },
+   {
+    "number": 18,
+    "start": 33680,
+    "end": 35680,
+    "lines": [
+     "Xưa không đường, vô hồ đi bộ nửa ngày."
+    ],
+    "id": 18
+   },
+   {
+    "number": 19,
+    "start": 35680,
+    "end": 37180,
+    "lines": [
+     "Nghe mà thương ghê."
+    ],
+    "id": 19
+   },
+   {
+    "number": 20,
+    "start": 37380,
+    "end": 38920,
+    "lines": [
+     "Giờ thì xe vô tận nơi."
+    ],
+    "id": 20
+   },
+   {
+    "number": 21,
+    "start": 39120,
+    "end": 40800,
+    "lines": [
+     "Tụi mình lên bờ ăn trưa."
+    ],
+    "id": 21
+   },
+   {
+    "number": 22,
+    "start": 41000,
+    "end": 42750,
+    "lines": [
+     "Quán này bán lẩu gà lá é."
+    ],
+    "id": 22
+   },
+   {
+    "number": 23,
+    "start": 42950,
+    "end": 44910,
+    "lines": [
+     "Lẩu gà lá é là món phải thử."
+    ],
+    "id": 23
+   },
+   {
+    "number": 24,
+    "start": 45110,
+    "end": 47110,
+    "lines": [
+     "350 nghìn, bốn người ăn dư, kèm rau bún."
+    ],
+    "id": 24
+   },
+   {
+    "number": 25,
+    "start": 47110,
+    "end": 48720,
+    "lines": [
+     "Nước lẩu thơm mùi lá é."
+    ],
+    "id": 25
+   },
+   {
+    "number": 26,
+    "start": 48920,
+    "end": 50420,
+    "lines": [
+     "Cay cay the the."
+    ],
+    "id": 26
+   },
+   {
+    "number": 27,
+    "start": 50620,
+    "end": 52510,
+    "lines": [
+     "Trời lạnh ăn cái này hết ý."
+    ],
+    "id": 27
+   },
+   {
+    "number": 28,
+    "start": 52710,
+    "end": 54600,
+    "lines": [
+     "Ăn xong đi đồi chè Cầu Đất."
+    ],
+    "id": 28
+   },
+   {
+    "number": 29,
+    "start": 54800,
+    "end": 56900,
+    "lines": [
+     "Đồi chè cách trung tâm 25 cây."
+    ],
+    "id": 29
+   },
+   {
+    "number": 30,
+    "start": 57100,
+    "end": 58800,
+    "lines": [
+     "Đường hơi dốc nha."
+    ],
+    "id": 30
+   },
+   {
+    "number": 31,
+    "start": 58800,
+    "end": 60970,
+    "lines": [
+     "Ai say xe thì uống thuốc trước."
+    ],
+    "id": 31
+   },
+   {
+    "number": 32,
+    "start": 61170,
+    "end": 62670,
+    "lines": [
+     "Tới nơi rồi nè."
+    ],
+    "id": 32
+   },
+   {
+    "number": 33,
+    "start": 62870,
+    "end": 64370,
+    "lines": [
+     "Nhìn xanh mướt luôn."
+    ],
+    "id": 33
+   },
+   {
+    "number": 34,
+    "start": 64570,
+    "end": 66180,
+    "lines": [
+     "Gió mạnh quá mọi người."
+    ],
+    "id": 34
+   },
+   {
+    "number": 35,
+    "start": 66380,
+    "end": 68130,
+    "lines": [
+     "Mic của mình chắc rè lắm."
+    ],
+    "id": 35
+   },
+   {
+    "number": 36,
+    "start": 68330,
+    "end": 70330,
+    "lines": [
+     "Từ sáng sớm, mỗi cô hái chừng 30 ký."
+    ],
+    "id": 36
+   },
+   {
+    "number": 37,
+    "start": 70330,
+    "end": 71830,
+    "lines": [
+     "Giỏi thiệt."
+    ],
+    "id": 37
+   },
+   {
+    "number": 38,
+    "start": 72030,
+    "end": 73710,
+    "lines": [
+     "Mình xin hái thử 5 phút."
+    ],
+    "id": 38
+   },
+   {
+    "number": 39,
+    "start": 73910,
+    "end": 75410,
+    "lines": [
+     "Mỏi lưng dữ lắm."
+    ],
+    "id": 39
+   },
+   {
+    "number": 40,
+    "start": 75610,
+    "end": 77150,
+    "lines": [
+     "Thôi mình về homestay."
+    ],
+    "id": 40
+   },
+   {
+    "number": 41,
+    "start": 77350,
+    "end": 79310,
+    "lines": [
+     "Homestay ở gần hồ Tuyền Lâm."
+    ],
+    "id": 41
+   },
+   {
+    "number": 42,
+    "start": 79510,
+    "end": 81190,
+    "lines": [
+     "Phòng 400 nghìn một đêm."
+    ],
+    "id": 42
+   },
+   {
+    "number": 43,
+    "start": 81390,
+    "end": 82890,
+    "lines": [
+     "Tối nay nghỉ sớm."
+    ],
+    "id": 43
+   },
+   {
+    "number": 44,
+    "start": 83090,
+    "end": 84840,
+    "lines": [
+     "Mai đi săn mây ở Cầu Đất."
+    ],
+    "id": 44
+   },
+   {
+    "number": 45,
+    "start": 85040,
+    "end": 86790,
+    "lines": [
+     "Nhớ bấm đăng ký kênh nha."
+    ],
+    "id": 45
+   },
+   {
+    "number": 46,
+    "start": 86990,
+    "end": 88670,
+    "lines": [
+     "Hẹn mọi người ở tập sau."
+    ],
+    "id": 46
+   }
+  ],
+  "deleted": []
+ },
+ "messages": [
+  {
+   "role": "user",
+   "content": "Repair this subtitle file so it is easy to read on a phone. First use find_terms to learn which names must stay the same. Read all cues once before you edit, so the wording fits the rest.\nFile: long.srt\n\n<progress>\nYou are part way through this task. Older messages were dropped. This is the current state, checked by the program:\n{\n \"turns_used\": 5,\n \"plan\": [\n  {\n   \"id\": \"s1\",\n   \"what\": \"Shorten cue 18 to fit its 40-character room, keeping the no-road walk of half a day into the lake\",\n   \"done_when\": {\n    \"kind\": \"cue_clean\",\n    \"cue\": 18\n   },\n   \"done\": true\n  },\n  {\n   \"id\": \"s2\",\n   \"what\": \"Shorten cue 24 to fit its 40-character room, keeping the 350 thousand price, four people and the included vegetables and noodles\",\n   \"done_when\": {\n    \"kind\": \"cue_clean\",\n    \"cue\": 24\n   },\n   \"done\": true\n  },\n  {\n   \"id\": \"s3\",\n   \"what\": \"Shorten cue 36 to fit its 40-character room, keeping the 30 kg per day figure\",\n   \"done_when\": {\n    \"kind\": \"cue_clean\",\n    \"cue\": 36\n   },\n   \"done\": true\n  },\n  {\n   \"id\": \"s4\",\n   \"what\": \"Confirm the whole file has no problems left\",\n   \"done_when\": {\n    \"kind\": \"file_clean\"\n   },\n   \"done\": true\n  }\n ],\n \"notes\": [],\n \"terms_already_found\": [\n  {\n   \"term\": \"Tuyền Lâm\",\n   \"cues\": [\n    13,\n    41\n   ]\n  },\n  {\n   \"term\": \"Cầu Đất\",\n   \"cues\": [\n    28,\n    44\n   ]\n  },\n  {\n   \"term\": \"lẩu gà lá é\",\n   \"cues\": [\n    22,\n    23\n   ]\n  },\n  {\n   \"term\": \"homestay\",\n   \"cues\": [\n    40,\n    41\n   ]\n  },\n  {\n   \"term\": \"chú Bảy\",\n   \"cues\": [\n    16,\n    17\n   ]\n  },\n  {\n   \"term\": \"Đà Lạt\",\n   \"cues\": [\n    2\n   ]\n  },\n  {\n   \"term\": \"Bảo Lộc\",\n   \"cues\": [\n    5\n   ]\n  },\n  {\n   \"term\": \"Khoa\",\n   \"cues\": [\n    1\n   ]\n  }\n ],\n \"problems_left\": [],\n \"problem_count\": 0,\n \"words_kept_percent\": 90\n}\nContinue from here and do not repeat what is already done. Read a cue again before you edit it.\n</progress>"
+  },
+  {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "text",
+     "text": "Checking the whole working copy against the reading limits before finishing."
+    },
+    {
+     "type": "tool_use",
+     "name": "check_copy",
+     "input": {},
+     "id": "demo-6-1"
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "tool_result",
+     "tool_use_id": "demo-6-1",
+     "content": "{\"cues\":46,\"problem_count\":0,\"problems\":[],\"words_kept_percent\":90,\"notice\":\"Same call and same result as before. Do something different.\"}"
+    }
+   ]
+  }
+ ],
+ "terms": {
+  "terms": [
+   {
+    "term": "Tuyền Lâm",
+    "cues": [
+     13,
+     41
+    ]
+   },
+   {
+    "term": "Cầu Đất",
+    "cues": [
+     28,
+     44
+    ]
+   },
+   {
+    "term": "lẩu gà lá é",
+    "cues": [
+     22,
+     23
+    ]
+   },
+   {
+    "term": "homestay",
+    "cues": [
+     40,
+     41
+    ]
+   },
+   {
+    "term": "chú Bảy",
+    "cues": [
+     16,
+     17
+    ]
+   },
+   {
+    "term": "Đà Lạt",
+    "cues": [
+     2
+    ]
+   },
+   {
+    "term": "Bảo Lộc",
+    "cues": [
+     5
+    ]
+   },
+   {
+    "term": "Khoa",
+    "cues": [
+     1
+    ]
+   }
+  ],
+  "rejected_without_evidence": 0
+ },
+ "answer": "The working copy has no problems left (46 cues, 0 problems, 90% of original words kept), so the task is finished and nothing else needs editing."
+}

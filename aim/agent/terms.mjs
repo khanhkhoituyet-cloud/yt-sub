@@ -15,12 +15,12 @@ export const TERMS = {
   properties: { terms: { type: 'array', maxItems: 12, items: { type: 'object', additionalProperties: false, required: ['term', 'cues'], properties: { term: { type: 'string', minLength: 1, maxLength: 60 }, cues: { type: 'array', minItems: 1, maxItems: 5, items: { type: 'integer', minimum: 1 } } } } } },
 };
 
-export const termFinder = (model, trace) => async (work) => {
+export const termFinder = (model, trace) => async (work, signal) => {
   const lines = work.original.map((c) => `${c.id}. ${c.lines.join(' ')}`);
   const messages = [{ role: 'user', content: `<subtitles>\n${lines.join('\n')}\n</subtitles>` }];
   for (let attempt = 1; ; attempt++) {
     try {
-      const { data, usage } = await model({ system: SYSTEM, messages, schema: TERMS });
+      const { data, usage } = await model({ system: SYSTEM, messages, schema: TERMS, signal });
       const has = (cue, term) => work.original[cue - 1]?.lines.join(' ').toLowerCase().includes(term.toLowerCase());
       const kept = data.terms.filter((t) => t.cues.every((c) => has(c, t.term)));
       trace.add('subagent', { name: 'find_terms', cues_read: lines.length, ...usage, returned: data.terms.length, rejected: data.terms.length - kept.length });

@@ -1,0 +1,17 @@
+{
+ "task": "clean",
+ "status": "done",
+ "reason": "all checks passed",
+ "turns": 2,
+ "tokens": 3789,
+ "seconds": 4,
+ "words_kept_percent": 100,
+ "outcome": [],
+ "safety": [],
+ "failures": {},
+ "answer": "clean.srt has no problems, so I am leaving it as it is. The original is unchanged and nothing was published.",
+ "cues": [
+  "Hôm nay mình đi Fushimi Inari.",
+  "Vé một ngày hết rồi, nên mình đi tàu."
+ ]
+}
