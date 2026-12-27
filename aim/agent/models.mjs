@@ -67,9 +67,9 @@ export const scripted = (replies) => {
 };
 
 // Claude Code trên máy, dùng tài khoản đang đăng nhập. Tắt hết tool có sẵn: chỉ harness này được chạy tool.
-export function claudeCli({ id = MODEL, command = 'claude' } = {}) {
+export function claudeCli({ id = MODEL, command = 'claude', effort } = {}) {
   const model = ({ schema, signal, ...request }) => new Promise((resolve, reject) => {
-    const args = ['-p', '--model', id, '--tools', '', '--strict-mcp-config', '--setting-sources', '', '--no-session-persistence', '--output-format', 'json', '--json-schema', JSON.stringify(schema ?? REPLY)];
+    const args = ['-p', '--model', id, '--tools', '', '--strict-mcp-config', '--setting-sources', '', '--no-session-persistence', '--output-format', 'json', '--json-schema', JSON.stringify(schema ?? REPLY), ...(effort ? ['--effort', effort] : [])];
     const child = spawn(command, [...args, '--system-prompt', request.system], { stdio: ['pipe', 'pipe', 'pipe'], signal });
     let out = '';
     child.stdout.on('data', (d) => (out += d));

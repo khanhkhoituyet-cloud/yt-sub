@@ -76,6 +76,7 @@ Agent chỉ phải chạy 1 trong 24 lần (cooking, lần 3). Lần đó tốn 
 - Kết quả đo với Claude Haiku. Số token là ước lượng theo độ dài chữ.
 - Bước kiểm nghĩa cũng là model nên có thể sót. Vì vậy bước cuối luôn cho người xem từng câu đã đổi.
 - Rút gọn làm mất lời chào và vài chi tiết phụ. Giữ lại khoảng 54–89% số từ ở các file có câu phải rút.
+- Sau khi đo ở [aim/effort](../effort), bước rút gọn chạy ở mức effort low. Bảng kết quả ở trên đo trước thay đổi này.
 - Bảng trên so với kết quả agent đã đo ở phần Agent, không phải chạy lại cùng lúc.
 
 ## Test

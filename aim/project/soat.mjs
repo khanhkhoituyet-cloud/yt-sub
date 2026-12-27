@@ -76,8 +76,9 @@ const approve = async (s) => {
 const publish = (s) => { if (!existsSync(target)) writeFileSync(target, format(s.work.cues), { flag: 'wx' }); };
 
 const cli = claudeCli();
+const quick = claudeCli({ effort: 'low' }); // đã đo ở aim/effort: mức cao hơn không tốt hơn cho việc rút gọn
 console.log(`Mã lần chạy: ${runId}`);
-await review(state, { models: { main: cli, agent: cli, judge: cli }, readProblems, approve, publish, store }, { budget: new Budget({ calls: 12, tokens: 90000 }), trace });
+await review(state, { models: { main: quick, agent: cli, judge: cli }, readProblems, approve, publish, store }, { budget: new Budget({ calls: 12, tokens: 90000 }), trace });
 await host?.close();
 
 const SAY = { clean: 'Phụ đề đã tốt, không cần sửa.', published: `Đã ghi ${target}`, waiting: `Chưa ghi gì. Duyệt sau bằng: node aim/project/soat.mjs --tiep ${runId}`, stopped: `Dừng: ${state.why}\nChạy tiếp: node aim/project/soat.mjs --tiep ${runId}` };
