@@ -1,0 +1,106 @@
+{
+ "id": "q11",
+ "question": "App đang dùng model Gemini nào?",
+ "status": "answered",
+ "answer": "App dùng Gemini API với model gemini-4-hydrogen, theo phần giới thiệu trong README.",
+ "tried": [
+  "App đang dùng model Gemini nào?"
+ ],
+ "sources": [
+  {
+   "id": "README.md#1",
+   "source": "README.md",
+   "line": 1,
+   "title": "YT Sub",
+   "date": "2026-11-21",
+   "quote": "Dùng Gemini API (model `gemini-4-hydrogen`, gói miễn phí) để nghe video, chép lời và dịch."
+  }
+ ],
+ "used": {
+  "calls": 2,
+  "tokens": 2615,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:55:43.476Z",
+   "trace_id": "rag-q11",
+   "type": "search",
+   "n": 1,
+   "query": "App đang dùng model Gemini nào?",
+   "hits": [
+    {
+     "id": "aim/p01/README.md#4",
+     "score": 13.18
+    },
+    {
+     "id": "README.md#1",
+     "score": 11.33
+    },
+    {
+     "id": "aim/p03/README.md#7",
+     "score": 8.19
+    },
+    {
+     "id": "aim/p03/README.md#1",
+     "score": 8.1
+    },
+    {
+     "id": "docs/huong-dan.md#6",
+     "score": 7.72
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:55:46.687Z",
+   "trace_id": "rag-q11",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 3210,
+   "input_tokens": 1204,
+   "output_tokens": 90,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:55:46.688Z",
+   "trace_id": "rag-q11",
+   "type": "check",
+   "ok": false,
+   "problems": [
+    "these numbers are in the answer but not in any quote: 21, 11, 2026"
+   ]
+  },
+  {
+   "time": "2026-12-27T04:55:49.299Z",
+   "trace_id": "rag-q11",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2611,
+   "input_tokens": 1248,
+   "output_tokens": 73,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:55:49.299Z",
+   "trace_id": "rag-q11",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:55:49.299Z",
+   "trace_id": "rag-q11",
+   "type": "stop",
+   "status": "answered",
+   "calls": 2,
+   "tokens": 2615,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

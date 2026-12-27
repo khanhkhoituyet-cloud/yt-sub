@@ -9,6 +9,7 @@ export const SYSTEM = `You answer questions about the YT Sub project from passag
 <rules>
 - First copy the sentences that answer the question into "quotes", word for word, each with the id of its passage. Then write "answer" from those quotes only.
 - Write "answer" in plain Vietnamese, one to three sentences, for someone who has not read the documents. Do not write passage ids in it.
+- Answer only what was asked. Every claim and every step in "answer" is in one of your quotes: quote another sentence when you need it, and leave out a claim you cannot quote. The reader sees only the answer and the quotes, so a claim without a quote looks made up.
 - When passages disagree, follow the one with the most recent date and say that an older one differs.
 - When the passages do not hold the answer, set "found" to false, leave "quotes" empty and set "answer" to exactly "${NOT_FOUND}" Do this also when they hold something related that does not answer the question. A wrong answer costs the reader more than no answer.
 - With "found" false, put a different search in "search" if other words could find it, otherwise an empty string. With "found" true, "search" is an empty string.

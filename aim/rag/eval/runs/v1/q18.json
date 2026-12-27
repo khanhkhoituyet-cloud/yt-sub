@@ -1,0 +1,85 @@
+{
+ "id": "q18",
+ "question": "Mỗi dòng phụ đề tối đa bao nhiêu ký tự?",
+ "status": "answered",
+ "answer": "Theo giới hạn mà skill kiểm phụ đề dùng, mỗi dòng phụ đề tối đa 42 ký tự. Đây là con số dùng khi chấm kết quả trong tài liệu thử nghiệm, nên bạn nên kiểm lại với skill nếu cần chắc chắn.",
+ "tried": [
+  "Mỗi dòng phụ đề tối đa bao nhiêu ký tự?"
+ ],
+ "sources": [
+  {
+   "id": "aim/skill/README.md#4",
+   "source": "aim/skill/README.md",
+   "line": 32,
+   "title": "S01, S03 – S07 · Skill `subtitle-review` > S03: so với khi không có skill",
+   "date": "2026-12-27",
+   "quote": "\"Hết lỗi\" được chấm theo đúng các giới hạn của skill (42 ký tự một dòng, 20 ký tự một giây)."
+  }
+ ],
+ "used": {
+  "calls": 1,
+  "tokens": 1683,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:55:50.047Z",
+   "trace_id": "rag-q18",
+   "type": "search",
+   "n": 1,
+   "query": "Mỗi dòng phụ đề tối đa bao nhiêu ký tự?",
+   "hits": [
+    {
+     "id": "aim/p03/README.md#5",
+     "score": 18.28
+    },
+    {
+     "id": "aim/orchestrator/README.md#6",
+     "score": 12.76
+    },
+    {
+     "id": "aim/skill/README.md#4",
+     "score": 12.64
+    },
+    {
+     "id": "aim/agent/README.md#8",
+     "score": 9.59
+    },
+    {
+     "id": "README.md#6",
+     "score": 9.56
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:55:54.867Z",
+   "trace_id": "rag-q18",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 4820,
+   "input_tokens": 1577,
+   "output_tokens": 106,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:55:54.867Z",
+   "trace_id": "rag-q18",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:55:54.867Z",
+   "trace_id": "rag-q18",
+   "type": "stop",
+   "status": "answered",
+   "calls": 1,
+   "tokens": 1683,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

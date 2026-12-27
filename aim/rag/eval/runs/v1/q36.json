@@ -1,0 +1,125 @@
+{
+ "id": "q36",
+ "question": "Máy chủ Vercel của app đặt ở nước nào?",
+ "status": "not_found",
+ "answer": "Không tìm thấy trong tài liệu.",
+ "sources": [],
+ "tried": [
+  "Máy chủ Vercel của app đặt ở nước nào?",
+  "vùng region máy chủ function Vercel"
+ ],
+ "used": {
+  "calls": 2,
+  "tokens": 2982,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:56:08.124Z",
+   "trace_id": "rag-q36",
+   "type": "search",
+   "n": 1,
+   "query": "Máy chủ Vercel của app đặt ở nước nào?",
+   "hits": [
+    {
+     "id": "docs/huong-dan.md#6",
+     "score": 11.96
+    },
+    {
+     "id": "README.md#3",
+     "score": 11.48
+    },
+    {
+     "id": "aim/p02/README.md#4",
+     "score": 8.23
+    },
+    {
+     "id": "README.md#4",
+     "score": 7.46
+    },
+    {
+     "id": "docs/huong-dan.md#4",
+     "score": 7.35
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:56:10.332Z",
+   "trace_id": "rag-q36",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2208,
+   "input_tokens": 1342,
+   "output_tokens": 34,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:56:10.332Z",
+   "trace_id": "rag-q36",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:56:10.332Z",
+   "trace_id": "rag-q36",
+   "type": "search",
+   "n": 2,
+   "query": "vùng region máy chủ function Vercel",
+   "hits": [
+    {
+     "id": "README.md#2",
+     "score": 8.71
+    },
+    {
+     "id": "README.md#4",
+     "score": 7.43
+    },
+    {
+     "id": "docs/huong-dan.md#6",
+     "score": 7.42
+    },
+    {
+     "id": "README.md#3",
+     "score": 5.93
+    },
+    {
+     "id": "docs/huong-dan.md#4",
+     "score": 4.54
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:56:13.144Z",
+   "trace_id": "rag-q36",
+   "type": "model",
+   "step": "answer-2",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2812,
+   "input_tokens": 1572,
+   "output_tokens": 34,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:56:13.144Z",
+   "trace_id": "rag-q36",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:56:13.144Z",
+   "trace_id": "rag-q36",
+   "type": "stop",
+   "status": "not_found",
+   "calls": 2,
+   "tokens": 2982,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

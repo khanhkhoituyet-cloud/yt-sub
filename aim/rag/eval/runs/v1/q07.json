@@ -1,0 +1,122 @@
+{
+ "id": "q07",
+ "question": "Video dài hơn bao nhiêu phút thì bị chia đoạn?",
+ "status": "answered",
+ "answer": "Video dài hơn 12 phút sẽ được chia thành các đoạn 10 phút. Một tài liệu cũ hơn ghi mốc 25 phút, khác với thông tin mới nhất này.",
+ "tried": [
+  "Video dài hơn bao nhiêu phút thì bị chia đoạn?"
+ ],
+ "sources": [
+  {
+   "id": "docs/huong-dan.md#4",
+   "source": "docs/huong-dan.md",
+   "line": 11,
+   "title": "Hướng dẫn dùng YT Sub > Các bước",
+   "date": "2026-12-27",
+   "quote": "video dài hơn 12 phút được chia thành các đoạn 10 phút"
+  },
+  {
+   "id": "README.md#2",
+   "source": "README.md",
+   "line": 6,
+   "title": "YT Sub > Cách hoạt động",
+   "date": "2026-11-21",
+   "quote": "Video dài hơn 12 phút được chia thành các đoạn 10 phút và gọi lần lượt."
+  },
+  {
+   "id": "README.md#6",
+   "source": "README.md",
+   "line": 36,
+   "title": "YT Sub > Checklist thử trên iPhone",
+   "date": "2026-11-21",
+   "quote": "Video dài (> 25 phút): chia đoạn"
+  }
+ ],
+ "used": {
+  "calls": 2,
+  "tokens": 3242,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:55:36.060Z",
+   "trace_id": "rag-q07",
+   "type": "search",
+   "n": 1,
+   "query": "Video dài hơn bao nhiêu phút thì bị chia đoạn?",
+   "hits": [
+    {
+     "id": "README.md#6",
+     "score": 28.07
+    },
+    {
+     "id": "docs/huong-dan.md#4",
+     "score": 25.78
+    },
+    {
+     "id": "README.md#2",
+     "score": 19.63
+    },
+    {
+     "id": "aim/orchestrator/README.md#6",
+     "score": 11.24
+    },
+    {
+     "id": "docs/huong-dan.md#6",
+     "score": 8.63
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:55:47.602Z",
+   "trace_id": "rag-q07",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 11541,
+   "input_tokens": 1476,
+   "output_tokens": 120,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:55:47.603Z",
+   "trace_id": "rag-q07",
+   "type": "check",
+   "ok": false,
+   "problems": [
+    "these numbers are in the answer but not in any quote: 21, 11, 2026, 25"
+   ]
+  },
+  {
+   "time": "2026-12-27T04:55:50.312Z",
+   "trace_id": "rag-q07",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2709,
+   "input_tokens": 1521,
+   "output_tokens": 125,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:55:50.312Z",
+   "trace_id": "rag-q07",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:55:50.312Z",
+   "trace_id": "rag-q07",
+   "type": "stop",
+   "status": "answered",
+   "calls": 2,
+   "tokens": 3242,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

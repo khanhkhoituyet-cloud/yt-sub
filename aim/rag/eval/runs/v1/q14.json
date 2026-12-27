@@ -1,0 +1,93 @@
+{
+ "id": "q14",
+ "question": "Chủ video tắt nhúng thì xem bằng cách nào?",
+ "status": "answered",
+ "answer": "Khi chủ video tắt phát ở trang khác, app không phát được video. Bạn bấm Mở trên YouTube để xem trên YouTube.",
+ "tried": [
+  "Chủ video tắt nhúng thì xem bằng cách nào?"
+ ],
+ "sources": [
+  {
+   "id": "docs/huong-dan.md#6",
+   "source": "docs/huong-dan.md",
+   "line": 23,
+   "title": "Hướng dẫn dùng YT Sub > Bảng lỗi hay gặp và cách xử lý",
+   "date": "2026-12-27",
+   "quote": "Chủ video đã tắt phát trên trang khác, nên không xem được trong app. Bạn vẫn có thể mở trên YouTube."
+  },
+  {
+   "id": "docs/huong-dan.md#6",
+   "source": "docs/huong-dan.md",
+   "line": 23,
+   "title": "Hướng dẫn dùng YT Sub > Bảng lỗi hay gặp và cách xử lý",
+   "date": "2026-12-27",
+   "quote": "Bấm **Mở trên YouTube** để xem trên YouTube."
+  }
+ ],
+ "used": {
+  "calls": 1,
+  "tokens": 1581,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:55:49.300Z",
+   "trace_id": "rag-q14",
+   "type": "search",
+   "n": 1,
+   "query": "Chủ video tắt nhúng thì xem bằng cách nào?",
+   "hits": [
+    {
+     "id": "README.md#6",
+     "score": 18.3
+    },
+    {
+     "id": "docs/huong-dan.md#6",
+     "score": 16.34
+    },
+    {
+     "id": "docs/huong-dan.md#2",
+     "score": 15.65
+    },
+    {
+     "id": "docs/huong-dan.md#4",
+     "score": 10.19
+    },
+    {
+     "id": "aim/multi/README.md#3",
+     "score": 9.46
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:55:52.412Z",
+   "trace_id": "rag-q14",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 3111,
+   "input_tokens": 1472,
+   "output_tokens": 109,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:55:52.412Z",
+   "trace_id": "rag-q14",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:55:52.412Z",
+   "trace_id": "rag-q14",
+   "type": "stop",
+   "status": "answered",
+   "calls": 1,
+   "tokens": 1581,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

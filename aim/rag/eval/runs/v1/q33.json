@@ -1,0 +1,125 @@
+{
+ "id": "q33",
+ "question": "Phụ đề có xuất ra file Word được không?",
+ "status": "not_found",
+ "answer": "Không tìm thấy trong tài liệu.",
+ "sources": [],
+ "tried": [
+  "Phụ đề có xuất ra file Word được không?",
+  "xuất phụ đề định dạng docx Word"
+ ],
+ "used": {
+  "calls": 2,
+  "tokens": 4053,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:56:04.106Z",
+   "trace_id": "rag-q33",
+   "type": "search",
+   "n": 1,
+   "query": "Phụ đề có xuất ra file Word được không?",
+   "hits": [
+    {
+     "id": "aim/mcp/README.md#3",
+     "score": 11.86
+    },
+    {
+     "id": "aim/multi/README.md#1",
+     "score": 11.02
+    },
+    {
+     "id": "aim/agent/README.md#4",
+     "score": 10.93
+    },
+    {
+     "id": "aim/agent/README.md#2",
+     "score": 8.09
+    },
+    {
+     "id": "aim/multi/README.md#4",
+     "score": 6.43
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:56:06.214Z",
+   "trace_id": "rag-q33",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2108,
+   "input_tokens": 1590,
+   "output_tokens": 33,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:56:06.214Z",
+   "trace_id": "rag-q33",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:56:06.215Z",
+   "trace_id": "rag-q33",
+   "type": "search",
+   "n": 2,
+   "query": "xuất phụ đề định dạng docx Word",
+   "hits": [
+    {
+     "id": "aim/multi/README.md#1",
+     "score": 7.78
+    },
+    {
+     "id": "aim/p03/README.md#3",
+     "score": 7.76
+    },
+    {
+     "id": "aim/p01/README.md#1",
+     "score": 7.53
+    },
+    {
+     "id": "aim/p01/README.md#3",
+     "score": 6.48
+    },
+    {
+     "id": "aim/orchestrator/README.md#1",
+     "score": 6.34
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:56:08.123Z",
+   "trace_id": "rag-q33",
+   "type": "model",
+   "step": "answer-2",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1908,
+   "input_tokens": 2397,
+   "output_tokens": 33,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:56:08.123Z",
+   "trace_id": "rag-q33",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:56:08.123Z",
+   "trace_id": "rag-q33",
+   "type": "stop",
+   "status": "not_found",
+   "calls": 2,
+   "tokens": 4053,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

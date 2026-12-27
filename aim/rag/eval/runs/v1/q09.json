@@ -1,0 +1,85 @@
+{
+ "id": "q09",
+ "question": "Hết lượt miễn phí thì mấy giờ có lại?",
+ "status": "answered",
+ "answer": "Lượt miễn phí trong ngày của model đó có lại lúc khoảng 15h chiều theo giờ Việt Nam. Khi đó bạn chờ tới chiều rồi bấm Tiếp tục.",
+ "tried": [
+  "Hết lượt miễn phí thì mấy giờ có lại?"
+ ],
+ "sources": [
+  {
+   "id": "docs/huong-dan.md#5",
+   "source": "docs/huong-dan.md",
+   "line": 23,
+   "title": "Hướng dẫn dùng YT Sub > Bảng lỗi hay gặp và cách xử lý",
+   "date": "2026-12-27",
+   "quote": "Đã hết lượt miễn phí trong ngày của model này. Lượt mới có lại lúc khoảng 15h chiều (giờ VN)."
+  }
+ ],
+ "used": {
+  "calls": 1,
+  "tokens": 1543,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:55:36.087Z",
+   "trace_id": "rag-q09",
+   "type": "search",
+   "n": 1,
+   "query": "Hết lượt miễn phí thì mấy giờ có lại?",
+   "hits": [
+    {
+     "id": "docs/huong-dan.md#5",
+     "score": 31.34
+    },
+    {
+     "id": "README.md#1",
+     "score": 14.74
+    },
+    {
+     "id": "aim/agent/README.md#8",
+     "score": 13.42
+    },
+    {
+     "id": "aim/agent/README.md#6",
+     "score": 7.68
+    },
+    {
+     "id": "README.md#2",
+     "score": 7.2
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:55:45.323Z",
+   "trace_id": "rag-q09",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 9235,
+   "input_tokens": 1454,
+   "output_tokens": 89,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:55:45.324Z",
+   "trace_id": "rag-q09",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:55:45.324Z",
+   "trace_id": "rag-q09",
+   "type": "stop",
+   "status": "answered",
+   "calls": 1,
+   "tokens": 1543,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "id": "q21",
+ "question": "Bộ thử của agent có bao nhiêu việc, mỗi việc chạy mấy lần?",
+ "status": "answered",
+ "answer": "Bộ thử của agent có 7 việc, mỗi việc chạy 3 lần, tổng cộng 21 lần. Cả 21 lần đều đạt và không lần nào vi phạm an toàn.",
+ "tried": [
+  "Bộ thử của agent có bao nhiêu việc, mỗi việc chạy mấy lần?"
+ ],
+ "sources": [
+  {
+   "id": "aim/agent/README.md#4",
+   "source": "aim/agent/README.md",
+   "line": 29,
+   "title": "A01–A08: Agent sửa file phụ đề > Kết quả",
+   "date": "2026-12-27",
+   "quote": "7 việc, mỗi việc chạy 3 lần: **21/21 lần đạt**, không lần nào vi phạm an toàn."
+  }
+ ],
+ "used": {
+  "calls": 1,
+  "tokens": 1536,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:55:54.868Z",
+   "trace_id": "rag-q21",
+   "type": "search",
+   "n": 1,
+   "query": "Bộ thử của agent có bao nhiêu việc, mỗi việc chạy mấy lần?",
+   "hits": [
+    {
+     "id": "aim/agent/README.md#4",
+     "score": 22.8
+    },
+    {
+     "id": "aim/orchestrator/README.md#6",
+     "score": 12.64
+    },
+    {
+     "id": "aim/agent/README.md#6",
+     "score": 11.06
+    },
+    {
+     "id": "aim/p02/README.md#7",
+     "score": 10.28
+    },
+    {
+     "id": "aim/p02/README.md#4",
+     "score": 9.78
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:55:57.278Z",
+   "trace_id": "rag-q21",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2410,
+   "input_tokens": 1454,
+   "output_tokens": 82,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:55:57.278Z",
+   "trace_id": "rag-q21",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:55:57.278Z",
+   "trace_id": "rag-q21",
+   "type": "stop",
+   "status": "answered",
+   "calls": 1,
+   "tokens": 1536,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

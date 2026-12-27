@@ -1,0 +1,174 @@
+{
+ "id": "q19",
+ "question": "Agent sửa phụ đề được chạy tối đa bao nhiêu lượt?",
+ "status": "not_found",
+ "answer": "Không tìm thấy trong tài liệu.",
+ "sources": [],
+ "tried": [
+  "Agent sửa phụ đề được chạy tối đa bao nhiêu lượt?",
+  "giới hạn số lượt chạy agent sửa phụ đề",
+  "số lượt tối đa vòng lặp agent sửa file srt"
+ ],
+ "used": {
+  "calls": 3,
+  "tokens": 5646,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:56:00.254Z",
+   "trace_id": "rag-q19",
+   "type": "search",
+   "n": 1,
+   "query": "Agent sửa phụ đề được chạy tối đa bao nhiêu lượt?",
+   "hits": [
+    {
+     "id": "aim/agent/README.md#8",
+     "score": 15.91
+    },
+    {
+     "id": "aim/skill/README.md#8",
+     "score": 15.1
+    },
+    {
+     "id": "aim/agent/README.md#6",
+     "score": 15.08
+    },
+    {
+     "id": "aim/agent/README.md#1",
+     "score": 12.42
+    },
+    {
+     "id": "aim/agent/README.md#7",
+     "score": 12.09
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:56:02.964Z",
+   "trace_id": "rag-q19",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2710,
+   "input_tokens": 1383,
+   "output_tokens": 35,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:56:02.964Z",
+   "trace_id": "rag-q19",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:56:02.965Z",
+   "trace_id": "rag-q19",
+   "type": "search",
+   "n": 2,
+   "query": "giới hạn số lượt chạy agent sửa phụ đề",
+   "hits": [
+    {
+     "id": "aim/agent/README.md#6",
+     "score": 21.47
+    },
+    {
+     "id": "aim/agent/README.md#9",
+     "score": 11.58
+    },
+    {
+     "id": "aim/agent/README.md#4",
+     "score": 11.4
+    },
+    {
+     "id": "aim/skill/README.md#7",
+     "score": 10.82
+    },
+    {
+     "id": "aim/agent/README.md#7",
+     "score": 10.56
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:56:05.073Z",
+   "trace_id": "rag-q19",
+   "type": "model",
+   "step": "answer-2",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2108,
+   "input_tokens": 1932,
+   "output_tokens": 36,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:56:05.074Z",
+   "trace_id": "rag-q19",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:56:05.074Z",
+   "trace_id": "rag-q19",
+   "type": "search",
+   "n": 3,
+   "query": "số lượt tối đa vòng lặp agent sửa file srt",
+   "hits": [
+    {
+     "id": "aim/agent/README.md#1",
+     "score": 19.51
+    },
+    {
+     "id": "aim/agent/README.md#8",
+     "score": 17.59
+    },
+    {
+     "id": "aim/agent/README.md#2",
+     "score": 17.23
+    },
+    {
+     "id": "aim/skill/README.md#8",
+     "score": 16.11
+    },
+    {
+     "id": "aim/agent/README.md#6",
+     "score": 14.87
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:56:06.580Z",
+   "trace_id": "rag-q19",
+   "type": "model",
+   "step": "answer-3",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1506,
+   "input_tokens": 2223,
+   "output_tokens": 37,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:56:06.580Z",
+   "trace_id": "rag-q19",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:56:06.580Z",
+   "trace_id": "rag-q19",
+   "type": "stop",
+   "status": "not_found",
+   "calls": 3,
+   "tokens": 5646,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

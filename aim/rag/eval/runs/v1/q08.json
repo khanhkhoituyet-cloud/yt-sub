@@ -1,0 +1,85 @@
+{
+ "id": "q08",
+ "question": "Phụ đề được lưu ở đâu?",
+ "status": "answered",
+ "answer": "Phụ đề được lưu trên máy bạn, nên mở lại video không tốn thêm lượt.",
+ "tried": [
+  "Phụ đề được lưu ở đâu?"
+ ],
+ "sources": [
+  {
+   "id": "docs/huong-dan.md#4",
+   "source": "docs/huong-dan.md",
+   "line": 11,
+   "title": "Hướng dẫn dùng YT Sub > Các bước",
+   "date": "2026-12-27",
+   "quote": "Phụ đề được lưu trên máy, mở lại không tốn thêm lượt."
+  }
+ ],
+ "used": {
+  "calls": 1,
+  "tokens": 1363,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:55:36.040Z",
+   "trace_id": "rag-q08",
+   "type": "search",
+   "n": 1,
+   "query": "Phụ đề được lưu ở đâu?",
+   "hits": [
+    {
+     "id": "docs/huong-dan.md#4",
+     "score": 16.58
+    },
+    {
+     "id": "aim/agent/README.md#3",
+     "score": 11.87
+    },
+    {
+     "id": "docs/huong-dan.md#3",
+     "score": 11.74
+    },
+    {
+     "id": "aim/agent/README.md#2",
+     "score": 7.27
+    },
+    {
+     "id": "docs/huong-dan.md#1",
+     "score": 5.44
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:55:43.474Z",
+   "trace_id": "rag-q08",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 7433,
+   "input_tokens": 1303,
+   "output_tokens": 60,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:55:43.474Z",
+   "trace_id": "rag-q08",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:55:43.474Z",
+   "trace_id": "rag-q08",
+   "type": "stop",
+   "status": "answered",
+   "calls": 1,
+   "tokens": 1363,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

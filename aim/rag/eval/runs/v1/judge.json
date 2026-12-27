@@ -1,0 +1,112 @@
+[
+ {
+  "id": "q07",
+  "supported": false,
+  "why": "The claim that the 25-minute document is older and that the 12-minute rule is the newest information is not in the quotes."
+ },
+ {
+  "id": "q08",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q09",
+  "supported": false,
+  "why": "The instruction to wait until afternoon and then press Tiep tuc is not in the quotes."
+ },
+ {
+  "id": "q10",
+  "supported": false,
+  "why": "The quotes say only to wait until the next day; the added step to retry (thu lai) is not in them."
+ },
+ {
+  "id": "q11",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q12",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q13",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q14",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q15",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q16",
+  "supported": false,
+  "why": "The claim that the API key is entered later in the app Settings is not in the quotes; the quote only says no environment variables are needed."
+ },
+ {
+  "id": "q17",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q18",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q20",
+  "supported": false,
+  "why": "The claim that the agent only edits a copy is not in the quotes."
+ },
+ {
+  "id": "q21",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q22",
+  "supported": false,
+  "why": "The quotes do not say which table column is three sessions and which is one, so the 188,000 vs 93,000 mapping is unsupported."
+ },
+ {
+  "id": "q23",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q24",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q25",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q26",
+  "supported": false,
+  "why": "The claim that stdio opens no network port is not in the quotes."
+ },
+ {
+  "id": "q27",
+  "supported": false,
+  "why": "The claim that the server still refuses deletes if the host is misconfigured is not in the quotes."
+ },
+ {
+  "id": "q28",
+  "supported": false,
+  "why": "The quotes describe one run in a new yt-sub session; the general trigger rule for plain-language questions is broader than the quotes and drops the folder condition."
+ },
+ {
+  "id": "q30",
+  "supported": true,
+  "why": ""
+ }
+]

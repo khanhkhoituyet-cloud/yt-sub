@@ -1,0 +1,174 @@
+{
+ "id": "q35",
+ "question": "YT Sub có hỗ trợ video TikTok không?",
+ "status": "not_found",
+ "answer": "Không tìm thấy trong tài liệu.",
+ "sources": [],
+ "tried": [
+  "YT Sub có hỗ trợ video TikTok không?",
+  "TikTok nguồn video được hỗ trợ link",
+  "video TikTok Instagram nguồn khác ngoài YouTube"
+ ],
+ "used": {
+  "calls": 3,
+  "tokens": 5203,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:58:00.885Z",
+   "trace_id": "rag-q35",
+   "type": "search",
+   "n": 1,
+   "query": "YT Sub có hỗ trợ video TikTok không?",
+   "hits": [
+    {
+     "id": "docs/huong-dan.md#6",
+     "score": 15.05
+    },
+    {
+     "id": "docs/huong-dan.md#5",
+     "score": 12.05
+    },
+    {
+     "id": "README.md#1",
+     "score": 8.96
+    },
+    {
+     "id": "aim/orchestrator/README.md#1",
+     "score": 8.37
+    },
+    {
+     "id": "docs/huong-dan.md#1",
+     "score": 8.31
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:58:02.892Z",
+   "trace_id": "rag-q35",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2007,
+   "input_tokens": 1246,
+   "output_tokens": 34,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:58:02.892Z",
+   "trace_id": "rag-q35",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:58:02.893Z",
+   "trace_id": "rag-q35",
+   "type": "search",
+   "n": 2,
+   "query": "TikTok nguồn video được hỗ trợ link",
+   "hits": [
+    {
+     "id": "docs/huong-dan.md#6",
+     "score": 13.48
+    },
+    {
+     "id": "docs/huong-dan.md#5",
+     "score": 11.84
+    },
+    {
+     "id": "docs/huong-dan.md#2",
+     "score": 7.2
+    },
+    {
+     "id": "README.md#6",
+     "score": 6.28
+    },
+    {
+     "id": "docs/huong-dan.md#3",
+     "score": 5.77
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:58:04.600Z",
+   "trace_id": "rag-q35",
+   "type": "model",
+   "step": "answer-2",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1707,
+   "input_tokens": 1838,
+   "output_tokens": 37,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:58:04.600Z",
+   "trace_id": "rag-q35",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:58:04.601Z",
+   "trace_id": "rag-q35",
+   "type": "search",
+   "n": 3,
+   "query": "video TikTok Instagram nguồn khác ngoài YouTube",
+   "hits": [
+    {
+     "id": "docs/huong-dan.md#6",
+     "score": 8.6
+    },
+    {
+     "id": "README.md#1",
+     "score": 6.37
+    },
+    {
+     "id": "docs/huong-dan.md#1",
+     "score": 6.03
+    },
+    {
+     "id": "README.md#6",
+     "score": 5.6
+    },
+    {
+     "id": "aim/agent/README.md#8",
+     "score": 5.51
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:58:06.108Z",
+   "trace_id": "rag-q35",
+   "type": "model",
+   "step": "answer-3",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1507,
+   "input_tokens": 2022,
+   "output_tokens": 26,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:58:06.108Z",
+   "trace_id": "rag-q35",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:58:06.108Z",
+   "trace_id": "rag-q35",
+   "type": "stop",
+   "status": "not_found",
+   "calls": 3,
+   "tokens": 5203,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

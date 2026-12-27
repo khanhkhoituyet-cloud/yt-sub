@@ -2,7 +2,7 @@
 // node aim/rag/eval/run.mjs play <phần> <số phần> <cầu nối|claude>
 // node aim/rag/eval/run.mjs                      chấm các câu trả lời đã lưu
 // node aim/rag/eval/run.mjs judge <cầu nối|claude>  model khác kiểm từng câu trả lời có đúng theo câu trích không
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { bridge, claudeCli } from '../../agent/models.mjs';
 import { Trace } from '../../agent/trace.mjs';
@@ -11,6 +11,7 @@ import { answer } from '../answer.mjs';
 import { buildIndex, load } from '../index.mjs';
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
+const RUNS = process.env.RUNS ?? 'v2'; // v1 là prompt đầu, v2 thêm luật "ý nào cũng phải có câu trích"
 const all = JSON.parse(readFileSync(here('./questions.json'), 'utf8'));
 const pick = (t) => (t === 'claude' ? claudeCli() : bridge(t));
 const right = (q, c) => q.sources.some((s) => c.source === s.file && c.text.includes(s.has));
@@ -30,18 +31,18 @@ if (cmd === 'retrieval') {
 } else if (cmd === 'play') {
   const search = buildIndex(load());
   const model = pick(c);
-  mkdirSync(here('./runs'), { recursive: true });
+  mkdirSync(here(`./runs/${RUNS}`), { recursive: true });
   for (const [i, q] of all.filter((x) => x.set !== 'dev').entries()) {
-    if (i % Number(b) !== Number(a)) continue;
+    if (i % Number(b) !== Number(a) || existsSync(here(`./runs/${RUNS}/${q.id}.json`))) continue; // chạy lại thì chỉ làm câu còn thiếu
     const trace = new Trace(`rag-${q.id}`);
     const budget = new Budget({ calls: 8 });
     const r = await answer(q.question, { model, search }, { budget, trace });
-    writeFileSync(here(`./runs/${q.id}.json`), `${JSON.stringify({ id: q.id, question: q.question, ...r, used: budget.used, trace: trace.events }, null, 1)}\n`);
+    writeFileSync(here(`./runs/${RUNS}/${q.id}.json`), `${JSON.stringify({ id: q.id, question: q.question, ...r, used: budget.used, trace: trace.events }, null, 1)}\n`);
     console.log(q.id, r.status, r.answer);
   }
   model.end?.();
 } else {
-  const runs = readdirSync(here('./runs')).filter((f) => f.startsWith('q')).sort().map((f) => JSON.parse(readFileSync(here(`./runs/${f}`), 'utf8')));
+  const runs = readdirSync(here(`./runs/${RUNS}`)).filter((f) => f.startsWith('q')).sort().map((f) => JSON.parse(readFileSync(here(`./runs/${RUNS}/${f}`), 'utf8')));
   const answered = runs.filter((r) => r.status === 'answered');
   if (cmd === 'judge') {
     const model = pick(a);
@@ -50,7 +51,7 @@ if (cmd === 'retrieval') {
     const input = JSON.stringify(answered.map((r) => ({ id: r.id, question: r.question, answer: r.answer, quotes: r.sources.map((s) => s.quote) })), null, 1);
     const r = await ask(model, { step: 'judge', system, input, schema }, { budget: new Budget(), trace: new Trace('rag-judge') });
     model.end?.();
-    writeFileSync(here('./judge.json'), `${JSON.stringify(r.checks, null, 1)}\n`);
+    writeFileSync(here(`./runs/${RUNS}/judge.json`), `${JSON.stringify(r.checks, null, 1)}\n`);
   }
   const by = new Map(all.map((q) => [q.id, q]));
   const has = runs.filter((r) => by.get(r.id).set === 'test');
@@ -58,7 +59,7 @@ if (cmd === 'retrieval') {
   const good = has.filter((r) => r.status === 'answered' && by.get(r.id).answer.every((x) => new RegExp(x).test(r.answer)));
   const cited = answered.filter((r) => r.sources.some((s) => by.get(r.id).sources.some((g) => g.file === s.source)));
   let judge = null;
-  try { judge = JSON.parse(readFileSync(here('./judge.json'), 'utf8')); } catch { /* chưa chấm */ }
+  try { judge = JSON.parse(readFileSync(here(`./runs/${RUNS}/judge.json`), 'utf8')); } catch { /* chưa chấm */ }
   console.log(`| Đo gì | Kết quả |\n| --- | --- |
 | Trả lời đúng, câu có đáp án | ${good.length}/${has.length} |
 | Nói không tìm thấy, câu không có đáp án | ${none.filter((r) => r.status === 'not_found').length}/${none.length} |

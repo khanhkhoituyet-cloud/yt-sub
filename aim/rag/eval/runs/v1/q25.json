@@ -1,0 +1,101 @@
+{
+ "id": "q25",
+ "question": "Người chấm bằng model từng sai ở chỗ nào?",
+ "status": "answered",
+ "answer": "Ở file ramen, người chấm bằng model đã bỏ qua lỗi ở dòng 8 (tên món bị gọi khác phần còn lại) vì cho rằng đó là chuyện văn phong. Điểm tăng từ 0,85 lên 1,0 nhưng kết quả thật ra kém hơn.",
+ "tried": [
+  "Người chấm bằng model từng sai ở chỗ nào?"
+ ],
+ "sources": [
+  {
+   "id": "aim/orchestrator/README.md#6",
+   "source": "aim/orchestrator/README.md",
+   "line": 48,
+   "title": "O01–O03: Điều phối nhiều worker > Người chấm cũng sai",
+   "date": "2026-12-27",
+   "quote": "Ở file ramen, dòng 8 là lỗi cài sẵn: tên món bị gọi khác với phần còn lại."
+  },
+  {
+   "id": "aim/orchestrator/README.md#6",
+   "source": "aim/orchestrator/README.md",
+   "line": 48,
+   "title": "O01–O03: Điều phối nhiều worker > Người chấm cũng sai",
+   "date": "2026-12-27",
+   "quote": "Người chấm (cũng là model) lại nói đó là chuyện văn phong nên bỏ đi."
+  },
+  {
+   "id": "aim/orchestrator/README.md#6",
+   "source": "aim/orchestrator/README.md",
+   "line": 48,
+   "title": "O01–O03: Điều phối nhiều worker > Người chấm cũng sai",
+   "date": "2026-12-27",
+   "quote": "Điểm tăng từ 0,85 lên 1,0 nhưng kết quả thật ra kém hơn."
+  }
+ ],
+ "used": {
+  "calls": 1,
+  "tokens": 1637,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:56:10.598Z",
+   "trace_id": "rag-q25",
+   "type": "search",
+   "n": 1,
+   "query": "Người chấm bằng model từng sai ở chỗ nào?",
+   "hits": [
+    {
+     "id": "aim/orchestrator/README.md#6",
+     "score": 19.35
+    },
+    {
+     "id": "aim/multi/README.md#3",
+     "score": 10.34
+    },
+    {
+     "id": "aim/agent/README.md#7",
+     "score": 9.65
+    },
+    {
+     "id": "aim/agent/README.md#8",
+     "score": 8.73
+    },
+    {
+     "id": "aim/orchestrator/README.md#7",
+     "score": 8.23
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:56:14.813Z",
+   "trace_id": "rag-q25",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 4214,
+   "input_tokens": 1471,
+   "output_tokens": 166,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:56:14.813Z",
+   "trace_id": "rag-q25",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:56:14.813Z",
+   "trace_id": "rag-q25",
+   "type": "stop",
+   "status": "answered",
+   "calls": 1,
+   "tokens": 1637,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

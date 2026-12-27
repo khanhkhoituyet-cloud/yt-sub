@@ -1,0 +1,174 @@
+{
+ "id": "q32",
+ "question": "Giá gói trả phí của YT Sub là bao nhiêu một tháng?",
+ "status": "not_found",
+ "answer": "Không tìm thấy trong tài liệu.",
+ "sources": [],
+ "tried": [
+  "Giá gói trả phí của YT Sub là bao nhiêu một tháng?",
+  "giá gói trả phí YT Sub đồng tháng",
+  "bảng giá gói thanh toán YT Sub"
+ ],
+ "used": {
+  "calls": 3,
+  "tokens": 6565,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:57:55.560Z",
+   "trace_id": "rag-q32",
+   "type": "search",
+   "n": 1,
+   "query": "Giá gói trả phí của YT Sub là bao nhiêu một tháng?",
+   "hits": [
+    {
+     "id": "aim/orchestrator/README.md#6",
+     "score": 11.53
+    },
+    {
+     "id": "aim/p01/README.md#1",
+     "score": 11.1
+    },
+    {
+     "id": "README.md#1",
+     "score": 10.92
+    },
+    {
+     "id": "aim/p02/README.md#1",
+     "score": 10.54
+    },
+    {
+     "id": "docs/huong-dan.md#5",
+     "score": 10.13
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:57:57.368Z",
+   "trace_id": "rag-q32",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1808,
+   "input_tokens": 1592,
+   "output_tokens": 33,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:57:57.368Z",
+   "trace_id": "rag-q32",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:57:57.368Z",
+   "trace_id": "rag-q32",
+   "type": "search",
+   "n": 2,
+   "query": "giá gói trả phí YT Sub đồng tháng",
+   "hits": [
+    {
+     "id": "README.md#1",
+     "score": 10.92
+    },
+    {
+     "id": "docs/huong-dan.md#5",
+     "score": 10.07
+    },
+    {
+     "id": "aim/mcp/README.md#1",
+     "score": 9.91
+    },
+    {
+     "id": "README.md#2",
+     "score": 9.18
+    },
+    {
+     "id": "aim/p03/README.md#1",
+     "score": 7.7
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:57:58.674Z",
+   "trace_id": "rag-q32",
+   "type": "model",
+   "step": "answer-2",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1305,
+   "input_tokens": 2215,
+   "output_tokens": 32,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:57:58.674Z",
+   "trace_id": "rag-q32",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:57:58.675Z",
+   "trace_id": "rag-q32",
+   "type": "search",
+   "n": 3,
+   "query": "bảng giá gói thanh toán YT Sub",
+   "hits": [
+    {
+     "id": "README.md#3",
+     "score": 14.73
+    },
+    {
+     "id": "docs/huong-dan.md#2",
+     "score": 13.8
+    },
+    {
+     "id": "aim/p01/README.md#5",
+     "score": 8.94
+    },
+    {
+     "id": "aim/p03/README.md#1",
+     "score": 7.7
+    },
+    {
+     "id": "aim/skill/README.md#3",
+     "score": 7.36
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:58:00.884Z",
+   "trace_id": "rag-q32",
+   "type": "model",
+   "step": "answer-3",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2209,
+   "input_tokens": 2661,
+   "output_tokens": 32,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:58:00.884Z",
+   "trace_id": "rag-q32",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:58:00.884Z",
+   "trace_id": "rag-q32",
+   "type": "stop",
+   "status": "not_found",
+   "calls": 3,
+   "tokens": 6565,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "id": "q26",
+ "question": "MCP server dùng cách kết nối nào, qua mạng hay trên máy?",
+ "status": "answered",
+ "answer": "Server dùng cách kết nối stdio, chạy trên cùng máy và không mở cổng mạng, vì nó đọc file trên máy của một người.",
+ "tried": [
+  "MCP server dùng cách kết nối nào, qua mạng hay trên máy?"
+ ],
+ "sources": [
+  {
+   "id": "aim/mcp/README.md#6",
+   "source": "aim/mcp/README.md",
+   "line": 43,
+   "title": "T01 – T03 · MCP server thư viện phụ đề > T02: host, client, server",
+   "date": "2026-12-27",
+   "quote": "Server này đọc file trên máy của một người nên dùng stdio."
+  }
+ ],
+ "used": {
+  "calls": 1,
+  "tokens": 1568,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:56:00.346Z",
+   "trace_id": "rag-q26",
+   "type": "search",
+   "n": 1,
+   "query": "MCP server dùng cách kết nối nào, qua mạng hay trên máy?",
+   "hits": [
+    {
+     "id": "aim/mcp/README.md#6",
+     "score": 22.07
+    },
+    {
+     "id": "aim/mcp/README.md#5",
+     "score": 17.45
+    },
+    {
+     "id": "docs/huong-dan.md#6",
+     "score": 16.77
+    },
+    {
+     "id": "README.md#2",
+     "score": 14.21
+    },
+    {
+     "id": "aim/mcp/README.md#8",
+     "score": 13.52
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:56:02.355Z",
+   "trace_id": "rag-q26",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2009,
+   "input_tokens": 1494,
+   "output_tokens": 74,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:56:02.355Z",
+   "trace_id": "rag-q26",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:56:02.355Z",
+   "trace_id": "rag-q26",
+   "type": "stop",
+   "status": "answered",
+   "calls": 1,
+   "tokens": 1568,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "id": "q28",
+ "question": "Skill soát phụ đề dùng khi nào?",
+ "status": "answered",
+ "answer": "Claude Code tự dùng skill này khi bạn hỏi về file phụ đề bằng lời thường mà không nhắc tên skill, hoặc khi bạn tự gõ /subtitle-review. Tài liệu chỉ ghi hai cách này qua một lần chạy thử, không nêu đầy đủ các trường hợp khác.",
+ "tried": [
+  "Skill soát phụ đề dùng khi nào?",
+  "subtitle-review kích hoạt khi người dùng yêu cầu kiểm tra file srt"
+ ],
+ "sources": [
+  {
+   "id": "aim/skill/README.md#2",
+   "source": "aim/skill/README.md",
+   "line": 16,
+   "title": "S01, S03 – S07 · Skill `subtitle-review` > S01: ảnh chạy trong Claude Code",
+   "date": "2026-12-27",
+   "quote": "Phiên mới mở trong thư mục yt-sub, câu hỏi bằng lời thường, không nhắc tên skill. Claude Code tự gọi `Skill(subtitle-review)`."
+  },
+  {
+   "id": "aim/skill/README.md#2",
+   "source": "aim/skill/README.md",
+   "line": 16,
+   "title": "S01, S03 – S07 · Skill `subtitle-review` > S01: ảnh chạy trong Claude Code",
+   "date": "2026-12-27",
+   "quote": "Người dùng gõ `/subtitle-review`, Claude Code nhận ra skill và chạy."
+  },
+  {
+   "id": "aim/skill/README.md#2",
+   "source": "aim/skill/README.md",
+   "line": 16,
+   "title": "S01, S03 – S07 · Skill `subtitle-review` > S01: ảnh chạy trong Claude Code",
+   "date": "2026-12-27",
+   "quote": "Đây là một lần chạy."
+  }
+ ],
+ "used": {
+  "calls": 2,
+  "tokens": 4200,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:56:14.814Z",
+   "trace_id": "rag-q28",
+   "type": "search",
+   "n": 1,
+   "query": "Skill soát phụ đề dùng khi nào?",
+   "hits": [
+    {
+     "id": "aim/mcp/README.md#3",
+     "score": 10.63
+    },
+    {
+     "id": "docs/huong-dan.md#3",
+     "score": 8.29
+    },
+    {
+     "id": "aim/skill/README.md#4",
+     "score": 7.58
+    },
+    {
+     "id": "aim/skill/README.md#9",
+     "score": 7.55
+    },
+    {
+     "id": "aim/orchestrator/README.md#1",
+     "score": 7.39
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:56:16.922Z",
+   "trace_id": "rag-q28",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2108,
+   "input_tokens": 1492,
+   "output_tokens": 43,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:56:16.922Z",
+   "trace_id": "rag-q28",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:56:16.922Z",
+   "trace_id": "rag-q28",
+   "type": "search",
+   "n": 2,
+   "query": "subtitle-review kích hoạt khi người dùng yêu cầu kiểm tra file srt",
+   "hits": [
+    {
+     "id": "aim/skill/README.md#2",
+     "score": 27.25
+    },
+    {
+     "id": "aim/skill/README.md#1",
+     "score": 20.57
+    },
+    {
+     "id": "aim/skill/README.md#6",
+     "score": 19.87
+    },
+    {
+     "id": "aim/skill/README.md#9",
+     "score": 17.5
+    },
+    {
+     "id": "aim/skill/README.md#7",
+     "score": 17.43
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:56:23.449Z",
+   "trace_id": "rag-q28",
+   "type": "model",
+   "step": "answer-2",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 6526,
+   "input_tokens": 2490,
+   "output_tokens": 175,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:56:23.449Z",
+   "trace_id": "rag-q28",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:56:23.449Z",
+   "trace_id": "rag-q28",
+   "type": "stop",
+   "status": "answered",
+   "calls": 2,
+   "tokens": 4200,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

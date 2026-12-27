@@ -1,0 +1,174 @@
+{
+ "id": "q31",
+ "question": "App có bản Android trên Google Play không?",
+ "status": "not_found",
+ "answer": "Không tìm thấy trong tài liệu.",
+ "sources": [],
+ "tried": [
+  "App có bản Android trên Google Play không?",
+  "Android Google Play cài app trên điện thoại",
+  "ứng dụng Android Google Play phiên bản"
+ ],
+ "used": {
+  "calls": 3,
+  "tokens": 6064,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:56:23.450Z",
+   "trace_id": "rag-q31",
+   "type": "search",
+   "n": 1,
+   "query": "App có bản Android trên Google Play không?",
+   "hits": [
+    {
+     "id": "README.md#3",
+     "score": 9.01
+    },
+    {
+     "id": "docs/huong-dan.md#2",
+     "score": 7.95
+    },
+    {
+     "id": "README.md#2",
+     "score": 6.81
+    },
+    {
+     "id": "aim/p02/README.md#1",
+     "score": 5.55
+    },
+    {
+     "id": "docs/huong-dan.md#6",
+     "score": 5.18
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:56:25.058Z",
+   "trace_id": "rag-q31",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1608,
+   "input_tokens": 1475,
+   "output_tokens": 36,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:56:25.058Z",
+   "trace_id": "rag-q31",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:56:25.058Z",
+   "trace_id": "rag-q31",
+   "type": "search",
+   "n": 2,
+   "query": "Android Google Play cài app trên điện thoại",
+   "hits": [
+    {
+     "id": "aim/skill/README.md#1",
+     "score": 13.92
+    },
+    {
+     "id": "README.md#2",
+     "score": 13.24
+    },
+    {
+     "id": "README.md#3",
+     "score": 8.11
+    },
+    {
+     "id": "docs/huong-dan.md#2",
+     "score": 6.05
+    },
+    {
+     "id": "aim/p01/README.md#1",
+     "score": 5.8
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:56:26.965Z",
+   "trace_id": "rag-q31",
+   "type": "model",
+   "step": "answer-2",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1907,
+   "input_tokens": 2016,
+   "output_tokens": 35,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:56:26.965Z",
+   "trace_id": "rag-q31",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:56:26.966Z",
+   "trace_id": "rag-q31",
+   "type": "search",
+   "n": 3,
+   "query": "ứng dụng Android Google Play phiên bản",
+   "hits": [
+    {
+     "id": "aim/mcp/README.md#5",
+     "score": 8.56
+    },
+    {
+     "id": "aim/p02/README.md#1",
+     "score": 6.57
+    },
+    {
+     "id": "aim/p02/README.md#2",
+     "score": 6.24
+    },
+    {
+     "id": "aim/p01/README.md#2",
+     "score": 6.02
+    },
+    {
+     "id": "aim/p01/README.md#1",
+     "score": 5.63
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:56:28.772Z",
+   "trace_id": "rag-q31",
+   "type": "model",
+   "step": "answer-3",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1806,
+   "input_tokens": 2470,
+   "output_tokens": 32,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:56:28.772Z",
+   "trace_id": "rag-q31",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:56:28.772Z",
+   "trace_id": "rag-q31",
+   "type": "stop",
+   "status": "not_found",
+   "calls": 3,
+   "tokens": 6064,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

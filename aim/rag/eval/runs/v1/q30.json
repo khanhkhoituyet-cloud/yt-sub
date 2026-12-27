@@ -1,0 +1,93 @@
+{
+ "id": "q30",
+ "question": "Prompt có thêm ví dụ có tốt hơn hẳn prompt cũ không?",
+ "status": "answered",
+ "answer": "Không. Bản có thêm ví dụ (v3) không giúp, và chưa có phiên bản nào tốt hơn rõ so với bản v1 cũ. Vì vậy nhóm giữ v1 vì ngắn hơn mà kết quả tương đương.",
+ "tried": [
+  "Prompt có thêm ví dụ có tốt hơn hẳn prompt cũ không?"
+ ],
+ "sources": [
+  {
+   "id": "aim/p02/README.md#1",
+   "source": "aim/p02/README.md",
+   "line": 1,
+   "title": "P02 · Few-shot examples",
+   "date": "2026-12-27",
+   "quote": "**Kết quả: chưa có phiên bản nào tốt hơn rõ so với v1.** Thêm ví dụ (v3) không giúp, viết lại định nghĩa (v4) cũng không giúp trên báo cáo mới."
+  },
+  {
+   "id": "aim/p02/README.md#6",
+   "source": "aim/p02/README.md",
+   "line": 48,
+   "title": "P02 · Few-shot examples > Vì sao ví dụ không giúp",
+   "date": "2026-12-27",
+   "quote": "Quyết định sau cả 3 vòng: giữ v1, vì ngắn hơn mà kết quả tương đương."
+  }
+ ],
+ "used": {
+  "calls": 1,
+  "tokens": 1643,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:56:01.597Z",
+   "trace_id": "rag-q30",
+   "type": "search",
+   "n": 1,
+   "query": "Prompt có thêm ví dụ có tốt hơn hẳn prompt cũ không?",
+   "hits": [
+    {
+     "id": "aim/p02/README.md#1",
+     "score": 21.55
+    },
+    {
+     "id": "aim/p02/README.md#4",
+     "score": 19.96
+    },
+    {
+     "id": "aim/p02/README.md#6",
+     "score": 16.58
+    },
+    {
+     "id": "aim/p02/README.md#3",
+     "score": 15.03
+    },
+    {
+     "id": "aim/p01/README.md#3",
+     "score": 11.06
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:56:04.105Z",
+   "trace_id": "rag-q30",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2508,
+   "input_tokens": 1503,
+   "output_tokens": 140,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:56:04.105Z",
+   "trace_id": "rag-q30",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:56:04.105Z",
+   "trace_id": "rag-q30",
+   "type": "stop",
+   "status": "answered",
+   "calls": 1,
+   "tokens": 1643,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

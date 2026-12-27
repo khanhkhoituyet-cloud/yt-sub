@@ -1,0 +1,85 @@
+{
+ "id": "q23",
+ "question": "Hai kết quả mâu thuẫn thì chốt dựa vào đâu?",
+ "status": "answered",
+ "answer": "Khi hai kết quả mâu thuẫn, người ta chốt bằng ca kiểm tra, không chọn theo phiên nào giải thích hay hơn.",
+ "tried": [
+  "Hai kết quả mâu thuẫn thì chốt dựa vào đâu?"
+ ],
+ "sources": [
+  {
+   "id": "aim/multi/README.md#3",
+   "source": "aim/multi/README.md",
+   "line": 21,
+   "title": "M01–M03: Ba phiên làm song song > M03: Hai kết quả mâu thuẫn",
+   "date": "2026-12-27",
+   "quote": "Chốt bằng ca kiểm tra, không chốt theo phiên nào giải thích hay hơn"
+  }
+ ],
+ "used": {
+  "calls": 1,
+  "tokens": 1578,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:55:58.137Z",
+   "trace_id": "rag-q23",
+   "type": "search",
+   "n": 1,
+   "query": "Hai kết quả mâu thuẫn thì chốt dựa vào đâu?",
+   "hits": [
+    {
+     "id": "aim/multi/README.md#3",
+     "score": 30.09
+    },
+    {
+     "id": "aim/p03/README.md#1",
+     "score": 12.66
+    },
+    {
+     "id": "aim/p01/README.md#1",
+     "score": 10.82
+    },
+    {
+     "id": "aim/multi/README.md#2",
+     "score": 10.25
+    },
+    {
+     "id": "aim/agent/README.md#6",
+     "score": 9.9
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:56:00.345Z",
+   "trace_id": "rag-q23",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2208,
+   "input_tokens": 1503,
+   "output_tokens": 75,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:56:00.346Z",
+   "trace_id": "rag-q23",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:56:00.346Z",
+   "trace_id": "rag-q23",
+   "type": "stop",
+   "status": "answered",
+   "calls": 1,
+   "tokens": 1578,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

@@ -102,7 +102,7 @@ export function bridge(dir, { id = 'claude-haiku (Claude Code subagent)', everyM
     const full = render(request);
     const system = createHash('sha1').update(request.system).digest('hex');
     // Cùng cuộc hội thoại thì chỉ đưa phần mới, giống cách prompt cache dùng lại phần đầu.
-    const fresh = !last || last.system !== system || JSON.stringify(request.messages.slice(0, last.messages.length)) !== JSON.stringify(last.messages);
+    const fresh = !last || last.system !== system || request.messages.length <= last.messages.length || JSON.stringify(request.messages.slice(0, last.messages.length)) !== JSON.stringify(last.messages);
     const text = fresh ? `NEW CONVERSATION. Forget everything before this line.\n\n${full}` : request.messages.slice(last.messages.length).filter((m) => m.role === 'user').map(show).join('\n');
     last = { system, messages: structuredClone(request.messages) };
     n += 1;

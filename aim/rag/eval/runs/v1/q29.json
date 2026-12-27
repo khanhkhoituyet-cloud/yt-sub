@@ -1,0 +1,174 @@
+{
+ "id": "q29",
+ "question": "Prompt phân loại báo lỗi có mấy mức ưu tiên?",
+ "status": "not_found",
+ "answer": "Không tìm thấy trong tài liệu.",
+ "sources": [],
+ "tried": [
+  "Prompt phân loại báo lỗi có mấy mức ưu tiên?",
+  "mức ưu tiên P0 P1 P2 P3 prompt v1 định nghĩa",
+  "định nghĩa từng mức ưu tiên P1 P2 P3 phân loại báo lỗi"
+ ],
+ "used": {
+  "calls": 3,
+  "tokens": 5253,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:57:43.707Z",
+   "trace_id": "rag-q29",
+   "type": "search",
+   "n": 1,
+   "query": "Prompt phân loại báo lỗi có mấy mức ưu tiên?",
+   "hits": [
+    {
+     "id": "aim/p02/README.md#1",
+     "score": 29.47
+    },
+    {
+     "id": "aim/p03/README.md#1",
+     "score": 20.27
+    },
+    {
+     "id": "aim/p02/README.md#4",
+     "score": 15.71
+    },
+    {
+     "id": "aim/p03/README.md#5",
+     "score": 14.33
+    },
+    {
+     "id": "aim/p02/README.md#2",
+     "score": 14.03
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:57:51.540Z",
+   "trace_id": "rag-q29",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 7832,
+   "input_tokens": 1600,
+   "output_tokens": 36,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:57:51.540Z",
+   "trace_id": "rag-q29",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:57:51.541Z",
+   "trace_id": "rag-q29",
+   "type": "search",
+   "n": 2,
+   "query": "mức ưu tiên P0 P1 P2 P3 prompt v1 định nghĩa",
+   "hits": [
+    {
+     "id": "aim/p02/README.md#1",
+     "score": 25.29
+    },
+    {
+     "id": "aim/p02/README.md#4",
+     "score": 20.87
+    },
+    {
+     "id": "aim/p03/README.md#5",
+     "score": 15.33
+    },
+    {
+     "id": "aim/p02/README.md#6",
+     "score": 14
+    },
+    {
+     "id": "aim/p02/README.md#2",
+     "score": 13.87
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:57:53.850Z",
+   "trace_id": "rag-q29",
+   "type": "model",
+   "step": "answer-2",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2309,
+   "input_tokens": 1770,
+   "output_tokens": 39,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:57:53.850Z",
+   "trace_id": "rag-q29",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:57:53.851Z",
+   "trace_id": "rag-q29",
+   "type": "search",
+   "n": 3,
+   "query": "định nghĩa từng mức ưu tiên P1 P2 P3 phân loại báo lỗi",
+   "hits": [
+    {
+     "id": "aim/p02/README.md#1",
+     "score": 30.66
+    },
+    {
+     "id": "aim/p02/README.md#6",
+     "score": 21.76
+    },
+    {
+     "id": "aim/p02/README.md#4",
+     "score": 21.7
+    },
+    {
+     "id": "aim/p03/README.md#1",
+     "score": 17.8
+    },
+    {
+     "id": "aim/p02/README.md#2",
+     "score": 15.73
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:57:55.558Z",
+   "trace_id": "rag-q29",
+   "type": "model",
+   "step": "answer-3",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1707,
+   "input_tokens": 1770,
+   "output_tokens": 38,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:57:55.558Z",
+   "trace_id": "rag-q29",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:57:55.558Z",
+   "trace_id": "rag-q29",
+   "type": "stop",
+   "status": "not_found",
+   "calls": 3,
+   "tokens": 5253,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

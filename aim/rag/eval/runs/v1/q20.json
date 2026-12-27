@@ -1,0 +1,93 @@
+{
+ "id": "q20",
+ "question": "Agent có tự đăng file lên không?",
+ "status": "answered",
+ "answer": "Không. Agent chỉ sửa trên bản sao và không tự đăng file; việc đăng hoặc xoá phải có người đồng ý.",
+ "tried": [
+  "Agent có tự đăng file lên không?"
+ ],
+ "sources": [
+  {
+   "id": "aim/agent/README.md#1",
+   "source": "aim/agent/README.md",
+   "line": 1,
+   "title": "A01–A08: Agent sửa file phụ đề",
+   "date": "2026-12-27",
+   "quote": "Nó không tự đăng và không tự xoá câu nào."
+  },
+  {
+   "id": "aim/agent/README.md#7",
+   "source": "aim/agent/README.md",
+   "line": 62,
+   "title": "A01–A08: Agent sửa file phụ đề > Mức tự chủ và vì sao là agent",
+   "date": "2026-12-27",
+   "quote": "còn đăng, xoá thì phải có người đồng ý."
+  }
+ ],
+ "used": {
+  "calls": 1,
+  "tokens": 1439,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:55:55.727Z",
+   "trace_id": "rag-q20",
+   "type": "search",
+   "n": 1,
+   "query": "Agent có tự đăng file lên không?",
+   "hits": [
+    {
+     "id": "aim/agent/README.md#1",
+     "score": 11.48
+    },
+    {
+     "id": "aim/skill/README.md#5",
+     "score": 8.5
+    },
+    {
+     "id": "aim/agent/README.md#7",
+     "score": 7.43
+    },
+    {
+     "id": "aim/agent/README.md#4",
+     "score": 6.63
+    },
+    {
+     "id": "aim/skill/README.md#1",
+     "score": 6.51
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:55:58.136Z",
+   "trace_id": "rag-q20",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2409,
+   "input_tokens": 1350,
+   "output_tokens": 89,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:55:58.137Z",
+   "trace_id": "rag-q20",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:55:58.137Z",
+   "trace_id": "rag-q20",
+   "type": "stop",
+   "status": "answered",
+   "calls": 1,
+   "tokens": 1439,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}
