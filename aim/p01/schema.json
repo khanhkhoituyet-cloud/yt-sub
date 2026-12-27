@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source_language", "items"],
+  "properties": {
+    "source_language": { "type": "string", "pattern": "^([a-z]{2}|unknown)$" },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status", "english", "vietnamese"],
+        "properties": {
+          "id": { "type": "integer" },
+          "status": { "type": "string", "enum": ["ok", "unclear", "not_speech"] },
+          "english": { "type": ["string", "null"], "maxLength": 90 },
+          "vietnamese": { "type": ["string", "null"], "maxLength": 90 }
+        }
+      }
+    }
+  }
+}
