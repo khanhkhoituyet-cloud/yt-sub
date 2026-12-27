@@ -2,6 +2,8 @@
 
 Prompt dịch các dòng phụ đề của YT Sub sang tiếng Anh và tiếng Việt, trả về JSON kiểm được bằng code.
 
+Bài tập dựa trên app [YT Sub](https://yt-sub-two.vercel.app). Phần trong thư mục này nằm ở repo, chưa được đưa vào app đang chạy.
+
 **Kết quả: 5/5 output mẫu đúng schema** (`node aim/p01/run.mjs check`).
 
 | File | Nội dung |
