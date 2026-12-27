@@ -1,0 +1,22 @@
+1
+00:00:01,000 --> 00:00:03,500
+Chào mọi người, hôm nay
+mình nấu canh kim chi nhé.
+
+2
+00:00:03,500 --> 00:00:06,000
+Cần 300 gram thịt heo,
+hai chén kim chi chua.
+
+3
+00:00:06,000 --> 00:00:06,700
+Xào lửa lớn.
+
+4
+00:00:08,000 --> 00:00:10,550
+Khi thịt săn lại thì đổ
+khoảng 500 ml nước vào nồi.
+
+5
+00:00:12,000 --> 00:00:15,000
+Nấu thêm 10 phút là xong!
