@@ -2,6 +2,8 @@
 
 Agent tra, kiểm và chỉnh giờ file phụ đề `.srt` qua một MCP server nhỏ. Việc xoá bị chặn ở cả host lẫn server.
 
+Bài tập dựa trên app [YT Sub](https://yt-sub-two.vercel.app). Phần trong thư mục này nằm ở repo, chưa được đưa vào app đang chạy.
+
 | Checkpoint | Bằng chứng |
 | --- | --- |
 | T01 | [tools.mjs](tools.mjs), [log một lần chạy](logs/model-run.jsonl): dòng 1 trả lỗi, dòng 2 gọi đúng |
