@@ -58,7 +58,7 @@ Toàn bộ 30 câu: [eval/runs/v2](eval/runs/v2).
 | Mọi ý đều có trong câu trích (model khác kiểm) | 13/22 | 17/22 |
 | Token mỗi câu (ước lượng) | 2.735 | 2.524 |
 
-Hai câu tìm lần đầu không ra thì lần tìm lại đã ra, nên trả lời đúng cao hơn recall@5.
+Hai câu bị tính là sót ở bước tìm vẫn được trả lời đúng, vì một README khác cũng có thông tin đó mà đáp án của mình chưa ghi. Vậy recall thật cao hơn bảng một chút.
 
 Ở v1, model hay thêm ý đúng nhưng không trích. v2 thêm luật "ý nào cũng phải có câu trích". Luật này được sửa sau khi xem kết quả trên chính 22 câu đó, nên con số 17/22 có thể hơi đẹp hơn thực tế.
 
@@ -74,6 +74,6 @@ README ghi video trên 25 phút mới chia đoạn, chỗ khác ghi 12 phút. Mo
 
 ## Hạn chế
 
-- BM25 chỉ so từ. Tài liệu viết tiếng Anh mà hỏi tiếng Việt thì dễ trượt (câu q18). Muốn khá hơn cần tìm theo nghĩa (embedding), bài này chưa có vì cần thêm API.
+- BM25 chỉ so từ. Tài liệu viết tiếng Anh mà hỏi tiếng Việt thì dễ trượt: câu q18 không tìm ra bảng luật đọc bằng tiếng Anh. Muốn khá hơn cần tìm theo nghĩa (embedding), bài này chưa có vì cần thêm API.
 - Câu hỏi do AI soạn. Trước khi chạy model có sửa ba đáp án sai: hai câu tưởng có đáp án nhưng tài liệu không ghi, một câu chỉ nhầm nguồn.
 - Trả lời đúng được chấm bằng từ khoá. Model là Claude Haiku 5.5.
