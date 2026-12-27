@@ -19,6 +19,13 @@ Một câu chỉ tính đúng khi hợp lệ, đúng cả loại và mức ưu t
 3. Viết v3 dựa trên lỗi của tập dev, rồi viết 24 báo cáo mới làm holdout ([holdout.json](holdout.json)), commit trước khi chạy. Hai báo cáo quá giống ví dụ trong v3 đã được thay trước khi chạy.
 4. Chạy v1 và v3 trên holdout, mỗi bản 3 lần. Không sửa prompt hay nhãn sau đó.
 
+## Vòng 3: sửa định nghĩa (viết trước khi chạy)
+
+- [v4](prompt.v4.md) là v1 cộng định nghĩa rõ hơn: góp ý và câu hỏi được xếp theo phần của app mà chúng nói tới, và mức ưu tiên được chọn theo thứ tự. Không thêm ví dụ.
+- v4 được viết sau khi xem lỗi trên hai tập cũ, nên hai tập đó chỉ còn dùng để dev.
+- [holdout-2.json](holdout-2.json): một agent không thấy các prompt viết 60 báo cáo có nhãn, dựa trên cách gán nhãn của 48 báo cáo cũ. Agent thứ hai gán nhãn lại mà không thấy nhãn đầu. Chỉ giữ các báo cáo hai bên gán giống nhau.
+- Coi là tốt hơn rõ khi lần chạy kém nhất của v4 vẫn đúng nhiều hơn lần tốt nhất của v1, mỗi bản 3 lần.
+
 ## Vì sao ví dụ không giúp
 
 - v1 đã có định nghĩa rõ cho từng loại và từng mức, nên còn rất ít lỗi để ví dụ sửa.

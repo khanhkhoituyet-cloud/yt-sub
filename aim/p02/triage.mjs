@@ -30,7 +30,7 @@ export const schema = {
 const escapeXml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const load = (name) => JSON.parse(readFileSync(new URL(name, import.meta.url), 'utf8'));
-export const sets = { dev: load('./dev.json'), holdout: load('./holdout.json') };
+export const sets = { dev: load('./dev.json'), holdout: load('./holdout.json'), 'holdout-2': load('./holdout-2.json') };
 export const promptFor = (version) => loadPrompt(`../p02/prompt.v${version}.md`);
 
 export function renderReports(prompt, reports) {

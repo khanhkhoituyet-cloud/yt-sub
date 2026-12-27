@@ -23,9 +23,9 @@ describe('P02', () => {
     })) };
     expect(score(JSON.stringify(answer), labels)).toMatchObject({ errors: [], both: labels.length });
   });
-  it('hai tập không trùng báo cáo nào', () => {
-    const dev = new Set(sets.dev.map((r) => r.text));
-    expect(sets.holdout.filter((r) => dev.has(r.text))).toEqual([]);
+  it('các tập không trùng báo cáo nào', () => {
+    const texts = Object.values(sets).flat().map((r) => r.text);
+    expect(new Set(texts).size).toBe(texts.length);
   });
 });
 

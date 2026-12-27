@@ -10,7 +10,7 @@ const [mode = 'score', dir] = process.argv.slice(2);
 if (mode === 'render') {
   mkdirSync(dir, { recursive: true });
   for (const [name, reports] of Object.entries(sets)) {
-    for (const v of [1, 2, 3]) writeFileSync(join(dir, `${name}-v${v}.txt`), renderReports(promptFor(v), reports));
+    for (const v of [1, 2, 3, 4]) writeFileSync(join(dir, `${name}-v${v}.txt`), renderReports(promptFor(v), reports));
   }
 } else {
   for (const [name, labels] of Object.entries(sets)) {
