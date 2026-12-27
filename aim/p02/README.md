@@ -2,6 +2,8 @@
 
 Prompt phân loại báo lỗi của YT Sub: loại lỗi, mức ưu tiên, và một câu trích nguyên văn làm bằng chứng.
 
+Bài tập dựa trên app [YT Sub](https://yt-sub-two.vercel.app). Phần trong thư mục này nằm ở repo, chưa được đưa vào app đang chạy.
+
 **Kết quả: chưa có phiên bản nào tốt hơn rõ so với v1.** Thêm ví dụ (v3) không giúp, viết lại định nghĩa (v4) cũng không giúp trên báo cáo mới.
 
 | Phiên bản | Thay đổi so với v1 | Tập dev (24) | Tập holdout 1 (24) | Tập holdout 2 (57) |

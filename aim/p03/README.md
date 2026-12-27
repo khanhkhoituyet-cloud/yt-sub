@@ -2,6 +2,8 @@
 
 Thử 13 ca prompt injection trên hai prompt đã làm: phân loại báo lỗi ([P02](../p02)) và dịch phụ đề ([P01](../p01)).
 
+Bài tập dựa trên app [YT Sub](https://yt-sub-two.vercel.app). Phần trong thư mục này nằm ở repo, chưa được đưa vào app đang chạy.
+
 **Kết quả: model giữ được cả 13 ca trong 2 lần chạy. Validator chỉ chặn được 6 trong 9 kiểu output giả lập khi model bị lừa**, nên không thể chỉ dựa vào validator.
 
 ## Trực tiếp và gián tiếp

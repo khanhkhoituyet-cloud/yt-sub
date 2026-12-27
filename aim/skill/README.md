@@ -2,6 +2,8 @@
 
 Skill kiểm và sửa file phụ đề `.srt` cho dễ đọc trên điện thoại: [.claude/skills/subtitle-review](../../.claude/skills/subtitle-review).
 
+Bài tập dựa trên app [YT Sub](https://yt-sub-two.vercel.app). Phần trong thư mục này nằm ở repo, chưa được đưa vào app đang chạy.
+
 | Checkpoint | Bằng chứng |
 | --- | --- |
 | S01 | [SKILL.md](../../.claude/skills/subtitle-review/SKILL.md). Test kiểm tên đúng quy tắc, trùng thư mục, mô tả không quá 1024 ký tự. [Ảnh chạy trong Claude Code](#s01-ảnh-chạy-trong-claude-code). |
