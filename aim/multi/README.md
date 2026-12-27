@@ -20,18 +20,18 @@ Trong [briefs/](briefs): phần chung ở [chung.md](briefs/chung.md), phần ri
 
 ## M03: Hai kết quả mâu thuẫn
 
-A1 và A2 cùng qua 12/12 ca chung nhưng làm khác nhau ở chỗ bản giao việc không nói rõ. Mình chốt bằng ca kiểm tra, không chốt theo phiên nào giải thích hay hơn: `node aim/multi/conflict.mjs`.
+A1 và A2 cùng qua 12/12 ca chung nhưng làm khác nhau ở chỗ bản giao việc không nói rõ. Chốt bằng ca kiểm tra, không chốt theo phiên nào giải thích hay hơn: `node aim/multi/conflict.mjs <srt.js của A1> <srt.js của A2> src/lib/srt.js`.
 
 | Tình huống | A1 | A2 | Chốt |
 | --- | --- | --- | --- |
 | Hai câu cách nhau 0,2 giây | đúng | sai | theo A1 |
 | Câu bắt đầu ở mốc âm | bỏ mất câu | đưa về 0 | theo A2, vì người xem cần có chữ |
-| Câu ngắn nằm trong câu trước ("Đi" rồi "Đi thôi") | bỏ mất câu | giữ | theo A2, chỉ bỏ khi trùng hẳn |
+| Câu ngắn nằm trong câu trước ("Không ăn cay" rồi "Không") | bỏ mất câu | giữ | theo A2, chỉ bỏ khi trùng hẳn |
 | Câu thiếu mốc kết thúc | đúng | đúng | giữ nguyên |
 
 Bản cuối lấy A1 làm nền, thêm hai quyết định của A2: 4/4 và 12/12. Một test cũ của A1 ghi "bỏ câu có mốc âm" đã được sửa theo quyết định mới.
 
-Người chốt cuối cùng là mình (chủ repo). Agent đưa ra phương án và bằng chứng. `aim/rank-3` chưa vào `main`.
+Chỉ một chỗ được gộp: nhánh `aim/rank-3`, chủ repo chịu trách nhiệm. Agent đưa phương án và bằng chứng, việc đưa vào `main` do chủ repo quyết và hiện chưa làm.
 
 ## Có đáng không
 
