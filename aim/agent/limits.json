@@ -1,0 +1,14 @@
+{
+  "maxTurns": 25,
+  "maxTokens": 150000,
+  "maxMinutes": 15,
+  "maxGateFailures": 3,
+  "maxTruncations": 2,
+  "sameCall": 3,
+  "maxPlans": 4,
+  "apiTries": 3,
+  "replyTries": 2,
+  "contextTokens": 12000,
+  "compactAt": 0.75,
+  "keepToolResults": 4
+}

@@ -1,0 +1,6 @@
+{
+  "allow": ["read_cues", "check_copy", "set_plan", "recall", "find_terms", "ask_human"],
+  "allowInExecuteMode": ["fix_timing", "edit_cue", "save_note", "remember"],
+  "ask": ["delete_cue", "publish"],
+  "deny": []
+}
