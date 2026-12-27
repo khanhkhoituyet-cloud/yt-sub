@@ -6,6 +6,10 @@ import { DEFAULT_MODEL, DEFAULT_FALLBACK_MODEL } from './lib/gemini.js';
 import { useJobStore, getVideo, getStatus, updateVideo, startJob, stopJob, removeVideo } from './lib/jobs.js';
 import { loadSettings, saveSettings, listVideos } from './lib/storage.js';
 import { useYouTube } from './lib/useYouTube.js';
+import { toSrt } from './lib/srt.js';
+import { saveText, srtName } from './lib/download.js';
+
+const FEEDBACK_URL = 'https://github.com/khanhkhoituyet-cloud/yt-sub/issues/new';
 
 const LANGS = [
   { id: 'vi', label: 'Việt' },
@@ -155,7 +159,11 @@ function Home({ onOpen }) {
       )}
 
       <p className="hint">
-        Phụ đề tạo xong được lưu trên máy này, mở lại không tốn thêm lượt Gemini.
+        Phụ đề tạo xong được lưu trên máy này, mở lại không tốn thêm lượt Gemini.{' '}
+        <a href={FEEDBACK_URL} target="_blank" rel="noreferrer">
+          Báo lỗi hoặc góp ý
+        </a>{' '}
+        (công khai trên GitHub, đừng ghi API key).
       </p>
     </main>
   );
@@ -167,7 +175,7 @@ function Watch({ videoId, settings, setLang, needKey }) {
 
   // Phụ đề + trạng thái dịch nằm ở jobs.js (chạy ngầm, rời màn hình này vẫn tiếp tục).
   useJobStore(videoId);
-  const { segments, doneUntil, complete, offset, plan } = getVideo(videoId);
+  const { title, segments, doneUntil, complete, offset, plan } = getVideo(videoId);
   const job = getStatus(videoId);
   const setOffset = (fn) => updateVideo(videoId, { offset: fn(getVideo(videoId).offset) });
 
@@ -345,6 +353,11 @@ function Watch({ videoId, settings, setLang, needKey }) {
               {showList ? 'Ẩn danh sách câu' : `Xem danh sách câu (${segments.length})`}
             </button>
           )}
+          {segments.length > 0 && !job.running && (
+            <button className="ghost list-toggle" onClick={() => saveText(srtName(info.title || title, videoId, lang), toSrt(segments, lang))}>
+              Tải phụ đề .srt ({LANGS.find((l) => l.id === lang)?.label})
+            </button>
+          )}
           {showList && <SegmentList segments={segments} activeIdx={activeIdx} lang={lang} onPick={seekTo} />}
         </>
       )}
@@ -454,7 +467,7 @@ function Settings({ settings, onSave, onClose }) {
           </div>
         </label>
         <p className="hint">
-          Key chỉ lưu trên điện thoại này, không nằm trong code hay gửi đi đâu ngoài Google. Lấy key ở{' '}
+          Key chỉ lưu trên máy này. Khi tạo phụ đề, key đi qua trạm trung chuyển của app trên Vercel rồi tới Google, không bị lưu lại. Lấy key ở{' '}
           <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">
             aistudio.google.com/apikey
           </a>
