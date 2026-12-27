@@ -4,7 +4,7 @@ Skill kiểm và sửa file phụ đề `.srt` cho dễ đọc trên điện tho
 
 | Checkpoint | Bằng chứng |
 | --- | --- |
-| S01 | [SKILL.md](../../.claude/skills/subtitle-review/SKILL.md). Test kiểm tên đúng quy tắc, trùng thư mục, mô tả không quá 1024 ký tự. [Ảnh chạy trong Claude Code](#s01-ảnh-chạy-trong-claude-code). **Còn thiếu ảnh agent tự chọn skill** |
+| S01 | [SKILL.md](../../.claude/skills/subtitle-review/SKILL.md). Test kiểm tên đúng quy tắc, trùng thư mục, mô tả không quá 1024 ký tự. [Ảnh chạy trong Claude Code](#s01-ảnh-chạy-trong-claude-code). |
 | S03 | [So sánh trước và sau khi có skill](#s03-so-với-khi-không-có-skill) |
 | S04 | [22 câu hỏi có nhãn](#s04-kích-hoạt) |
 | S05 | [Bảng quyền](#s05-quyền-và-mức-tự-do) |
@@ -15,13 +15,17 @@ Skill kiểm và sửa file phụ đề `.srt` cho dễ đọc trên điện tho
 
 Chụp trên máy Mac ngày 27/12/2026, với file [cooking.srt](fixtures/cooking.srt).
 
+**Agent tự chọn skill.** Phiên mới mở trong thư mục yt-sub, câu hỏi bằng lời thường, không nhắc tên skill. Claude Code tự gọi `Skill(subtitle-review)`. Câu hỏi có thêm “Chưa cần sửa, trả lời đúng 1 câu thôi” để ảnh gọn. Ảnh đã cắt phần đầu và phần trống bên dưới.
+
+![Claude Code tự gọi Skill(subtitle-review)](evidence/s01-tu-chon-skill.png)
+
+Đây là một lần chạy. Độ chính xác khi kích hoạt được đo riêng ở [S04](#s04-kích-hoạt). Ảnh ghi "2 tools allowed" trong khi SKILL.md khai báo 3 quyền, chưa rõ vì sao.
+
 **Gọi bằng tay.** Người dùng gõ `/subtitle-review`, Claude Code nhận ra skill và chạy. Số lỗi trong ảnh khớp với kết quả của `check_srt.mjs`: file gốc 10 lỗi. Bản đã sửa còn 0 lỗi, theo báo cáo trong ảnh.
 
 ![Gõ lệnh /subtitle-review trong Claude Code](evidence/s01-goi-bang-lenh.png)
 
-**Hỏi bằng lời thường.** Ảnh chỉ có phần cuối của câu trả lời, không thấy dòng gọi skill, nên chưa chứng minh được agent tự chọn skill.
-
-![Kết quả khi hỏi bằng lời thường](evidence/s01-hoi-bang-loi-thuong.png)
+**Nên mở Claude Code ngay trong thư mục yt-sub.** Một lần chạy khác không gọi skill mà tự tìm và đọc file SKILL.md bằng Bash, có thể vì phiên đó được mở ở thư mục cha.
 
 ## S03: so với khi không có skill
 
