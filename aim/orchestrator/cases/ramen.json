@@ -1,0 +1,84 @@
+{
+ "id": "ramen",
+ "about": "Chef interview, English to Vietnamese. The chef speaks politely to viewers.",
+ "lines": [
+  {
+   "line": 1,
+   "source": "Welcome back to our kitchen, everyone.",
+   "vi": "Chào mừng mọi người quay lại căn bếp của chúng tôi."
+  },
+  {
+   "line": 2,
+   "source": "Today we are making tonkotsu broth.",
+   "vi": "Hôm nay chúng tôi nấu nước dùng tonkotsu."
+  },
+  {
+   "line": 3,
+   "source": "You need two kilos of pork bones.",
+   "vi": "Bạn cần ba ký xương heo."
+  },
+  {
+   "line": 4,
+   "source": "Soak them in cold water overnight.",
+   "vi": "Ngâm xương trong nước lạnh qua đêm."
+  },
+  {
+   "line": 5,
+   "source": "Never add salt at this stage.",
+   "vi": "Hãy thêm muối ở bước này."
+  },
+  {
+   "line": 6,
+   "source": "Bring it to a hard boil, not a simmer.",
+   "vi": "Đun sôi mạnh, không phải lửa liu riu."
+  },
+  {
+   "line": 7,
+   "source": "Skim the foam for the first twenty minutes.",
+   "vi": "Hớt bọt trong hai mươi phút đầu."
+  },
+  {
+   "line": 8,
+   "source": "The tonkotsu should turn milky white.",
+   "vi": "Nước hầm xương kiểu Nhật sẽ chuyển sang màu trắng sữa."
+  },
+  {
+   "line": 9,
+   "source": "After twelve hours, strain it.",
+   "vi": "Sau mười hai tiếng thì lọc lại."
+  },
+  {
+   "line": 10,
+   "source": "If it smells burnt, throw it away and start over.",
+   "vi": "Nếu có mùi khét thì bắt đầu lại."
+  },
+  {
+   "line": 11,
+   "source": "A good broth takes patience.",
+   "vi": "Nước dùng ngon cần sự kiên nhẫn."
+  },
+  {
+   "line": 12,
+   "source": "See you next time.",
+   "vi": "Hẹn gặp lại mọi người lần sau."
+  }
+ ],
+ "labels": [
+  {
+   "line": 3,
+   "kind": "number"
+  },
+  {
+   "line": 5,
+   "kind": "meaning"
+  },
+  {
+   "line": 8,
+   "kind": "term"
+  },
+  {
+   "line": 10,
+   "kind": "missing"
+  }
+ ]
+}

@@ -52,9 +52,9 @@ describe('toSrt: dữ liệu xấu', () => {
     expect(toSrt([], 'vi')).toBe('');
   });
 
-  it('bỏ phần tử null, không phải object, mốc âm hoặc không phải số', () => {
+  it('bỏ phần tử null, không phải object, mốc không phải số', () => {
     const out = toSrt(
-      [null, 'x', 42, seg(-1, 2, 'a', '', 'A'), seg('abc', 2, 'b', '', 'B'), seg(null, 2, 'c', '', 'C'), seg(4, 6, 'd', '', 'D')],
+      [null, 'x', 42, seg('abc', 2, 'b', '', 'B'), seg(null, 2, 'c', '', 'C'), seg(4, 6, 'd', '', 'D')],
       'vi',
     );
     expect(out).toBe('1\n00:00:04,000 --> 00:00:06,000\nD\n');
@@ -148,5 +148,15 @@ describe('toSrt: câu dài và câu ngắn', () => {
     const out = toSrt([seg(0, 0.5, 'x', '', text)], 'vi');
     expect(out).toContain('00:00:00,000 --> 00:00:02,000');
     expect(problems(out)).toEqual([]);
+  });
+});
+
+describe('toSrt: quyết định khi gộp hai bản (M03)', () => {
+  const s = (start, end, vi) => ({ start, end, vi, orig: vi, en: vi });
+  it('mốc bắt đầu âm thì đưa về 0, không bỏ câu', () => {
+    expect(toSrt([s(-0.2, 2, 'Chào.')], 'vi')).toContain('00:00:00,000 --> 00:00:02,000\nChào.');
+  });
+  it('câu ngắn nằm trong câu trước vẫn được giữ', () => {
+    expect(toSrt([s(1, 3, 'Không ăn cay'), s(1.1, 3, 'Không')], 'vi')).toContain('Không ăn cay Không');
   });
 });

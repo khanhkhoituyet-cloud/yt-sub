@@ -1,0 +1,67 @@
+{
+ "id": "garden",
+ "about": "Gardening tips, English to Vietnamese. Friendly tone.",
+ "lines": [
+  {
+   "line": 1,
+   "source": "Tomatoes love the sun.",
+   "vi": "Cà chua rất thích nắng."
+  },
+  {
+   "line": 2,
+   "source": "Give them at least 6 hours a day.",
+   "vi": "Cho cây phơi nắng ít nhất 6 tiếng mỗi ngày."
+  },
+  {
+   "line": 3,
+   "source": "Water in the morning, not at night.",
+   "vi": "Tưới buổi sáng, đừng tưới buổi tối."
+  },
+  {
+   "line": 4,
+   "source": "Wet leaves at night invite disease.",
+   "vi": "Lá ướt ban đêm dễ sinh bệnh."
+  },
+  {
+   "line": 5,
+   "source": "Pinch off the small side shoots.",
+   "vi": "Ngắt bỏ mấy chồi phụ nhỏ."
+  },
+  {
+   "line": 6,
+   "source": "That sends energy to the fruit.",
+   "vi": "Nhờ vậy cây dồn sức nuôi trái."
+  },
+  {
+   "line": 7,
+   "source": "Use a stake about 1.5 meters tall.",
+   "vi": "Dùng cọc cao khoảng 1,5 mét."
+  },
+  {
+   "line": 8,
+   "source": "Tie the stem loosely.",
+   "vi": "Buộc thân cây lỏng tay thôi."
+  },
+  {
+   "line": 9,
+   "source": "You should see fruit in about 60 days.",
+   "vi": "Khoảng 60 ngày là có trái."
+  },
+  {
+   "line": 10,
+   "source": "Pick them when they are firm and red.",
+   "vi": "Hái khi trái chắc và đỏ."
+  },
+  {
+   "line": 11,
+   "source": "Do not put them in the fridge.",
+   "vi": "Đừng cất cà chua vào tủ lạnh."
+  },
+  {
+   "line": 12,
+   "source": "Happy growing!",
+   "vi": "Chúc mọi người trồng vui!"
+  }
+ ],
+ "labels": []
+}

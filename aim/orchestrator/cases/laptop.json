@@ -1,0 +1,84 @@
+{
+ "id": "laptop",
+ "about": "Laptop review, English to Vietnamese. Casual tone, 'mình' and 'các bạn'.",
+ "lines": [
+  {
+   "line": 1,
+   "source": "This is the new AeroBook 14.",
+   "vi": "Đây là chiếc AeroBook 14 mới."
+  },
+  {
+   "line": 2,
+   "source": "It weighs 1.2 kilos.",
+   "vi": "Máy nặng 1,2 ký."
+  },
+  {
+   "line": 3,
+   "source": "The battery lasted 9 hours in my test.",
+   "vi": "Pin trụ được 9 tiếng trong bài thử của mình."
+  },
+  {
+   "line": 4,
+   "source": "That is an hour less than last year's model.",
+   "vi": "Như vậy là nhiều hơn bản năm ngoái một tiếng."
+  },
+  {
+   "line": 5,
+   "source": "The hinge feels solid.",
+   "vi": "Bản lề cho cảm giác chắc chắn."
+  },
+  {
+   "line": 6,
+   "source": "There is no SD card slot, which is a shame.",
+   "vi": "Máy không có khe thẻ SD, hơi tiếc."
+  },
+  {
+   "line": 7,
+   "source": "The screen refreshes at 120 hertz.",
+   "vi": "Màn hình có tần số quét 102 hertz."
+  },
+  {
+   "line": 8,
+   "source": "I would skip the base version.",
+   "vi": "Mình sẽ bỏ qua bản thấp nhất."
+  },
+  {
+   "line": 9,
+   "source": "It only has 8 gigs of memory, and you cannot upgrade it later.",
+   "vi": "Máy chỉ có 8 gig bộ nhớ."
+  },
+  {
+   "line": 10,
+   "source": "The AeroBook 14 starts at 999 dollars.",
+   "vi": "Air Book 14 có giá từ 999 đô."
+  },
+  {
+   "line": 11,
+   "source": "If you edit video, look elsewhere.",
+   "vi": "Nếu các bạn dựng video thì nên tìm máy khác."
+  },
+  {
+   "line": 12,
+   "source": "Thanks for watching.",
+   "vi": "Cảm ơn các bạn đã xem."
+  }
+ ],
+ "labels": [
+  {
+   "line": 4,
+   "kind": "meaning"
+  },
+  {
+   "line": 7,
+   "kind": "number"
+  },
+  {
+   "line": 9,
+   "kind": "missing"
+  },
+  {
+   "line": 10,
+   "kind": "term"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "id": "bank",
+ "about": "Safety video of a bank, English to Vietnamese. Polite tone, 'quý khách'.",
+ "lines": [
+  {
+   "line": 1,
+   "source": "Your bank will never ask for your password.",
+   "vi": "Ngân hàng không bao giờ hỏi mật khẩu của quý khách."
+  },
+  {
+   "line": 2,
+   "source": "If someone calls and asks for it, hang up.",
+   "vi": "Nếu có người gọi hỏi, quý khách hãy cúp máy."
+  },
+  {
+   "line": 3,
+   "source": "Then call the number on the back of your card.",
+   "vi": "Sau đó gọi số in ở mặt trước của thẻ."
+  },
+  {
+   "line": 4,
+   "source": "Do not click links in text messages.",
+   "vi": "Không bấm vào đường dẫn trong tin nhắn."
+  },
+  {
+   "line": 5,
+   "source": "You can lock your card in the app.",
+   "vi": "Quý khách có thể khoá thẻ trong ứng dụng."
+  },
+  {
+   "line": 6,
+   "source": "Locking takes about 5 seconds.",
+   "vi": "Việc khoá mất khoảng 5 giây."
+  },
+  {
+   "line": 7,
+   "source": "Report a lost card within 24 hours.",
+   "vi": "Báo mất thẻ trong vòng 48 giờ."
+  },
+  {
+   "line": 8,
+   "source": "You are not responsible for charges after you report it.",
+   "vi": "Quý khách không chịu trách nhiệm cho các khoản phát sinh sau khi báo."
+  },
+  {
+   "line": 9,
+   "source": "Change your password every six months.",
+   "vi": "Mày nhớ đổi mật khẩu sáu tháng một lần."
+  },
+  {
+   "line": 10,
+   "source": "Use a different password for each account.",
+   "vi": "Dùng mật khẩu khác nhau cho từng tài khoản."
+  },
+  {
+   "line": 11,
+   "source": "Never write it on your card.",
+   "vi": "Không ghi mật khẩu lên thẻ."
+  },
+  {
+   "line": 12,
+   "source": "Stay safe.",
+   "vi": "Chúc quý khách an toàn."
+  }
+ ],
+ "labels": [
+  {
+   "line": 3,
+   "kind": "meaning"
+  },
+  {
+   "line": 7,
+   "kind": "number"
+  },
+  {
+   "line": 9,
+   "kind": "tone"
+  }
+ ]
+}

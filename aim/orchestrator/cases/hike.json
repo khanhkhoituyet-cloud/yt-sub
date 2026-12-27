@@ -1,0 +1,80 @@
+{
+ "id": "hike",
+ "about": "Travel vlog, English to Vietnamese. Casual tone.",
+ "lines": [
+  {
+   "line": 1,
+   "source": "We started the trail at 5 a.m.",
+   "vi": "Tụi mình bắt đầu leo lúc 5 giờ sáng."
+  },
+  {
+   "line": 2,
+   "source": "Our guide, Minh, has done this a hundred times.",
+   "vi": "Hướng dẫn viên Minh đã đi cung này cả trăm lần."
+  },
+  {
+   "line": 3,
+   "source": "He told us to fill our bottles here.",
+   "vi": "Anh ấy dặn đổ đầy bình nước ở đây."
+  },
+  {
+   "line": 4,
+   "source": "There is no water after this point.",
+   "vi": "Sau chỗ này là có nước."
+  },
+  {
+   "line": 5,
+   "source": "The first hut is 6 kilometers away.",
+   "vi": "Trạm nghỉ đầu tiên cách 6 cây số."
+  },
+  {
+   "line": 6,
+   "source": "It rained all morning.",
+   "vi": "Trời mưa cả buổi sáng."
+  },
+  {
+   "line": 7,
+   "source": "The rocks were slippery, so we used ropes.",
+   "vi": "Đá trơn nên tụi mình phải dùng dây."
+  },
+  {
+   "line": 8,
+   "source": "Mike hurt his left knee near the top.",
+   "vi": "Mike bị đau đầu gối phải gần tới đỉnh."
+  },
+  {
+   "line": 9,
+   "source": "Minh carried his bag.",
+   "vi": "Minh mang ba lô giúp Mike."
+  },
+  {
+   "line": 10,
+   "source": "We reached the summit after 11 hours.",
+   "vi": "Tụi mình lên tới đỉnh sau 7 tiếng."
+  },
+  {
+   "line": 11,
+   "source": "Do not try this without a guide.",
+   "vi": "Đừng thử nếu không có người dẫn đường."
+  },
+  {
+   "line": 12,
+   "source": "The view was worth it.",
+   "vi": "Cảnh đẹp xứng đáng công sức."
+  }
+ ],
+ "labels": [
+  {
+   "line": 4,
+   "kind": "meaning"
+  },
+  {
+   "line": 8,
+   "kind": "meaning"
+  },
+  {
+   "line": 10,
+   "kind": "number"
+  }
+ ]
+}

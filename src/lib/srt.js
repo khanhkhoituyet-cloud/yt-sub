@@ -82,12 +82,13 @@ function stamp(sec) {
 export function toSrt(segs, lang) {
   if (!Array.isArray(segs)) return '';
 
-  // 1. Lọc dữ liệu xấu: mốc bắt đầu không hợp lệ hoặc âm, chữ rỗng.
+  // 1. Lọc dữ liệu xấu: mốc bắt đầu không hợp lệ, chữ rỗng. Mốc âm đưa về 0.
   const items = [];
   for (const s of segs) {
     if (!s || typeof s !== 'object') continue;
-    const start = num(s.start);
-    if (!Number.isFinite(start) || start < 0) continue;
+    const raw = num(s.start);
+    const start = Math.max(0, raw);
+    if (!Number.isFinite(raw)) continue;
     let end = num(s.end);
     if (!Number.isFinite(end) || end <= start) end = start + FALLBACK_SEC;
     const text = clean(textFor(s, lang));
@@ -102,7 +103,7 @@ export function toSrt(segs, lang) {
   for (const it of items) {
     const prev = merged[merged.length - 1];
     if (prev && it.start - prev.start < MERGE_GAP) {
-      if (prev.text !== it.text && !prev.text.includes(it.text)) prev.text += ` ${it.text}`;
+      if (prev.text !== it.text) prev.text += ` ${it.text}`;
       prev.end = Math.max(prev.end, it.end);
     } else {
       merged.push({ ...it });
