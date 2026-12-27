@@ -1,0 +1,46 @@
+{
+ "case": "bank",
+ "way": "single",
+ "ms": 11846,
+ "used": {
+  "calls": 1,
+  "tokens": 1053,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "status": "complete",
+ "findings": [
+  {
+   "line": 3,
+   "kind": "meaning",
+   "quote": "mặt trước của thẻ",
+   "why": "Source says the number is on the back of the card; the translation says front, which sends the viewer to the wrong side.",
+   "fix": "Sau đó gọi số in ở mặt sau của thẻ.",
+   "from": [
+    "single"
+   ]
+  },
+  {
+   "line": 7,
+   "kind": "number",
+   "quote": "Báo mất thẻ trong vòng 48 giờ.",
+   "why": "Source says 24 hours; the translation says 48 hours, a different deadline that could mislead the viewer.",
+   "fix": "Báo mất thẻ trong vòng 24 giờ.",
+   "from": [
+    "single"
+   ]
+  },
+  {
+   "line": 9,
+   "kind": "tone",
+   "quote": "Mày nhớ đổi mật khẩu sáu tháng một lần.",
+   "why": "The file uses the polite form quý khách; 'Mày' is a rude form of address that breaks the required tone and changes within the file.",
+   "fix": "Quý khách nhớ đổi mật khẩu sáu tháng một lần.",
+   "from": [
+    "single"
+   ]
+  }
+ ],
+ "dropped": [],
+ "failed": []
+}

@@ -1,0 +1,120 @@
+{
+ "case": "bank",
+ "way": "orchestrated",
+ "ms": 18061,
+ "used": {
+  "calls": 7,
+  "tokens": 5259,
+  "costUsd": 0,
+  "extraCalls": 2
+ },
+ "status": "complete",
+ "findings": [
+  {
+   "line": 2,
+   "kind": "missing",
+   "quote": "Nếu có người gọi hỏi, quý khách hãy cúp máy.",
+   "why": "The source says someone asks for the password; the Vietnamese drops the object, so the viewer cannot tell what is being asked.",
+   "fix": "Nếu có người gọi hỏi mật khẩu, quý khách hãy cúp máy.",
+   "from": [
+    "worker-3"
+   ]
+  },
+  {
+   "line": 3,
+   "kind": "meaning",
+   "quote": "Sau đó gọi số in ở mặt trước của thẻ.",
+   "why": "Source says the number is on the back of the card; the translation says front, which would send the viewer to the wrong place.",
+   "fix": "Sau đó gọi số in ở mặt sau của thẻ.",
+   "from": [
+    "worker-2",
+    "worker-3"
+   ]
+  },
+  {
+   "line": 7,
+   "kind": "number",
+   "quote": "Báo mất thẻ trong vòng 48 giờ.",
+   "why": "Source says 24 hours; translation says 48 hours, a wrong deadline for reporting a lost card.",
+   "fix": "Báo mất thẻ trong vòng 24 giờ.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  },
+  {
+   "line": 9,
+   "kind": "tone",
+   "quote": "Mày nhớ đổi mật khẩu sáu tháng một lần.",
+   "why": "Casual pronoun 'mày' breaks the polite tone required for this bank video, which uses 'quý khách' elsewhere.",
+   "fix": "Quý khách nhớ đổi mật khẩu sáu tháng một lần.",
+   "from": [
+    "worker-2",
+    "worker-3"
+   ]
+  }
+ ],
+ "dropped": [],
+ "failed": [],
+ "skipped_kinds": [],
+ "before": [
+  {
+   "line": 2,
+   "kind": "missing",
+   "quote": "Nếu có người gọi hỏi, quý khách hãy cúp máy.",
+   "why": "The source says someone asks for the password; the Vietnamese drops the object, so the viewer cannot tell what is being asked.",
+   "fix": "Nếu có người gọi hỏi mật khẩu, quý khách hãy cúp máy.",
+   "from": [
+    "worker-3"
+   ]
+  },
+  {
+   "line": 3,
+   "kind": "meaning",
+   "quote": "Sau đó gọi số in ở mặt trước của thẻ.",
+   "why": "Source says the number is on the back of the card; the translation says front, which would send the viewer to the wrong place.",
+   "fix": "Sau đó gọi số in ở mặt sau của thẻ.",
+   "from": [
+    "worker-2",
+    "worker-3"
+   ]
+  },
+  {
+   "line": 7,
+   "kind": "number",
+   "quote": "Báo mất thẻ trong vòng 48 giờ.",
+   "why": "Source says 24 hours; translation says 48 hours, a wrong deadline for reporting a lost card.",
+   "fix": "Báo mất thẻ trong vòng 24 giờ.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  },
+  {
+   "line": 9,
+   "kind": "tone",
+   "quote": "Mày nhớ đổi mật khẩu sáu tháng một lần.",
+   "why": "Casual pronoun 'mày' breaks the polite tone required for this bank video, which uses 'quý khách' elsewhere.",
+   "fix": "Quý khách nhớ đổi mật khẩu sáu tháng một lần.",
+   "from": [
+    "worker-2",
+    "worker-3"
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "score": 1,
+   "findings": [
+    2,
+    3,
+    7,
+    9
+   ],
+   "rejected": []
+  }
+ ]
+}

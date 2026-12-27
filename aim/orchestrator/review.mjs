@@ -23,7 +23,7 @@ export const FINDINGS = obj({ findings: list(FINDING, 20) });
 export const PLAN = obj({ tasks: list(obj({ kinds: list({ type: 'string', enum: Object.keys(KINDS) }, 3, 1), brief: str(400) }), LIMITS.workers, 1), why: str(300) });
 export const SCORES = obj({ scores: list(obj({ line, real: { type: 'boolean' }, fix_ok: { type: 'boolean' }, feedback: { type: 'string', maxLength: 300 } }), 40) });
 
-const show = (c) => `<about>${c.about}</about>\n<lines>\n${c.lines.map((l) => `${l.line}. SOURCE: ${l.source}\n   VIETNAMESE: ${l.vi}`).join('\n')}\n</lines>`;
+export const show = (c) => `<about>${c.about}</about>\n<lines>\n${c.lines.map((l) => `${l.line}. SOURCE: ${l.source}\n   VIETNAMESE: ${l.vi}`).join('\n')}\n</lines>`;
 const reviewer = (kinds, brief) => `You review the Vietnamese translation of subtitles against the source. ${DATA}
 
 <look_for>
@@ -48,7 +48,7 @@ ${Object.entries(KINDS).map(([k, v]) => `- ${k}: ${v}`).join('\n')}
 - Use fewer reviewers when the file is simple.
 </rules>`;
 
-const JUDGE = `You check a colleague's review of a Vietnamese subtitle translation. You did not write it. Compare each finding with the source line yourself. ${DATA}
+export const JUDGE = `You check a colleague's review of a Vietnamese subtitle translation. You did not write it. Compare each finding with the source line yourself. ${DATA}
 
 <rubric>
 - real: the quoted Vietnamese really is wrong in a way that misleads or puts off a viewer. A matter of taste is not real.

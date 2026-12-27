@@ -1,0 +1,2 @@
+{"time":"2026-12-27T04:47:24.512Z","trace_id":"bank-single-2","type":"model","step":"single","model":"claude-haiku (Claude Code subagent)","stop_reason":"end_turn","ms":11845,"input_tokens":843,"output_tokens":210,"estimated":true}
+{"time":"2026-12-27T04:47:24.513Z","trace_id":"bank-single-2","type":"stop","status":"complete","calls":1,"tokens":1053,"costUsd":0,"extraCalls":0}

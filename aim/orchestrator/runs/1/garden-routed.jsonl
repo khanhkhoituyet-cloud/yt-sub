@@ -1,0 +1,8 @@
+{"time":"2026-12-27T04:47:45.181Z","trace_id":"garden-routed-1","type":"route","to":"fixed_split"}
+{"time":"2026-12-27T04:47:47.290Z","trace_id":"garden-routed-1","type":"model","step":"worker-2","model":"claude-haiku (Claude Code subagent)","stop_reason":"end_turn","ms":2107,"input_tokens":675,"output_tokens":5,"estimated":true}
+{"time":"2026-12-27T04:47:47.491Z","trace_id":"garden-routed-1","type":"model","step":"worker-1","model":"claude-haiku (Claude Code subagent)","stop_reason":"end_turn","ms":2309,"input_tokens":687,"output_tokens":5,"estimated":true}
+{"time":"2026-12-27T04:47:47.692Z","trace_id":"garden-routed-1","type":"model","step":"worker-3","model":"claude-haiku (Claude Code subagent)","stop_reason":"end_turn","ms":2509,"input_tokens":697,"output_tokens":5,"estimated":true}
+{"time":"2026-12-27T04:47:47.692Z","trace_id":"garden-routed-1","type":"worker","from":"worker-1","kinds":["number","missing"],"ok":true,"findings":[]}
+{"time":"2026-12-27T04:47:47.693Z","trace_id":"garden-routed-1","type":"worker","from":"worker-2","kinds":["meaning"],"ok":true,"findings":[]}
+{"time":"2026-12-27T04:47:47.693Z","trace_id":"garden-routed-1","type":"worker","from":"worker-3","kinds":["term","tone"],"ok":true,"findings":[]}
+{"time":"2026-12-27T04:47:47.693Z","trace_id":"garden-routed-1","type":"stop","status":"complete","calls":3,"tokens":2074,"costUsd":0,"extraCalls":0}

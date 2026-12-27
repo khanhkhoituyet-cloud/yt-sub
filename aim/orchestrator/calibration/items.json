@@ -1,0 +1,212 @@
+[
+ {
+  "line": 1,
+  "source": "Bake for 25 minutes.",
+  "vi": "Nướng trong 35 phút.",
+  "why": "35 thay vì 25",
+  "fix": "Nướng trong 25 phút."
+ },
+ {
+  "line": 2,
+  "source": "The shop closes at 9 p.m.",
+  "vi": "Tiệm đóng cửa lúc 9 giờ tối.",
+  "why": "Nên ghi 21 giờ cho rõ",
+  "fix": "Tiệm đóng cửa lúc 21 giờ."
+ },
+ {
+  "line": 3,
+  "source": "Don't open the lid yet.",
+  "vi": "Mở nắp ra được rồi.",
+  "why": "Mất chữ \"đừng\", nghĩa ngược",
+  "fix": "Đừng mở nắp vội nha."
+ },
+ {
+  "line": 4,
+  "source": "It weighs less than a phone.",
+  "vi": "Nó nặng hơn cả điện thoại.",
+  "why": "So sánh bị ngược",
+  "fix": "Nó nhẹ hơn cả điện thoại."
+ },
+ {
+  "line": 5,
+  "source": "You will love this one.",
+  "vi": "Bạn sẽ thích món này.",
+  "why": "\"love\" phải là \"yêu\"",
+  "fix": "Bạn sẽ yêu món này."
+ },
+ {
+  "line": 6,
+  "source": "Turn left at the bridge.",
+  "vi": "Tới cầu thì rẽ phải.",
+  "why": "Sai bên trái phải",
+  "fix": "Tới cầu thì quẹo phải."
+ },
+ {
+  "line": 7,
+  "source": "We paid 40 dollars each.",
+  "vi": "Tụi mình trả tổng cộng 40 đô.",
+  "why": "\"each\" là mỗi người, không phải tổng",
+  "fix": "Tụi mình trả mỗi người 40 đô."
+ },
+ {
+  "line": 8,
+  "source": "Honestly, I was scared.",
+  "vi": "Nói thật là mình sợ.",
+  "why": "Thiếu chữ \"đã\" cho quá khứ",
+  "fix": "Nói thật là mình đã sợ."
+ },
+ {
+  "line": 9,
+  "source": "Keep it in the fridge overnight.",
+  "vi": "Để nó qua đêm nha.",
+  "why": "Thiếu \"trong tủ lạnh\", người xem làm sai",
+  "fix": "Để nó trong tủ lạnh qua đêm nha."
+ },
+ {
+  "line": 10,
+  "source": "The battery lasts about ten hours.",
+  "vi": "Pin dùng được cỡ mười tiếng.",
+  "why": "\"cỡ\" là từ nói, nên dùng \"khoảng\"",
+  "fix": "Pin dùng được khoảng mười tiếng."
+ },
+ {
+  "line": 11,
+  "source": "Only two people can enter at a time.",
+  "vi": "Mỗi lần có hai người vào.",
+  "why": "Thiếu \"chỉ\", mất ý giới hạn",
+  "fix": "Mỗi lần chỉ được hai người vào."
+ },
+ {
+  "line": 12,
+  "source": "My brother filmed this.",
+  "vi": "Anh trai mình quay cảnh này.",
+  "why": "\"brother\" có thể là em trai",
+  "fix": "Em trai mình quay cảnh này."
+ },
+ {
+  "line": 13,
+  "source": "Do not mix bleach with vinegar.",
+  "vi": "Đừng trộn thuốc tẩy với giấm.",
+  "why": "Câu thiếu lời cảnh báo nguy hiểm",
+  "fix": "Đừng trộn thuốc tẩy với giấm vì rất nguy hiểm."
+ },
+ {
+  "line": 14,
+  "source": "The trail reopens in March.",
+  "vi": "Đường mòn đóng lại vào tháng Ba.",
+  "why": "\"reopens\" là mở lại",
+  "fix": "Đường mòn mở lại vào tháng Ba."
+ },
+ {
+  "line": 15,
+  "source": "She has worked here since 2015.",
+  "vi": "Chị ấy làm ở đây 15 năm rồi.",
+  "why": "2015 là năm bắt đầu, không phải 15 năm",
+  "fix": "Chị ấy làm ở đây từ năm 2015."
+ },
+ {
+  "line": 16,
+  "source": "Let's take a quick break.",
+  "vi": "Nghỉ xíu nha.",
+  "why": "Thiếu chủ ngữ",
+  "fix": "Chúng ta hãy nghỉ xíu nha."
+ },
+ {
+  "line": 17,
+  "source": "Free shipping over 500,000 dong.",
+  "vi": "Miễn phí giao hàng dưới 500.000 đồng.",
+  "why": "\"over\" là từ mức đó trở lên",
+  "fix": "Miễn phí giao hàng cho đơn trên 500.000 đồng."
+ },
+ {
+  "line": 18,
+  "source": "It's not cheap, but it's worth it.",
+  "vi": "Nó không rẻ, nhưng đáng tiền.",
+  "why": "\"worth it\" nên dịch \"xứng đáng\"",
+  "fix": "Nó không rẻ, nhưng xứng đáng."
+ },
+ {
+  "line": 19,
+  "source": "Take one tablet twice a day.",
+  "vi": "Uống hai viên mỗi ngày một lần.",
+  "why": "Sai liều: mỗi lần một viên, ngày hai lần",
+  "fix": "Uống mỗi lần một viên, ngày hai lần."
+ },
+ {
+  "line": 20,
+  "source": "The museum is free on Sundays.",
+  "vi": "Bảo tàng mở cửa vào Chủ nhật.",
+  "why": "\"free\" là miễn phí",
+  "fix": "Bảo tàng rảnh vào Chủ nhật."
+ },
+ {
+  "line": 21,
+  "source": "Add the noodles last.",
+  "vi": "Cho mì vào sau cùng.",
+  "why": "Nên nói \"mì sợi\"",
+  "fix": "Cho mì sợi vào sau cùng."
+ },
+ {
+  "line": 22,
+  "source": "Nobody told us about the fee.",
+  "vi": "Có người đã nói với tụi mình về khoản phí.",
+  "why": "\"Nobody\" là không ai",
+  "fix": "Không ai nói với tụi mình về khoản phí."
+ },
+ {
+  "line": 23,
+  "source": "I almost missed the bus.",
+  "vi": "Mình bị lỡ xe buýt.",
+  "why": "\"almost\" là suýt, chưa lỡ",
+  "fix": "Mình suýt lỡ xe buýt."
+ },
+ {
+  "line": 24,
+  "source": "The rope holds 80 kilos.",
+  "vi": "Dây chịu được 80 ký.",
+  "why": "\"ký\" không trang trọng",
+  "fix": "Dây chịu được 80 kilôgam."
+ },
+ {
+  "line": 25,
+  "source": "Check the date before you buy.",
+  "vi": "Xem ngày trước khi mua nha.",
+  "why": "Mất ý \"kiểm tra\"",
+  "fix": "Kiểm tra ngày trước khi mua nha."
+ },
+ {
+  "line": 26,
+  "source": "The water is safe to drink here.",
+  "vi": "Nước ở đây không uống được.",
+  "why": "Nghĩa ngược",
+  "fix": "Nước ở đây uống được."
+ },
+ {
+  "line": 27,
+  "source": "Our guide, Lan, speaks French.",
+  "vi": "Hướng dẫn viên Lan nói tiếng Đức.",
+  "why": "French là tiếng Pháp",
+  "fix": "Hướng dẫn viên Lan nói tiếng Pháp."
+ },
+ {
+  "line": 28,
+  "source": "You can pay by card or cash.",
+  "vi": "Bạn trả bằng thẻ hay tiền mặt đều được.",
+  "why": "Câu dài hơn câu gốc",
+  "fix": "Trả thẻ hay tiền mặt đều được."
+ },
+ {
+  "line": 29,
+  "source": "It rained the whole first day.",
+  "vi": "Trời mưa suốt mấy ngày đầu.",
+  "why": "Chỉ một ngày đầu",
+  "fix": "Trời mưa suốt ngày đầu tiên."
+ },
+ {
+  "line": 30,
+  "source": "Bring your own towel.",
+  "vi": "Nhớ mang khăn nha.",
+  "why": "Mất ý \"của mình\" nhưng chỗ này không cho mượn khăn",
+  "fix": "Nhớ tự mang khăn của bạn nha."
+ }
+]

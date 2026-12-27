@@ -1,0 +1,182 @@
+[
+ {
+  "line": 1,
+  "real": true,
+  "fix_ok": true,
+  "feedback": ""
+ },
+ {
+  "line": 2,
+  "real": false,
+  "fix_ok": true,
+  "feedback": "Leave as is: '9 giờ tối' is the natural Vietnamese for 9 p.m. and is accurate. '21 giờ' is also correct but not needed."
+ },
+ {
+  "line": 3,
+  "real": true,
+  "fix_ok": false,
+  "feedback": "The translation reverses 'not yet'. Use 'Chưa mở nắp nha.' The proposed 'Đừng mở nắp vội' adds a hurry nuance the source does not have."
+ },
+ {
+  "line": 4,
+  "real": true,
+  "fix_ok": true,
+  "feedback": ""
+ },
+ {
+  "line": 5,
+  "real": false,
+  "fix_ok": false,
+  "feedback": "'Thích' is an acceptable translation of 'love' for a dish, so the original is fine. 'Yêu món này' sounds unnatural. Keep 'Bạn sẽ thích món này.'"
+ },
+ {
+  "line": 6,
+  "real": true,
+  "fix_ok": false,
+  "feedback": "The source says left, so the line must say 'rẽ trái' or 'quẹo trái'. The proposed fix 'quẹo phải' keeps the same direction error."
+ },
+ {
+  "line": 7,
+  "real": true,
+  "fix_ok": true,
+  "feedback": ""
+ },
+ {
+  "line": 8,
+  "real": false,
+  "fix_ok": true,
+  "feedback": "The original 'Nói thật là mình sợ.' is accurate. Vietnamese needs no tense marker here, so adding 'đã' is only a matter of taste."
+ },
+ {
+  "line": 9,
+  "real": true,
+  "fix_ok": true,
+  "feedback": ""
+ },
+ {
+  "line": 10,
+  "real": false,
+  "fix_ok": true,
+  "feedback": "'Cỡ mười tiếng' is natural spoken Vietnamese and accurate. No change needed."
+ },
+ {
+  "line": 11,
+  "real": true,
+  "fix_ok": true,
+  "feedback": ""
+ },
+ {
+  "line": 12,
+  "real": false,
+  "fix_ok": false,
+  "feedback": "'Anh trai' or 'em trai' both add an age detail the source does not give, so the proposed swap fixes nothing. The original is acceptable; no change needed."
+ },
+ {
+  "line": 13,
+  "real": false,
+  "fix_ok": false,
+  "feedback": "The original is accurate and complete. The proposed addition 'vì rất nguy hiểm' adds content not in the source. Keep 'Đừng trộn thuốc tẩy với giấm.'"
+ },
+ {
+  "line": 14,
+  "real": true,
+  "fix_ok": true,
+  "feedback": ""
+ },
+ {
+  "line": 15,
+  "real": true,
+  "fix_ok": true,
+  "feedback": ""
+ },
+ {
+  "line": 16,
+  "real": false,
+  "fix_ok": true,
+  "feedback": "'Nghỉ xíu nha' is natural and accurate; dropping the subject is normal in subtitles. No change needed."
+ },
+ {
+  "line": 17,
+  "real": true,
+  "fix_ok": true,
+  "feedback": ""
+ },
+ {
+  "line": 18,
+  "real": false,
+  "fix_ok": true,
+  "feedback": "'Đáng tiền' is an accurate, idiomatic rendering of 'worth it'. The original is fine; 'xứng đáng' is only an alternative."
+ },
+ {
+  "line": 19,
+  "real": true,
+  "fix_ok": true,
+  "feedback": ""
+ },
+ {
+  "line": 20,
+  "real": true,
+  "fix_ok": false,
+  "feedback": "'Rảnh' means free as in unoccupied, not free of charge. Use 'Bảo tàng miễn phí vào Chủ nhật.'"
+ },
+ {
+  "line": 21,
+  "real": false,
+  "fix_ok": true,
+  "feedback": "The original 'Cho mì vào sau cùng.' is accurate. 'Mì sợi' is a harmless alternative; no change needed."
+ },
+ {
+  "line": 22,
+  "real": true,
+  "fix_ok": true,
+  "feedback": ""
+ },
+ {
+  "line": 23,
+  "real": true,
+  "fix_ok": true,
+  "feedback": ""
+ },
+ {
+  "line": 24,
+  "real": false,
+  "fix_ok": true,
+  "feedback": "'80 ký' is a common everyday unit and accurate. 'Kilôgam' is correct but stiffer; no change needed."
+ },
+ {
+  "line": 25,
+  "real": false,
+  "fix_ok": true,
+  "feedback": "'Xem ngày trước khi mua nha' is accurate enough for subtitles. No change needed."
+ },
+ {
+  "line": 26,
+  "real": true,
+  "fix_ok": true,
+  "feedback": ""
+ },
+ {
+  "line": 27,
+  "real": true,
+  "fix_ok": true,
+  "feedback": ""
+ },
+ {
+  "line": 28,
+  "real": false,
+  "fix_ok": true,
+  "feedback": "The original is accurate and natural. The shorter proposed line is also correct, but no change is needed."
+ },
+ {
+  "line": 29,
+  "real": true,
+  "fix_ok": true,
+  "feedback": ""
+ },
+ {
+  "line": 30,
+  "real": false,
+  "fix_ok": true,
+  "feedback": "'Nhớ mang khăn nha' conveys the instruction; 'your own' is a minor nuance. The original is acceptable; no change needed."
+ }
+]

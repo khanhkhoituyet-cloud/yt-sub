@@ -1,0 +1,52 @@
+{
+ "case": "ramen",
+ "way": "routed",
+ "ms": 3313,
+ "used": {
+  "calls": 3,
+  "tokens": 2793,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "status": "complete",
+ "findings": [
+  {
+   "line": 3,
+   "kind": "number",
+   "quote": "Bạn cần ba ký xương heo.",
+   "why": "Source says two kilos of pork bones; the translation says three kilos, so the amount is wrong.",
+   "fix": "Bạn cần hai ký xương heo.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  },
+  {
+   "line": 5,
+   "kind": "meaning",
+   "quote": "Hãy thêm muối ở bước này.",
+   "why": "Source says never add salt at this stage; the translation tells the viewer to add salt, the opposite instruction.",
+   "fix": "Tuyệt đối không thêm muối ở bước này.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  },
+  {
+   "line": 10,
+   "kind": "missing",
+   "quote": "Nếu có mùi khét thì bắt đầu lại.",
+   "why": "Source says to throw the broth away and start over; the translation drops the instruction to discard it, so a viewer might keep burnt broth.",
+   "fix": "Nếu có mùi khét thì đổ bỏ và bắt đầu lại.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  }
+ ],
+ "dropped": [],
+ "failed": []
+}

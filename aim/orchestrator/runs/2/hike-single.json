@@ -1,0 +1,46 @@
+{
+ "case": "hike",
+ "way": "single",
+ "ms": 3010,
+ "used": {
+  "calls": 1,
+  "tokens": 986,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "status": "complete",
+ "findings": [
+  {
+   "line": 4,
+   "kind": "meaning",
+   "quote": "Sau chỗ này là có nước.",
+   "why": "Source says there is no water after this point; the translation says there is water, the opposite meaning, which could leave hikers without water.",
+   "fix": "Sau chỗ này không còn nước nữa.",
+   "from": [
+    "single"
+   ]
+  },
+  {
+   "line": 8,
+   "kind": "meaning",
+   "quote": "đau đầu gối phải",
+   "why": "Source says Mike hurt his left knee; the translation says right knee, the wrong side.",
+   "fix": "Mike bị đau đầu gối trái gần tới đỉnh.",
+   "from": [
+    "single"
+   ]
+  },
+  {
+   "line": 10,
+   "kind": "number",
+   "quote": "sau 7 tiếng",
+   "why": "Source says 11 hours; the translation says 7 hours, a different duration.",
+   "fix": "Tụi mình lên tới đỉnh sau 11 tiếng.",
+   "from": [
+    "single"
+   ]
+  }
+ ],
+ "dropped": [],
+ "failed": []
+}

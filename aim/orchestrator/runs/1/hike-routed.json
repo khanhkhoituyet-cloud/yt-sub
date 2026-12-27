@@ -1,0 +1,52 @@
+{
+ "case": "hike",
+ "way": "routed",
+ "ms": 4515,
+ "used": {
+  "calls": 3,
+  "tokens": 2700,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "status": "complete",
+ "findings": [
+  {
+   "line": 4,
+   "kind": "meaning",
+   "quote": "Sau chỗ này là có nước.",
+   "why": "Source says there is no water after this point; the translation says the opposite, so viewers may plan to refill later on a dry trail.",
+   "fix": "Sau chỗ này sẽ không còn nước.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  },
+  {
+   "line": 8,
+   "kind": "meaning",
+   "quote": "Mike bị đau đầu gối phải gần tới đỉnh.",
+   "why": "Source says the left knee; the translation says the right knee, which is the wrong side.",
+   "fix": "Mike bị đau đầu gối trái gần tới đỉnh.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  },
+  {
+   "line": 10,
+   "kind": "number",
+   "quote": "Tụi mình lên tới đỉnh sau 7 tiếng.",
+   "why": "Source says 11 hours; the translation says 7 hours, which misstates how long the climb took.",
+   "fix": "Tụi mình lên tới đỉnh sau 11 tiếng.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  }
+ ],
+ "dropped": [],
+ "failed": []
+}

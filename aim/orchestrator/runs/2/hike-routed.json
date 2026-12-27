@@ -1,0 +1,63 @@
+{
+ "case": "hike",
+ "way": "routed",
+ "ms": 4919,
+ "used": {
+  "calls": 3,
+  "tokens": 2843,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "status": "complete",
+ "findings": [
+  {
+   "line": 2,
+   "kind": "meaning",
+   "quote": "Hướng dẫn viên Minh đã đi cung này cả trăm lần.",
+   "why": "'cung' is a wrong word here; the source says the guide has done this trail a hundred times, so the viewer would read nonsense.",
+   "fix": "Hướng dẫn viên Minh đã đi đường này cả trăm lần.",
+   "from": [
+    "worker-2",
+    "worker-3"
+   ]
+  },
+  {
+   "line": 4,
+   "kind": "missing",
+   "quote": "Sau chỗ này là có nước.",
+   "why": "Source says there is no water after this point; the translation says there is water, the opposite meaning, and hikers could run out.",
+   "fix": "Sau chỗ này không còn nước nữa.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  },
+  {
+   "line": 8,
+   "kind": "meaning",
+   "quote": "Mike bị đau đầu gối phải gần tới đỉnh.",
+   "why": "Source says the left knee; translation says the right knee.",
+   "fix": "Mike bị đau đầu gối trái gần tới đỉnh.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  },
+  {
+   "line": 10,
+   "kind": "number",
+   "quote": "Tụi mình lên tới đỉnh sau 7 tiếng.",
+   "why": "Source says 11 hours; translation says 7 hours.",
+   "fix": "Tụi mình lên tới đỉnh sau 11 tiếng.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  }
+ ],
+ "dropped": [],
+ "failed": []
+}

@@ -1,0 +1,2 @@
+{"time":"2026-12-27T04:47:57.133Z","trace_id":"hike-single-1","type":"model","step":"single","model":"claude-haiku (Claude Code subagent)","stop_reason":"end_turn","ms":3916,"input_tokens":802,"output_tokens":198,"estimated":true}
+{"time":"2026-12-27T04:47:57.134Z","trace_id":"hike-single-1","type":"stop","status":"complete","calls":1,"tokens":1000,"costUsd":0,"extraCalls":0}

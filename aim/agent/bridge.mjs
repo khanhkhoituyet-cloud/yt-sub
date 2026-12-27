@@ -8,7 +8,7 @@ const seen = `${dir}/seen`;
 const last = existsSync(seen) ? Number(readFileSync(seen, 'utf8')) : 0;
 if (flag === '--answer') writeAtomic(`${dir}/answer-${last}.txt`, readFileSync(0, 'utf8'));
 const want = flag === '--answer' ? last + 1 : Math.max(last, 1);
-for (let i = 0; i < 1000; i++) {
+for (let i = 0; i < 900; i++) {
   const r = existsSync(`${dir}/request.json`) ? JSON.parse(readFileSync(`${dir}/request.json`, 'utf8')) : { n: 0 };
   if (r.n >= want) {
     writeFileSync(seen, String(r.n));

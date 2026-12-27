@@ -1,0 +1,18 @@
+{
+ "case": "garden",
+ "way": "orchestrated",
+ "ms": 5523,
+ "used": {
+  "calls": 3,
+  "tokens": 2556,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "status": "complete",
+ "findings": [],
+ "dropped": [],
+ "failed": [],
+ "skipped_kinds": [],
+ "before": [],
+ "rounds": []
+}

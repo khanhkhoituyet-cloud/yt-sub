@@ -1,0 +1,56 @@
+{
+ "case": "laptop",
+ "way": "single",
+ "ms": 3011,
+ "used": {
+  "calls": 1,
+  "tokens": 1070,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "status": "complete",
+ "findings": [
+  {
+   "line": 4,
+   "kind": "meaning",
+   "quote": "nhiều hơn bản năm ngoái một tiếng",
+   "why": "Source says the battery lasts an hour less than last year's model; the translation says an hour more, the opposite comparison.",
+   "fix": "Như vậy là ít hơn bản năm ngoái một tiếng.",
+   "from": [
+    "single"
+   ]
+  },
+  {
+   "line": 7,
+   "kind": "number",
+   "quote": "102 hertz",
+   "why": "Source says 120 hertz; the translation gives 102 hertz, a different refresh rate.",
+   "fix": "Màn hình có tần số quét 120 hertz.",
+   "from": [
+    "single"
+   ]
+  },
+  {
+   "line": 9,
+   "kind": "missing",
+   "quote": "Máy chỉ có 8 gig bộ nhớ.",
+   "why": "The source warns that the memory cannot be upgraded later; the translation leaves out this condition, which matters to a buyer.",
+   "fix": "Máy chỉ có 8 gig bộ nhớ, và sau này không thể nâng cấp.",
+   "from": [
+    "single"
+   ]
+  },
+  {
+   "line": 10,
+   "kind": "term",
+   "quote": "Air Book 14",
+   "why": "The product name is AeroBook 14 everywhere else in the file; the translation spells it differently.",
+   "fix": "AeroBook 14 có giá từ 999 đô.",
+   "from": [
+    "single"
+   ]
+  }
+ ],
+ "dropped": [],
+ "failed": []
+}

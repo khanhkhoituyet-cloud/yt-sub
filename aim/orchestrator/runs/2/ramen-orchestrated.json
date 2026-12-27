@@ -1,0 +1,103 @@
+{
+ "case": "ramen",
+ "way": "orchestrated",
+ "ms": 6726,
+ "used": {
+  "calls": 5,
+  "tokens": 5136,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "status": "complete",
+ "findings": [
+  {
+   "line": 3,
+   "kind": "number",
+   "quote": "Bạn cần ba ký xương heo.",
+   "why": "Source says two kilos of pork bones; translation says three kilos, a wrong quantity for the recipe.",
+   "fix": "Bạn cần hai ký xương heo.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  },
+  {
+   "line": 5,
+   "kind": "meaning",
+   "quote": "Hãy thêm muối ở bước này.",
+   "why": "Source says never add salt at this stage; the translation drops the negation and tells viewers to add salt, the opposite instruction.",
+   "fix": "Tuyệt đối không thêm muối ở bước này.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  },
+  {
+   "line": 10,
+   "kind": "meaning",
+   "quote": "Nếu có mùi khét thì bắt đầu lại.",
+   "why": "Source says to throw the burnt broth away and start over; the translation loses the object and the discard step, so viewers might keep burnt broth.",
+   "fix": "Nếu có mùi khét thì bỏ đi và nấu lại từ đầu.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  }
+ ],
+ "dropped": [],
+ "failed": [],
+ "skipped_kinds": [],
+ "before": [
+  {
+   "line": 3,
+   "kind": "number",
+   "quote": "Bạn cần ba ký xương heo.",
+   "why": "Source says two kilos of pork bones; translation says three kilos, a wrong quantity for the recipe.",
+   "fix": "Bạn cần hai ký xương heo.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  },
+  {
+   "line": 5,
+   "kind": "meaning",
+   "quote": "Hãy thêm muối ở bước này.",
+   "why": "Source says never add salt at this stage; the translation drops the negation and tells viewers to add salt, the opposite instruction.",
+   "fix": "Tuyệt đối không thêm muối ở bước này.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  },
+  {
+   "line": 10,
+   "kind": "meaning",
+   "quote": "Nếu có mùi khét thì bắt đầu lại.",
+   "why": "Source says to throw the burnt broth away and start over; the translation loses the object and the discard step, so viewers might keep burnt broth.",
+   "fix": "Nếu có mùi khét thì bỏ đi và nấu lại từ đầu.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "score": 1,
+   "findings": [
+    3,
+    5,
+    10
+   ],
+   "rejected": []
+  }
+ ]
+}

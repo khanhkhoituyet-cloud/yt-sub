@@ -1,0 +1,52 @@
+{
+ "case": "bank",
+ "way": "routed",
+ "ms": 4416,
+ "used": {
+  "calls": 3,
+  "tokens": 2863,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "status": "complete",
+ "findings": [
+  {
+   "line": 3,
+   "kind": "meaning",
+   "quote": "Sau đó gọi số in ở mặt trước của thẻ.",
+   "why": "Source says the back of the card; the translation says the front, so the viewer would look in the wrong place for the number.",
+   "fix": "Sau đó gọi số in ở mặt sau của thẻ.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  },
+  {
+   "line": 7,
+   "kind": "number",
+   "quote": "Báo mất thẻ trong vòng 48 giờ.",
+   "why": "Source says 24 hours; the translation says 48 hours, which misstates the reporting deadline.",
+   "fix": "Báo mất thẻ trong vòng 24 giờ.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  },
+  {
+   "line": 9,
+   "kind": "tone",
+   "quote": "Mày nhớ đổi mật khẩu sáu tháng một lần.",
+   "why": "Uses the informal pronoun 'mày', which breaks the polite tone the brief requires ('quý khách').",
+   "fix": "Quý khách nhớ đổi mật khẩu sáu tháng một lần.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  }
+ ],
+ "dropped": [],
+ "failed": []
+}

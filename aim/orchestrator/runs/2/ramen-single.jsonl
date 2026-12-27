@@ -1,0 +1,2 @@
+{"time":"2026-12-27T04:48:33.071Z","trace_id":"ramen-single-2","type":"model","step":"single","model":"claude-haiku (Claude Code subagent)","stop_reason":"end_turn","ms":3010,"input_tokens":823,"output_tokens":205,"estimated":true}
+{"time":"2026-12-27T04:48:33.072Z","trace_id":"ramen-single-2","type":"stop","status":"complete","calls":1,"tokens":1028,"costUsd":0,"extraCalls":0}

@@ -1,0 +1,15 @@
+{
+ "case": "garden",
+ "way": "single",
+ "ms": 2710,
+ "used": {
+  "calls": 1,
+  "tokens": 784,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "status": "complete",
+ "findings": [],
+ "dropped": [],
+ "failed": []
+}

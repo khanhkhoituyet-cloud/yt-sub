@@ -1,0 +1,2 @@
+{"time":"2026-12-27T04:47:50.204Z","trace_id":"garden-single-2","type":"model","step":"single","model":"claude-haiku (Claude Code subagent)","stop_reason":"end_turn","ms":2007,"input_tokens":779,"output_tokens":5,"estimated":true}
+{"time":"2026-12-27T04:47:50.204Z","trace_id":"garden-single-2","type":"stop","status":"complete","calls":1,"tokens":784,"costUsd":0,"extraCalls":0}

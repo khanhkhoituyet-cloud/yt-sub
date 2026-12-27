@@ -1,0 +1,64 @@
+{
+ "case": "laptop",
+ "way": "routed",
+ "ms": 3717,
+ "used": {
+  "calls": 3,
+  "tokens": 2971,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "status": "complete",
+ "findings": [
+  {
+   "line": 4,
+   "kind": "meaning",
+   "quote": "Như vậy là nhiều hơn bản năm ngoái một tiếng.",
+   "why": "Source says the battery lasts an hour less than last year's model; the translation says an hour more, reversing the comparison.",
+   "fix": "Như vậy là ít hơn bản năm ngoái một tiếng.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  },
+  {
+   "line": 7,
+   "kind": "number",
+   "quote": "Màn hình có tần số quét 102 hertz.",
+   "why": "Source says 120 hertz; the translation says 102 hertz, a wrong refresh rate.",
+   "fix": "Màn hình có tần số quét 120 hertz.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  },
+  {
+   "line": 9,
+   "kind": "missing",
+   "quote": "Máy chỉ có 8 gig bộ nhớ.",
+   "why": "Source adds that the memory cannot be upgraded later; that warning is missing from the translation.",
+   "fix": "Máy chỉ có 8 gig bộ nhớ, và sau này không nâng cấp được.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  },
+  {
+   "line": 10,
+   "kind": "term",
+   "quote": "Air Book 14 có giá từ 999 đô.",
+   "why": "The product name is written 'AeroBook 14' everywhere else in the file, but here it is spelled 'Air Book 14'.",
+   "fix": "AeroBook 14 có giá từ 999 đô.",
+   "from": [
+    "worker-1",
+    "worker-2",
+    "worker-3"
+   ]
+  }
+ ],
+ "dropped": [],
+ "failed": []
+}
