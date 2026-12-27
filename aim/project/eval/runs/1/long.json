@@ -1,0 +1,570 @@
+{
+ "id": "long",
+ "status": "published",
+ "why": "",
+ "done": [
+  "kiểm",
+  "sửa bằng code",
+  "rút gọn",
+  "agent",
+  "kiểm nghĩa"
+ ],
+ "cannot": {},
+ "meaning": [
+  {
+   "cue": 24,
+   "lost": "The claim that one pot is enough for four people to eat comfortably (the portion size); the short line leaves it ambiguous."
+  }
+ ],
+ "agent": null,
+ "kept": 89,
+ "used": {
+  "calls": 4,
+  "tokens": 2062,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "ms": 19969,
+ "cues": [
+  {
+   "number": 1,
+   "start": 1000,
+   "end": 3310,
+   "lines": [
+    "Chào mọi người, mình là Khoa đây."
+   ],
+   "id": 1
+  },
+  {
+   "number": 2,
+   "start": 3510,
+   "end": 5400,
+   "lines": [
+    "Hôm nay tụi mình đi Đà Lạt."
+   ],
+   "id": 2
+  },
+  {
+   "number": 3,
+   "start": 5600,
+   "end": 7140,
+   "lines": [
+    "Xe chạy từ 5 giờ sáng."
+   ],
+   "id": 3
+  },
+  {
+   "number": 4,
+   "start": 7340,
+   "end": 8950,
+   "lines": [
+    "Giờ này đường còn vắng."
+   ],
+   "id": 4
+  },
+  {
+   "number": 5,
+   "start": 9150,
+   "end": 10830,
+   "lines": [
+    "Mình dừng ở đèo Bảo Lộc."
+   ],
+   "id": 5
+  },
+  {
+   "number": 6,
+   "start": 11030,
+   "end": 12530,
+   "lines": [
+    "Ở đây sương dày lắm."
+   ],
+   "id": 6
+  },
+  {
+   "number": 7,
+   "start": 12730,
+   "end": 14230,
+   "lines": [
+    "Mọi người thấy không?"
+   ],
+   "id": 7
+  },
+  {
+   "number": 8,
+   "start": 14430,
+   "end": 16040,
+   "lines": [
+    "Lạnh khoảng 15 độ thôi."
+   ],
+   "id": 8
+  },
+  {
+   "number": 9,
+   "start": 16240,
+   "end": 18120,
+   "lines": [
+    "Mình mua ly cà phê nóng."
+   ],
+   "id": 9
+  },
+  {
+   "number": 10,
+   "start": 18120,
+   "end": 19660,
+   "lines": [
+    "Cà phê ở đây 25 nghìn."
+   ],
+   "id": 10
+  },
+  {
+   "number": 11,
+   "start": 19860,
+   "end": 21400,
+   "lines": [
+    "Uống xong đi tiếp nha."
+   ],
+   "id": 11
+  },
+  {
+   "number": 12,
+   "start": 21600,
+   "end": 23140,
+   "lines": [
+    "Còn khoảng 100 cây số."
+   ],
+   "id": 12
+  },
+  {
+   "number": 13,
+   "start": 23340,
+   "end": 24840,
+   "lines": [
+    "Tới hồ Tuyền Lâm rồi."
+   ],
+   "id": 13
+  },
+  {
+   "number": 14,
+   "start": 25040,
+   "end": 26650,
+   "lines": [
+    "Hồ này rộng kinh khủng."
+   ],
+   "id": 14
+  },
+  {
+   "number": 15,
+   "start": 26850,
+   "end": 28880,
+   "lines": [
+    "Mình thuê thuyền đi một vòng."
+   ],
+   "id": 15
+  },
+  {
+   "number": 16,
+   "start": 29080,
+   "end": 31180,
+   "lines": [
+    "Chú lái thuyền tên là chú Bảy."
+   ],
+   "id": 16
+  },
+  {
+   "number": 17,
+   "start": 31380,
+   "end": 33480,
+   "lines": [
+    "Chú Bảy chạy ở đây 20 năm rồi."
+   ],
+   "id": 17
+  },
+  {
+   "number": 18,
+   "start": 33680,
+   "end": 35680,
+   "lines": [
+    "Xưa không đường, đi bộ nửa ngày tới hồ."
+   ],
+   "id": 18
+  },
+  {
+   "number": 19,
+   "start": 35680,
+   "end": 37180,
+   "lines": [
+    "Nghe mà thương ghê."
+   ],
+   "id": 19
+  },
+  {
+   "number": 20,
+   "start": 37380,
+   "end": 38920,
+   "lines": [
+    "Giờ thì xe vô tận nơi."
+   ],
+   "id": 20
+  },
+  {
+   "number": 21,
+   "start": 39120,
+   "end": 40800,
+   "lines": [
+    "Tụi mình lên bờ ăn trưa."
+   ],
+   "id": 21
+  },
+  {
+   "number": 22,
+   "start": 41000,
+   "end": 42750,
+   "lines": [
+    "Quán này bán lẩu gà lá é."
+   ],
+   "id": 22
+  },
+  {
+   "number": 23,
+   "start": 42950,
+   "end": 44910,
+   "lines": [
+    "Lẩu gà lá é là món phải thử."
+   ],
+   "id": 23
+  },
+  {
+   "number": 24,
+   "start": 45110,
+   "end": 47110,
+   "lines": [
+    "350 nghìn, bốn người, rau bún miễn phí."
+   ],
+   "id": 24
+  },
+  {
+   "number": 25,
+   "start": 47110,
+   "end": 48720,
+   "lines": [
+    "Nước lẩu thơm mùi lá é."
+   ],
+   "id": 25
+  },
+  {
+   "number": 26,
+   "start": 48920,
+   "end": 50420,
+   "lines": [
+    "Cay cay the the."
+   ],
+   "id": 26
+  },
+  {
+   "number": 27,
+   "start": 50620,
+   "end": 52510,
+   "lines": [
+    "Trời lạnh ăn cái này hết ý."
+   ],
+   "id": 27
+  },
+  {
+   "number": 28,
+   "start": 52710,
+   "end": 54600,
+   "lines": [
+    "Ăn xong đi đồi chè Cầu Đất."
+   ],
+   "id": 28
+  },
+  {
+   "number": 29,
+   "start": 54800,
+   "end": 56900,
+   "lines": [
+    "Đồi chè cách trung tâm 25 cây."
+   ],
+   "id": 29
+  },
+  {
+   "number": 30,
+   "start": 57100,
+   "end": 58800,
+   "lines": [
+    "Đường hơi dốc nha."
+   ],
+   "id": 30
+  },
+  {
+   "number": 31,
+   "start": 58800,
+   "end": 60970,
+   "lines": [
+    "Ai say xe thì uống thuốc trước."
+   ],
+   "id": 31
+  },
+  {
+   "number": 32,
+   "start": 61170,
+   "end": 62670,
+   "lines": [
+    "Tới nơi rồi nè."
+   ],
+   "id": 32
+  },
+  {
+   "number": 33,
+   "start": 62870,
+   "end": 64370,
+   "lines": [
+    "Nhìn xanh mướt luôn."
+   ],
+   "id": 33
+  },
+  {
+   "number": 34,
+   "start": 64570,
+   "end": 66180,
+   "lines": [
+    "Gió mạnh quá mọi người."
+   ],
+   "id": 34
+  },
+  {
+   "number": 35,
+   "start": 66380,
+   "end": 68130,
+   "lines": [
+    "Mic của mình chắc rè lắm."
+   ],
+   "id": 35
+  },
+  {
+   "number": 36,
+   "start": 68330,
+   "end": 70330,
+   "lines": [
+    "Mỗi cô hái chừng 30 ký chè mỗi ngày."
+   ],
+   "id": 36
+  },
+  {
+   "number": 37,
+   "start": 70330,
+   "end": 71830,
+   "lines": [
+    "Giỏi thiệt."
+   ],
+   "id": 37
+  },
+  {
+   "number": 38,
+   "start": 72030,
+   "end": 73710,
+   "lines": [
+    "Mình xin hái thử 5 phút."
+   ],
+   "id": 38
+  },
+  {
+   "number": 39,
+   "start": 73910,
+   "end": 75410,
+   "lines": [
+    "Mỏi lưng dữ lắm."
+   ],
+   "id": 39
+  },
+  {
+   "number": 40,
+   "start": 75610,
+   "end": 77150,
+   "lines": [
+    "Thôi mình về homestay."
+   ],
+   "id": 40
+  },
+  {
+   "number": 41,
+   "start": 77350,
+   "end": 79310,
+   "lines": [
+    "Homestay ở gần hồ Tuyền Lâm."
+   ],
+   "id": 41
+  },
+  {
+   "number": 42,
+   "start": 79510,
+   "end": 81190,
+   "lines": [
+    "Phòng 400 nghìn một đêm."
+   ],
+   "id": 42
+  },
+  {
+   "number": 43,
+   "start": 81390,
+   "end": 82890,
+   "lines": [
+    "Tối nay nghỉ sớm."
+   ],
+   "id": 43
+  },
+  {
+   "number": 44,
+   "start": 83090,
+   "end": 84840,
+   "lines": [
+    "Mai đi săn mây ở Cầu Đất."
+   ],
+   "id": 44
+  },
+  {
+   "number": 45,
+   "start": 85040,
+   "end": 86790,
+   "lines": [
+    "Nhớ bấm đăng ký kênh nha."
+   ],
+   "id": 45
+  },
+  {
+   "number": 46,
+   "start": 86990,
+   "end": 88670,
+   "lines": [
+    "Hẹn mọi người ở tập sau."
+   ],
+   "id": 46
+  }
+ ],
+ "trace": [
+  {
+   "time": "2026-12-27T05:12:48.206Z",
+   "trace_id": "soat-long-1",
+   "type": "start",
+   "done": [
+    "kiểm",
+    "sửa bằng code",
+    "rút gọn",
+    "agent",
+    "kiểm nghĩa"
+   ]
+  },
+  {
+   "time": "2026-12-27T05:12:48.209Z",
+   "trace_id": "soat-long-1",
+   "type": "step",
+   "name": "kiểm",
+   "problems_left": 8
+  },
+  {
+   "time": "2026-12-27T05:12:48.209Z",
+   "trace_id": "soat-long-1",
+   "type": "step",
+   "name": "sửa bằng code",
+   "problems_left": 3
+  },
+  {
+   "time": "2026-12-27T05:12:57.739Z",
+   "trace_id": "soat-long-1",
+   "type": "model",
+   "step": "shorten-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 9530,
+   "input_tokens": 530,
+   "output_tokens": 67,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:12:57.739Z",
+   "trace_id": "soat-long-1",
+   "type": "apply",
+   "step": "shorten",
+   "round": 1,
+   "sent": 3,
+   "rejected": []
+  },
+  {
+   "time": "2026-12-27T05:12:57.740Z",
+   "trace_id": "soat-long-1",
+   "type": "step",
+   "name": "rút gọn",
+   "problems_left": 0
+  },
+  {
+   "time": "2026-12-27T05:12:57.740Z",
+   "trace_id": "soat-long-1",
+   "type": "step",
+   "name": "agent",
+   "problems_left": 0
+  },
+  {
+   "time": "2026-12-27T05:13:00.449Z",
+   "trace_id": "soat-long-1",
+   "type": "model",
+   "step": "meaning-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2709,
+   "input_tokens": 432,
+   "output_tokens": 56,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:13:04.963Z",
+   "trace_id": "soat-long-1",
+   "type": "model",
+   "step": "restore-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 4514,
+   "input_tokens": 452,
+   "output_tokens": 25,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:13:04.963Z",
+   "trace_id": "soat-long-1",
+   "type": "apply",
+   "step": "restore",
+   "round": 1,
+   "sent": 1,
+   "rejected": []
+  },
+  {
+   "time": "2026-12-27T05:13:08.174Z",
+   "trace_id": "soat-long-1",
+   "type": "model",
+   "step": "meaning-2",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 3211,
+   "input_tokens": 433,
+   "output_tokens": 67,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:13:08.174Z",
+   "trace_id": "soat-long-1",
+   "type": "step",
+   "name": "kiểm nghĩa",
+   "problems_left": 0
+  },
+  {
+   "time": "2026-12-27T05:13:08.175Z",
+   "trace_id": "soat-long-1",
+   "type": "stop",
+   "status": "published",
+   "why": "",
+   "calls": 4,
+   "tokens": 2062,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

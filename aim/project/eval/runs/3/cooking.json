@@ -1,0 +1,372 @@
+{
+ "id": "cooking",
+ "status": "published",
+ "why": "",
+ "done": [
+  "kiểm",
+  "sửa bằng code",
+  "rút gọn",
+  "agent",
+  "kiểm nghĩa"
+ ],
+ "cannot": {},
+ "meaning": [],
+ "agent": {
+  "status": "done",
+  "reason": "all checks passed",
+  "turns": 5,
+  "tokens": 10647
+ },
+ "kept": 83,
+ "used": {
+  "calls": 3,
+  "tokens": 11923,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "ms": 30830,
+ "cues": [
+  {
+   "number": 1,
+   "start": 1000,
+   "end": 3500,
+   "lines": [
+    "Chào mọi người, hôm nay",
+    "mình nấu canh kim chi nhé."
+   ],
+   "id": 1
+  },
+  {
+   "number": 2,
+   "start": 3500,
+   "end": 6000,
+   "lines": [
+    "Cần 300 gram thịt heo, hai chén kim chi",
+    "thật chua."
+   ],
+   "id": 2
+  },
+  {
+   "number": 3,
+   "start": 6000,
+   "end": 6700,
+   "lines": [
+    "Xào lửa lớn."
+   ],
+   "id": 3
+  },
+  {
+   "number": 4,
+   "start": 8000,
+   "end": 10550,
+   "lines": [
+    "Khi thịt săn lại thì đổ",
+    "khoảng 500 ml nước vào nồi."
+   ],
+   "id": 4
+  },
+  {
+   "number": 5,
+   "start": 12000,
+   "end": 15000,
+   "lines": [
+    "Nấu thêm 10 phút là xong!"
+   ],
+   "id": 5
+  }
+ ],
+ "trace": [
+  {
+   "time": "2026-12-27T05:11:41.645Z",
+   "trace_id": "soat-cooking-3",
+   "type": "start",
+   "done": [
+    "kiểm",
+    "sửa bằng code",
+    "rút gọn",
+    "agent",
+    "kiểm nghĩa"
+   ]
+  },
+  {
+   "time": "2026-12-27T05:11:41.647Z",
+   "trace_id": "soat-cooking-3",
+   "type": "step",
+   "name": "kiểm",
+   "problems_left": 10
+  },
+  {
+   "time": "2026-12-27T05:11:41.647Z",
+   "trace_id": "soat-cooking-3",
+   "type": "step",
+   "name": "sửa bằng code",
+   "problems_left": 2
+  },
+  {
+   "time": "2026-12-27T05:11:53.394Z",
+   "trace_id": "soat-cooking-3",
+   "type": "model",
+   "step": "shorten-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 11747,
+   "input_tokens": 424,
+   "output_tokens": 27,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:11:53.394Z",
+   "trace_id": "soat-cooking-3",
+   "type": "apply",
+   "step": "shorten",
+   "round": 1,
+   "sent": 1,
+   "rejected": [
+    {
+     "n": 2,
+     "why": "the numbers must stay 300"
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T05:11:56.806Z",
+   "trace_id": "soat-cooking-3",
+   "type": "model",
+   "step": "shorten-2",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 3412,
+   "input_tokens": 438,
+   "output_tokens": 28,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:11:56.806Z",
+   "trace_id": "soat-cooking-3",
+   "type": "apply",
+   "step": "shorten",
+   "round": 2,
+   "sent": 1,
+   "rejected": [
+    {
+     "n": 2,
+     "why": "the numbers must stay 300"
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T05:11:56.806Z",
+   "trace_id": "soat-cooking-3",
+   "type": "step",
+   "name": "rút gọn",
+   "problems_left": 2
+  },
+  {
+   "time": "2026-12-27T05:11:56.808Z",
+   "trace_id": "soat-cooking-3",
+   "type": "start",
+   "run": "1a",
+   "model": "claude-haiku (Claude Code subagent)",
+   "prompt_version": "751f9e6517cb",
+   "mode": "execute",
+   "turn": 0,
+   "fresh_context": false
+  },
+  {
+   "time": "2026-12-27T05:11:58.716Z",
+   "trace_id": "soat-cooking-3",
+   "type": "model",
+   "turn": 1,
+   "stop_reason": "tool_use",
+   "ms": 1908,
+   "input_tokens": 1839,
+   "output_tokens": 38,
+   "estimated": true,
+   "tools": [
+    "read_cues"
+   ]
+  },
+  {
+   "time": "2026-12-27T05:11:58.717Z",
+   "trace_id": "soat-cooking-3",
+   "type": "tool",
+   "turn": 1,
+   "key": "1a-1-1",
+   "tool": "read_cues",
+   "input": {
+    "from": 2,
+    "to": 2
+   },
+   "outcome": "ok",
+   "replayed": false,
+   "result": "[{\"cue\":2,\"text\":\"Mình cần 300 gram thịt heo và hai chén kim chi thật chua, càng chua thì nước canh càng ngon.\",\"room\":50,\"problems\":[\"too_fast: 92 characters in 2500 ms, room for 50\",\"too_long: line of 92 characters, at most 42\"]}]",
+   "result_chars": 232,
+   "ms": 1
+  },
+  {
+   "time": "2026-12-27T05:12:01.428Z",
+   "trace_id": "soat-cooking-3",
+   "type": "model",
+   "turn": 2,
+   "stop_reason": "tool_use",
+   "ms": 2711,
+   "input_tokens": 1976,
+   "output_tokens": 64,
+   "estimated": true,
+   "tools": [
+    "edit_cue"
+   ]
+  },
+  {
+   "time": "2026-12-27T05:12:01.428Z",
+   "trace_id": "soat-cooking-3",
+   "type": "tool",
+   "turn": 2,
+   "key": "1a-2-1",
+   "tool": "edit_cue",
+   "input": {
+    "cue": 2,
+    "lines": [
+     "Cần 300 gram thịt heo và 2 chén kim chi",
+     "thật chua."
+    ]
+   },
+   "outcome": "denied",
+   "replayed": false,
+   "result": "Blocked by keepNumbers: The numbers in this cue must stay exactly: 300. Nothing was changed.",
+   "result_chars": 92,
+   "ms": 0
+  },
+  {
+   "time": "2026-12-27T05:12:05.543Z",
+   "trace_id": "soat-cooking-3",
+   "type": "model",
+   "turn": 3,
+   "stop_reason": "tool_use",
+   "ms": 4114,
+   "input_tokens": 2099,
+   "output_tokens": 58,
+   "estimated": true,
+   "tools": [
+    "edit_cue"
+   ]
+  },
+  {
+   "time": "2026-12-27T05:12:05.544Z",
+   "trace_id": "soat-cooking-3",
+   "type": "tool",
+   "turn": 3,
+   "key": "1a-3-1",
+   "tool": "edit_cue",
+   "input": {
+    "cue": 2,
+    "lines": [
+     "Cần 300 gram thịt heo, hai chén kim chi",
+     "thật chua."
+    ]
+   },
+   "outcome": "ok",
+   "replayed": false,
+   "result": "{\"cue\":2,\"characters\":50,\"room\":50,\"problems\":[]}",
+   "result_chars": 49,
+   "ms": 1
+  },
+  {
+   "time": "2026-12-27T05:12:07.452Z",
+   "trace_id": "soat-cooking-3",
+   "type": "model",
+   "turn": 4,
+   "stop_reason": "tool_use",
+   "ms": 1908,
+   "input_tokens": 2202,
+   "output_tokens": 37,
+   "estimated": true,
+   "tools": [
+    "check_copy"
+   ]
+  },
+  {
+   "time": "2026-12-27T05:12:07.455Z",
+   "trace_id": "soat-cooking-3",
+   "type": "tool",
+   "turn": 4,
+   "key": "1a-4-1",
+   "tool": "check_copy",
+   "input": {},
+   "outcome": "ok",
+   "replayed": false,
+   "result": "{\"cues\":5,\"problem_count\":0,\"problems\":[],\"words_kept_percent\":83}",
+   "result_chars": 66,
+   "ms": 3
+  },
+  {
+   "time": "2026-12-27T05:12:09.965Z",
+   "trace_id": "soat-cooking-3",
+   "type": "model",
+   "turn": 5,
+   "stop_reason": "end_turn",
+   "ms": 2510,
+   "input_tokens": 2290,
+   "output_tokens": 44,
+   "estimated": true,
+   "tools": []
+  },
+  {
+   "time": "2026-12-27T05:12:09.966Z",
+   "trace_id": "soat-cooking-3",
+   "type": "gate",
+   "turn": 5,
+   "ok": true,
+   "reasons": []
+  },
+  {
+   "time": "2026-12-27T05:12:09.966Z",
+   "trace_id": "soat-cooking-3",
+   "type": "stop",
+   "status": "done",
+   "reason": "all checks passed",
+   "turns": 5,
+   "tokens": 10647,
+   "elapsed_ms": 13158,
+   "problems_left": 0,
+   "words_kept_percent": 83
+  },
+  {
+   "time": "2026-12-27T05:12:09.966Z",
+   "trace_id": "soat-cooking-3",
+   "type": "step",
+   "name": "agent",
+   "problems_left": 0
+  },
+  {
+   "time": "2026-12-27T05:12:12.475Z",
+   "trace_id": "soat-cooking-3",
+   "type": "model",
+   "step": "meaning-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2508,
+   "input_tokens": 346,
+   "output_tokens": 13,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:12:12.475Z",
+   "trace_id": "soat-cooking-3",
+   "type": "step",
+   "name": "kiểm nghĩa",
+   "problems_left": 0
+  },
+  {
+   "time": "2026-12-27T05:12:12.475Z",
+   "trace_id": "soat-cooking-3",
+   "type": "stop",
+   "status": "published",
+   "why": "",
+   "calls": 3,
+   "tokens": 11923,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

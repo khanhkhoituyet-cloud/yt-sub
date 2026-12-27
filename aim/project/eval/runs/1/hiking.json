@@ -1,0 +1,239 @@
+{
+ "id": "hiking",
+ "status": "published",
+ "why": "",
+ "done": [
+  "kiểm",
+  "sửa bằng code",
+  "rút gọn",
+  "agent",
+  "kiểm nghĩa"
+ ],
+ "cannot": {
+  "2": "không đủ chỗ mà vẫn giữ được ý"
+ },
+ "meaning": [
+  {
+   "cue": 2,
+   "lost": "The reason: there are no shops to buy water up there, so it must be carried."
+  }
+ ],
+ "agent": null,
+ "kept": 67,
+ "used": {
+  "calls": 4,
+  "tokens": 2300,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "ms": 35419,
+ "cues": [
+  {
+   "number": 1,
+   "start": 1000,
+   "end": 3500,
+   "lines": [
+    "Tụi mình bắt đầu leo lúc 5 giờ sáng."
+   ],
+   "id": 1
+  },
+  {
+   "number": 2,
+   "start": 3500,
+   "end": 5000,
+   "lines": [
+    "Anh Minh: mang ít nhất 3 lít."
+   ],
+   "id": 2
+  },
+  {
+   "number": 3,
+   "start": 5000,
+   "end": 7800,
+   "lines": [
+    "Đoạn đầu dễ đi lắm."
+   ],
+   "id": 3
+  },
+  {
+   "number": 4,
+   "start": 7800,
+   "end": 10000,
+   "lines": [
+    "Cây số 4 rẽ trái, đừng rẽ phải, vực đấy."
+   ],
+   "id": 4
+  },
+  {
+   "number": 5,
+   "start": 10000,
+   "end": 13000,
+   "lines": [
+    "Mình nghỉ ở trạm Tà Năng."
+   ],
+   "id": 5
+  },
+  {
+   "number": 6,
+   "start": 13000,
+   "end": 15000,
+   "lines": [
+    "Trạm chỉ nhận tiền mặt, không quẹt thẻ."
+   ],
+   "id": 6
+  },
+  {
+   "number": 7,
+   "start": 15000,
+   "end": 18000,
+   "lines": [
+    "Trời bắt đầu mưa."
+   ],
+   "id": 7
+  },
+  {
+   "number": 8,
+   "start": 18000,
+   "end": 20000,
+   "lines": [
+    "Mưa lớn không qua suối, đợi nước rút."
+   ],
+   "id": 8
+  },
+  {
+   "number": 9,
+   "start": 20000,
+   "end": 23000,
+   "lines": [
+    "Cuối cùng cũng tới nơi rồi!"
+   ],
+   "id": 9
+  }
+ ],
+ "trace": [
+  {
+   "time": "2026-12-27T05:12:00.040Z",
+   "trace_id": "soat-hiking-1",
+   "type": "start",
+   "done": [
+    "kiểm",
+    "sửa bằng code",
+    "rút gọn",
+    "agent",
+    "kiểm nghĩa"
+   ]
+  },
+  {
+   "time": "2026-12-27T05:12:00.042Z",
+   "trace_id": "soat-hiking-1",
+   "type": "step",
+   "name": "kiểm",
+   "problems_left": 9
+  },
+  {
+   "time": "2026-12-27T05:12:00.043Z",
+   "trace_id": "soat-hiking-1",
+   "type": "step",
+   "name": "sửa bằng code",
+   "problems_left": 4
+  },
+  {
+   "time": "2026-12-27T05:12:11.780Z",
+   "trace_id": "soat-hiking-1",
+   "type": "model",
+   "step": "shorten-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 11737,
+   "input_tokens": 574,
+   "output_tokens": 85,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:12:11.780Z",
+   "trace_id": "soat-hiking-1",
+   "type": "apply",
+   "step": "shorten",
+   "round": 1,
+   "sent": 4,
+   "rejected": []
+  },
+  {
+   "time": "2026-12-27T05:12:11.780Z",
+   "trace_id": "soat-hiking-1",
+   "type": "step",
+   "name": "rút gọn",
+   "problems_left": 0
+  },
+  {
+   "time": "2026-12-27T05:12:11.780Z",
+   "trace_id": "soat-hiking-1",
+   "type": "step",
+   "name": "agent",
+   "problems_left": 0
+  },
+  {
+   "time": "2026-12-27T05:12:16.297Z",
+   "trace_id": "soat-hiking-1",
+   "type": "model",
+   "step": "meaning-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 4516,
+   "input_tokens": 462,
+   "output_tokens": 83,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:12:33.353Z",
+   "trace_id": "soat-hiking-1",
+   "type": "model",
+   "step": "restore-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 17056,
+   "input_tokens": 534,
+   "output_tokens": 36,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:12:33.353Z",
+   "trace_id": "soat-hiking-1",
+   "type": "apply",
+   "step": "restore",
+   "round": 1,
+   "sent": 2,
+   "rejected": []
+  },
+  {
+   "time": "2026-12-27T05:12:35.459Z",
+   "trace_id": "soat-hiking-1",
+   "type": "model",
+   "step": "meaning-2",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2106,
+   "input_tokens": 464,
+   "output_tokens": 62,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:12:35.459Z",
+   "trace_id": "soat-hiking-1",
+   "type": "step",
+   "name": "kiểm nghĩa",
+   "problems_left": 0
+  },
+  {
+   "time": "2026-12-27T05:12:35.459Z",
+   "trace_id": "soat-hiking-1",
+   "type": "stop",
+   "status": "published",
+   "why": "",
+   "calls": 4,
+   "tokens": 2300,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

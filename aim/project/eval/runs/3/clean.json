@@ -1,0 +1,66 @@
+{
+ "id": "clean",
+ "status": "clean",
+ "why": "phụ đề đã tốt, không sửa gì",
+ "done": [
+  "kiểm"
+ ],
+ "cannot": {},
+ "meaning": [],
+ "agent": null,
+ "used": {
+  "calls": 0,
+  "tokens": 0,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "ms": 22,
+ "cues": [
+  {
+   "number": 1,
+   "start": 1000,
+   "end": 3500,
+   "lines": [
+    "Hôm nay mình đi Fushimi Inari."
+   ],
+   "id": 1
+  },
+  {
+   "number": 2,
+   "start": 3600,
+   "end": 6000,
+   "lines": [
+    "Vé một ngày hết rồi, nên mình đi tàu."
+   ],
+   "id": 2
+  }
+ ],
+ "trace": [
+  {
+   "time": "2026-12-27T05:11:41.622Z",
+   "trace_id": "soat-clean-3",
+   "type": "start",
+   "done": [
+    "kiểm"
+   ]
+  },
+  {
+   "time": "2026-12-27T05:11:41.644Z",
+   "trace_id": "soat-clean-3",
+   "type": "step",
+   "name": "kiểm",
+   "problems_left": 0
+  },
+  {
+   "time": "2026-12-27T05:11:41.644Z",
+   "trace_id": "soat-clean-3",
+   "type": "stop",
+   "status": "clean",
+   "why": "phụ đề đã tốt, không sửa gì",
+   "calls": 0,
+   "tokens": 0,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

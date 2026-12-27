@@ -1,0 +1,192 @@
+{
+ "id": "cooking",
+ "status": "published",
+ "why": "",
+ "done": [
+  "kiểm",
+  "sửa bằng code",
+  "rút gọn",
+  "agent",
+  "kiểm nghĩa"
+ ],
+ "cannot": {},
+ "meaning": [],
+ "agent": null,
+ "kept": 83,
+ "used": {
+  "calls": 3,
+  "tokens": 1275,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "ms": 18372,
+ "cues": [
+  {
+   "number": 1,
+   "start": 1000,
+   "end": 3500,
+   "lines": [
+    "Chào mọi người, hôm nay",
+    "mình nấu canh kim chi nhé."
+   ],
+   "id": 1
+  },
+  {
+   "number": 2,
+   "start": 3500,
+   "end": 6000,
+   "lines": [
+    "Cần 300 gram thịt heo, hai",
+    "chén kim chi thật chua."
+   ],
+   "id": 2
+  },
+  {
+   "number": 3,
+   "start": 6000,
+   "end": 6700,
+   "lines": [
+    "Xào lửa lớn."
+   ],
+   "id": 3
+  },
+  {
+   "number": 4,
+   "start": 8000,
+   "end": 10550,
+   "lines": [
+    "Khi thịt săn lại thì đổ",
+    "khoảng 500 ml nước vào nồi."
+   ],
+   "id": 4
+  },
+  {
+   "number": 5,
+   "start": 12000,
+   "end": 15000,
+   "lines": [
+    "Nấu thêm 10 phút là xong!"
+   ],
+   "id": 5
+  }
+ ],
+ "trace": [
+  {
+   "time": "2026-12-27T05:11:41.667Z",
+   "trace_id": "soat-cooking-1",
+   "type": "start",
+   "done": [
+    "kiểm",
+    "sửa bằng code",
+    "rút gọn",
+    "agent",
+    "kiểm nghĩa"
+   ]
+  },
+  {
+   "time": "2026-12-27T05:11:41.669Z",
+   "trace_id": "soat-cooking-1",
+   "type": "step",
+   "name": "kiểm",
+   "problems_left": 10
+  },
+  {
+   "time": "2026-12-27T05:11:41.670Z",
+   "trace_id": "soat-cooking-1",
+   "type": "step",
+   "name": "sửa bằng code",
+   "problems_left": 2
+  },
+  {
+   "time": "2026-12-27T05:11:53.413Z",
+   "trace_id": "soat-cooking-1",
+   "type": "model",
+   "step": "shorten-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 11743,
+   "input_tokens": 424,
+   "output_tokens": 26,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:11:53.413Z",
+   "trace_id": "soat-cooking-1",
+   "type": "apply",
+   "step": "shorten",
+   "round": 1,
+   "sent": 1,
+   "rejected": [
+    {
+     "n": 2,
+     "why": "the numbers must stay 300"
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T05:11:57.127Z",
+   "trace_id": "soat-cooking-1",
+   "type": "model",
+   "step": "shorten-2",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 3713,
+   "input_tokens": 438,
+   "output_tokens": 28,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:11:57.127Z",
+   "trace_id": "soat-cooking-1",
+   "type": "apply",
+   "step": "shorten",
+   "round": 2,
+   "sent": 1,
+   "rejected": []
+  },
+  {
+   "time": "2026-12-27T05:11:57.127Z",
+   "trace_id": "soat-cooking-1",
+   "type": "step",
+   "name": "rút gọn",
+   "problems_left": 0
+  },
+  {
+   "time": "2026-12-27T05:11:57.128Z",
+   "trace_id": "soat-cooking-1",
+   "type": "step",
+   "name": "agent",
+   "problems_left": 0
+  },
+  {
+   "time": "2026-12-27T05:12:00.037Z",
+   "trace_id": "soat-cooking-1",
+   "type": "model",
+   "step": "meaning-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2909,
+   "input_tokens": 346,
+   "output_tokens": 13,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:12:00.037Z",
+   "trace_id": "soat-cooking-1",
+   "type": "step",
+   "name": "kiểm nghĩa",
+   "problems_left": 0
+  },
+  {
+   "time": "2026-12-27T05:12:00.039Z",
+   "trace_id": "soat-cooking-1",
+   "type": "stop",
+   "status": "published",
+   "why": "",
+   "calls": 3,
+   "tokens": 1275,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

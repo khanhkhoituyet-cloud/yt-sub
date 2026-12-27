@@ -1,0 +1,209 @@
+{
+ "id": "unboxing",
+ "status": "published",
+ "why": "",
+ "done": [
+  "kiểm",
+  "sửa bằng code",
+  "rút gọn",
+  "agent",
+  "kiểm nghĩa"
+ ],
+ "cannot": {},
+ "meaning": [],
+ "agent": null,
+ "kept": 64,
+ "used": {
+  "calls": 2,
+  "tokens": 1326,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "ms": 12943,
+ "cues": [
+  {
+   "number": 1,
+   "start": 500,
+   "end": 2600,
+   "lines": [
+    "Chào mọi người, mở hộp tai nghe này nha."
+   ],
+   "id": 1
+  },
+  {
+   "number": 2,
+   "start": 2600,
+   "end": 4300,
+   "lines": [
+    "Giá 1.290.000 đồng, đang giảm 20%."
+   ],
+   "id": 2
+  },
+  {
+   "number": 3,
+   "start": 4300,
+   "end": 7000,
+   "lines": [
+    "Trong hộp có tai nghe, dây",
+    "sạc và hai cặp nút tai."
+   ],
+   "id": 3
+  },
+  {
+   "number": 4,
+   "start": 7000,
+   "end": 8600,
+   "lines": [
+    "Không sạc nhanh, sạc khá lâu."
+   ],
+   "id": 4
+  },
+  {
+   "number": 5,
+   "start": 8600,
+   "end": 12000,
+   "lines": [
+    "Pin thì hãng nói được 30 tiếng."
+   ],
+   "id": 5
+  },
+  {
+   "number": 6,
+   "start": 12000,
+   "end": 14000,
+   "lines": [
+    "Nhưng mình thử chỉ được khoảng 22 tiếng."
+   ],
+   "id": 6
+  },
+  {
+   "number": 7,
+   "start": 14000,
+   "end": 14700,
+   "lines": [
+    "Ổn áp!"
+   ],
+   "id": 7
+  },
+  {
+   "number": 8,
+   "start": 16000,
+   "end": 19000,
+   "lines": [
+    "Bạn nào hay gọi điện thì đừng mua mẫu này."
+   ],
+   "id": 8
+  },
+  {
+   "number": 9,
+   "start": 19000,
+   "end": 21000,
+   "lines": [
+    "Micro yếu, bên kia nghe không rõ."
+   ],
+   "id": 9
+  },
+  {
+   "number": 10,
+   "start": 21000,
+   "end": 24000,
+   "lines": [
+    "Cảm ơn mọi người đã xem!"
+   ],
+   "id": 10
+  }
+ ],
+ "trace": [
+  {
+   "time": "2026-12-27T05:13:03.364Z",
+   "trace_id": "soat-unboxing-3",
+   "type": "start",
+   "done": [
+    "kiểm",
+    "sửa bằng code",
+    "rút gọn",
+    "agent",
+    "kiểm nghĩa"
+   ]
+  },
+  {
+   "time": "2026-12-27T05:13:03.365Z",
+   "trace_id": "soat-unboxing-3",
+   "type": "step",
+   "name": "kiểm",
+   "problems_left": 13
+  },
+  {
+   "time": "2026-12-27T05:13:03.366Z",
+   "trace_id": "soat-unboxing-3",
+   "type": "step",
+   "name": "sửa bằng code",
+   "problems_left": 5
+  },
+  {
+   "time": "2026-12-27T05:13:14.398Z",
+   "trace_id": "soat-unboxing-3",
+   "type": "model",
+   "step": "shorten-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 11032,
+   "input_tokens": 668,
+   "output_tokens": 105,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:13:14.399Z",
+   "trace_id": "soat-unboxing-3",
+   "type": "apply",
+   "step": "shorten",
+   "round": 1,
+   "sent": 5,
+   "rejected": []
+  },
+  {
+   "time": "2026-12-27T05:13:14.399Z",
+   "trace_id": "soat-unboxing-3",
+   "type": "step",
+   "name": "rút gọn",
+   "problems_left": 0
+  },
+  {
+   "time": "2026-12-27T05:13:14.399Z",
+   "trace_id": "soat-unboxing-3",
+   "type": "step",
+   "name": "agent",
+   "problems_left": 0
+  },
+  {
+   "time": "2026-12-27T05:13:16.306Z",
+   "trace_id": "soat-unboxing-3",
+   "type": "model",
+   "step": "meaning-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1907,
+   "input_tokens": 504,
+   "output_tokens": 49,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:13:16.306Z",
+   "trace_id": "soat-unboxing-3",
+   "type": "step",
+   "name": "kiểm nghĩa",
+   "problems_left": 0
+  },
+  {
+   "time": "2026-12-27T05:13:16.307Z",
+   "trace_id": "soat-unboxing-3",
+   "type": "stop",
+   "status": "published",
+   "why": "",
+   "calls": 2,
+   "tokens": 1326,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}
