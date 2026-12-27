@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs Node.js 18 or later. No network access.
 metadata:
   owner: khanhkhoituyet-cloud
-  version: "1.0.0"
+  version: "1.1.0"
 allowed-tools: Read Write Bash(node .claude/skills/subtitle-review/scripts/check_srt.mjs *)
 ---
 
@@ -27,7 +27,10 @@ Copy this checklist and tick each step as you finish it.
   - Exit code 2 (cannot read or parse the file): stop and report the message. Do not guess the missing content.
 - [ ] 4. Create the copy: `node .claude/skills/subtitle-review/scripts/check_srt.mjs <file.srt> --fix`. This writes `<file>.fixed.srt` with order, numbering, overlaps, line breaks, empty cues and short cues repaired where that is safe, then checks the copy and prints what is left.
 - [ ] 5. Fix what is left by hand, in the copy only:
-  - `too_fast` or `too_long`: shorten the wording and keep the meaning, names and numbers. Do not change the times.
+  - `too_fast` or `too_long`: shorten the wording, do not change the times. The script prints "room for N": aim for a text just under N characters, no shorter.
+    1. Drop filler first ("honestly", "you know", "thì", "là").
+    2. Then use shorter words for the same thing.
+    3. Drop a fact (who, what, how many, when, why) only when steps 1 and 2 are not enough, and list every dropped fact in the report.
   - `bad_time`: do not guess the times. Put the cue in the report for the user to decide.
   - Run step 2 on the copy again. Repeat at most 3 rounds. If problems remain after round 3, stop and list them in the report.
 - [ ] 6. Report with the template in `assets/report-template.md`, in the user's language.
