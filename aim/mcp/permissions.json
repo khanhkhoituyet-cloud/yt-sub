@@ -1,0 +1,5 @@
+{
+  "allow": ["list_subtitles", "search_subtitles", "check_subtitle"],
+  "ask": ["shift_subtitle"],
+  "deny": ["delete_subtitle"]
+}
