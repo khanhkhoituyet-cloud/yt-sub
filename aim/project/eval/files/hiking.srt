@@ -1,0 +1,35 @@
+1
+00:00:01,000 --> 00:00:03,500
+Tụi mình bắt đầu leo lúc 5 giờ sáng.
+
+2
+00:00:03,500 --> 00:00:05,000
+Anh Minh dặn là phải mang ít nhất 3 lít nước vì trên kia không có chỗ nào bán.
+
+3
+00:00:05,000 --> 00:00:08,000
+Đoạn đầu dễ đi lắm.
+
+4
+00:00:07,800 --> 00:00:09,600
+Tới cây số 4 thì nhớ rẽ trái, đừng rẽ phải vì bên đó là vực.
+
+5
+00:00:10,000 --> 00:00:13,000
+Mình nghỉ ở trạm Tà Năng.
+
+6
+00:00:13,000 --> 00:00:14,200
+Ở trạm chỉ nhận tiền mặt thôi, không quẹt thẻ được nha mọi người.
+
+7
+00:00:15,000 --> 00:00:18,000
+Trời bắt đầu mưa.
+
+8
+00:00:18,000 --> 00:00:19,600
+Nếu mà mưa lớn thì không được qua suối, phải đợi nước rút đã.
+
+9
+00:00:20,000 --> 00:00:23,000
+Cuối cùng cũng tới nơi rồi!
