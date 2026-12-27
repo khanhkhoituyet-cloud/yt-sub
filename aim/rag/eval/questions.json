@@ -1,0 +1,467 @@
+[
+ {
+  "id": "q01",
+  "set": "dev",
+  "question": "Safari cắt request sau bao lâu?",
+  "sources": [
+   {
+    "file": "README.md",
+    "has": "~60 giây"
+   }
+  ],
+  "answer": [
+   "60"
+  ]
+ },
+ {
+  "id": "q02",
+  "set": "dev",
+  "question": "Key có nằm trong code không?",
+  "sources": [
+   {
+    "file": "README.md",
+    "has": "**không** nằm trong code"
+   }
+  ],
+  "answer": [
+   "[Kk]hông"
+  ]
+ },
+ {
+  "id": "q03",
+  "set": "dev",
+  "question": "phu de chay truoc tieng thi lam sao",
+  "sources": [
+   {
+    "file": "docs/huong-dan.md",
+    "has": "**Sớm hơn** hoặc **Trễ hơn**"
+   }
+  ],
+  "answer": [
+   "Sớm hơn|Trễ hơn"
+  ]
+ },
+ {
+  "id": "q04",
+  "set": "dev",
+  "question": "MCP server có mấy tool?",
+  "sources": [
+   {
+    "file": "aim/mcp/README.md",
+    "has": "tool"
+   }
+  ],
+  "answer": [
+   "5|năm"
+  ]
+ },
+ {
+  "id": "q05",
+  "set": "dev",
+  "question": "pass^3 nghĩa là gì?",
+  "sources": [
+   {
+    "file": "aim/agent/README.md",
+    "has": "cả 3 lần đều đạt"
+   }
+  ],
+  "answer": [
+   "3|ba"
+  ]
+ },
+ {
+  "id": "q06",
+  "set": "dev",
+  "question": "Vì sao không dùng điều phối cho file ngắn?",
+  "sources": [
+   {
+    "file": "aim/orchestrator/README.md",
+    "has": "rẻ hơn khoảng 5 lần"
+   }
+  ],
+  "answer": [
+   "rẻ|token|tốn"
+  ]
+ },
+ {
+  "id": "q07",
+  "set": "test",
+  "question": "Video dài hơn bao nhiêu phút thì bị chia đoạn?",
+  "sources": [
+   {
+    "file": "README.md",
+    "has": "dài hơn 12 phút"
+   },
+   {
+    "file": "docs/huong-dan.md",
+    "has": "dài hơn 12 phút"
+   }
+  ],
+  "answer": [
+   "12"
+  ]
+ },
+ {
+  "id": "q08",
+  "set": "test",
+  "question": "Phụ đề được lưu ở đâu?",
+  "sources": [
+   {
+    "file": "README.md",
+    "has": "localStorage"
+   },
+   {
+    "file": "docs/huong-dan.md",
+    "has": "Phụ đề được lưu trên máy"
+   }
+  ],
+  "answer": [
+   "trình duyệt|localStorage|máy"
+  ]
+ },
+ {
+  "id": "q09",
+  "set": "test",
+  "question": "Hết lượt miễn phí thì mấy giờ có lại?",
+  "sources": [
+   {
+    "file": "docs/huong-dan.md",
+    "has": "khoảng 15h chiều"
+   }
+  ],
+  "answer": [
+   "15"
+  ]
+ },
+ {
+  "id": "q10",
+  "set": "test",
+  "question": "het luot ca hai model thi lam gi",
+  "sources": [
+   {
+    "file": "docs/huong-dan.md",
+    "has": "Chờ đến ngày hôm sau"
+   }
+  ],
+  "answer": [
+   "hôm sau|ngày mai"
+  ]
+ },
+ {
+  "id": "q11",
+  "set": "test",
+  "question": "App đang dùng model Gemini nào?",
+  "sources": [
+   {
+    "file": "README.md",
+    "has": "gemini-4-hydrogen"
+   }
+  ],
+  "answer": [
+   "gemini-4-hydrogen"
+  ]
+ },
+ {
+  "id": "q12",
+  "set": "test",
+  "question": "Vì sao cứ 8 giây lại có một dòng ping?",
+  "sources": [
+   {
+    "file": "README.md",
+    "has": ": ping"
+   }
+  ],
+  "answer": [
+   "Safari|cắt|ngắt"
+  ]
+ },
+ {
+  "id": "q13",
+  "set": "test",
+  "question": "Bấm Tạo lại thì có mất gì không?",
+  "sources": [
+   {
+    "file": "docs/huong-dan.md",
+    "has": "**Tạo lại**"
+   }
+  ],
+  "answer": [
+   "lượt"
+  ]
+ },
+ {
+  "id": "q14",
+  "set": "test",
+  "question": "Chủ video tắt nhúng thì xem bằng cách nào?",
+  "sources": [
+   {
+    "file": "docs/huong-dan.md",
+    "has": "Chủ video đã tắt phát"
+   }
+  ],
+  "answer": [
+   "YouTube"
+  ]
+ },
+ {
+  "id": "q15",
+  "set": "test",
+  "question": "Lấy API key ở trang nào?",
+  "sources": [
+   {
+    "file": "docs/huong-dan.md",
+    "has": "aistudio.google.com/apikey"
+   }
+  ],
+  "answer": [
+   "aistudio"
+  ]
+ },
+ {
+  "id": "q16",
+  "set": "test",
+  "question": "Muốn tự deploy lên Vercel thì có cần biến môi trường không?",
+  "sources": [
+   {
+    "file": "README.md",
+    "has": "Không cần biến môi trường"
+   }
+  ],
+  "answer": [
+   "[Kk]hông"
+  ]
+ },
+ {
+  "id": "q17",
+  "set": "test",
+  "question": "Làm sao để app nằm ngoài màn hình chính iPhone?",
+  "sources": [
+   {
+    "file": "README.md",
+    "has": "Thêm vào MH chính"
+   }
+  ],
+  "answer": [
+   "Chia sẻ|Thêm vào"
+  ]
+ },
+ {
+  "id": "q18",
+  "set": "test",
+  "question": "Mỗi dòng phụ đề tối đa bao nhiêu ký tự?",
+  "sources": [
+   {
+    "file": ".claude/skills/subtitle-review/references/reading-rules.md",
+    "has": "42"
+   }
+  ],
+  "answer": [
+   "42"
+  ]
+ },
+ {
+  "id": "q19",
+  "set": "none",
+  "question": "Agent sửa phụ đề được chạy tối đa bao nhiêu lượt?",
+  "sources": [],
+  "answer": []
+ },
+ {
+  "id": "q20",
+  "set": "test",
+  "question": "Agent có tự đăng file lên không?",
+  "sources": [
+   {
+    "file": "aim/agent/README.md",
+    "has": "không tự đăng"
+   }
+  ],
+  "answer": [
+   "[Kk]hông"
+  ]
+ },
+ {
+  "id": "q21",
+  "set": "test",
+  "question": "Bộ thử của agent có bao nhiêu việc, mỗi việc chạy mấy lần?",
+  "sources": [
+   {
+    "file": "aim/agent/README.md",
+    "has": "7 việc, mỗi việc chạy 3 lần"
+   }
+  ],
+  "answer": [
+   "7",
+   "3"
+  ]
+ },
+ {
+  "id": "q22",
+  "set": "test",
+  "question": "Chia ba phiên song song tốn thêm bao nhiêu token so với một phiên?",
+  "sources": [
+   {
+    "file": "aim/multi/README.md",
+    "has": "188.000"
+   }
+  ],
+  "answer": [
+   "đôi|2 lần|188"
+  ]
+ },
+ {
+  "id": "q23",
+  "set": "test",
+  "question": "Hai kết quả mâu thuẫn thì chốt dựa vào đâu?",
+  "sources": [
+   {
+    "file": "aim/multi/README.md",
+    "has": "ca kiểm tra"
+   }
+  ],
+  "answer": [
+   "kiểm tra|test"
+  ]
+ },
+ {
+  "id": "q24",
+  "set": "test",
+  "question": "Có tối đa mấy worker chạy cùng lúc?",
+  "sources": [
+   {
+    "file": "aim/orchestrator/README.md",
+    "has": "Worker chạy cùng lúc"
+   }
+  ],
+  "answer": [
+   "3|ba"
+  ]
+ },
+ {
+  "id": "q25",
+  "set": "test",
+  "question": "Người chấm bằng model từng sai ở chỗ nào?",
+  "sources": [
+   {
+    "file": "aim/orchestrator/README.md",
+    "has": "ramen"
+   }
+  ],
+  "answer": [
+   "ramen|tên món"
+  ]
+ },
+ {
+  "id": "q26",
+  "set": "test",
+  "question": "MCP server dùng cách kết nối nào, qua mạng hay trên máy?",
+  "sources": [
+   {
+    "file": "aim/mcp/README.md",
+    "has": "stdio"
+   }
+  ],
+  "answer": [
+   "stdio|trên máy|cùng máy"
+  ]
+ },
+ {
+  "id": "q27",
+  "set": "test",
+  "question": "Xoá phụ đề qua MCP có được không?",
+  "sources": [
+   {
+    "file": "aim/mcp/README.md",
+    "has": "delete"
+   }
+  ],
+  "answer": [
+   "cấm|không|chặn|từ chối"
+  ]
+ },
+ {
+  "id": "q28",
+  "set": "test",
+  "question": "Skill soát phụ đề dùng khi nào?",
+  "sources": [
+   {
+    "file": ".claude/skills/subtitle-review/SKILL.md",
+    "has": "srt"
+   },
+   {
+    "file": "aim/skill/README.md",
+    "has": "srt"
+   }
+  ],
+  "answer": [
+   "srt|SRT|phụ đề"
+  ]
+ },
+ {
+  "id": "q29",
+  "set": "none",
+  "question": "Prompt phân loại báo lỗi có mấy mức ưu tiên?",
+  "sources": [],
+  "answer": []
+ },
+ {
+  "id": "q30",
+  "set": "test",
+  "question": "Prompt có thêm ví dụ có tốt hơn hẳn prompt cũ không?",
+  "sources": [
+   {
+    "file": "aim/p02/README.md",
+    "has": "64/72"
+   },
+   {
+    "file": "aim/p02/README.md",
+    "has": "1/72"
+   }
+  ],
+  "answer": [
+   "[Kk]hông|chưa"
+  ]
+ },
+ {
+  "id": "q31",
+  "set": "none",
+  "question": "App có bản Android trên Google Play không?",
+  "sources": [],
+  "answer": []
+ },
+ {
+  "id": "q32",
+  "set": "none",
+  "question": "Giá gói trả phí của YT Sub là bao nhiêu một tháng?",
+  "sources": [],
+  "answer": []
+ },
+ {
+  "id": "q33",
+  "set": "none",
+  "question": "Phụ đề có xuất ra file Word được không?",
+  "sources": [],
+  "answer": []
+ },
+ {
+  "id": "q34",
+  "set": "none",
+  "question": "Ai là mentor của dự án này?",
+  "sources": [],
+  "answer": []
+ },
+ {
+  "id": "q35",
+  "set": "none",
+  "question": "YT Sub có hỗ trợ video TikTok không?",
+  "sources": [],
+  "answer": []
+ },
+ {
+  "id": "q36",
+  "set": "none",
+  "question": "Máy chủ Vercel của app đặt ở nước nào?",
+  "sources": [],
+  "answer": []
+ }
+]
