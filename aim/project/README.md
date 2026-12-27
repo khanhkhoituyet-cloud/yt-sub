@@ -66,7 +66,7 @@ Mỗi bước xong là lưu, nên tắt giữa chừng vẫn chạy tiếp đư�
 
 Đạt 21/24. Trên 6 file chung, tổng trung bình là 7.802 token so với 71.830 token, tức ít hơn khoảng 9 lần. Lần chạy lâu nhất mất 35 giây.
 
-**hiking 0/3 vì sao.** Câu 2 dài 73 ký tự mà chỉ hiện 1,5 giây. Mình đặt tiêu chí là sửa được hết, còn công cụ cả 3 lần đều báo câu này cần người sửa tay. Mình giữ nguyên tiêu chí và kết quả, không sửa lại cho đẹp. Các câu còn lại của file đều đạt.
+**hiking 0/3 vì sao.** Câu 2 dài 78 ký tự mà chỉ hiện 1,5 giây. Mình đặt tiêu chí là sửa được hết, còn công cụ cả 3 lần đều báo câu này cần người sửa tay. Mình giữ nguyên tiêu chí và kết quả, không sửa lại cho đẹp. Các câu còn lại của file đều đạt.
 
 Agent chỉ phải chạy 1 trong 24 lần (cooking, lần 3). Lần đó tốn 11.923 token, hai lần kia khoảng 1.300.
 
