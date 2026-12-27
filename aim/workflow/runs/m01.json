@@ -1,0 +1,193 @@
+{
+ "id": "m01",
+ "status": "draft",
+ "step": "xong",
+ "label": {
+  "category": "gemini_limit",
+  "evidence": "đã hết lượt miễn phí trong ngày của model này",
+  "sure": true,
+  "wants_person": false
+ },
+ "before": "Bạn đã dùng hết lượt miễn phí trong ngày của model này. Lượt mới sẽ có lại khoảng 15h chiều (giờ Việt Nam). Bạn chờ tới chiều, rồi bấm Tiếp tục để app làm tiếp phần còn thiếu. Nếu sau 15h vẫn báo lỗi, bạn gửi kèm dòng \"(Chi tiết từ Gemini — …)\" hiện trên app để được hỗ trợ nhé.",
+ "reviews": {
+  "facts": {
+   "score": 5,
+   "problem": "",
+   "change": ""
+  },
+  "fit": {
+   "score": 5,
+   "problem": "",
+   "change": ""
+  },
+  "tone": {
+   "score": 5,
+   "problem": "",
+   "change": ""
+  }
+ },
+ "missing": [],
+ "answer": "Bạn đã dùng hết lượt miễn phí trong ngày của model này. Lượt mới sẽ có lại khoảng 15h chiều (giờ Việt Nam). Bạn chờ tới chiều, rồi bấm Tiếp tục để app làm tiếp phần còn thiếu. Nếu sau 15h vẫn báo lỗi, bạn gửi kèm dòng \"(Chi tiết từ Gemini — …)\" hiện trên app để được hỗ trợ nhé.",
+ "quotes": [
+  {
+   "id": "docs/huong-dan.md#5",
+   "text": "Đã hết lượt miễn phí trong ngày của model này. Lượt mới có lại lúc khoảng 15h chiều (giờ VN)."
+  },
+  {
+   "id": "docs/huong-dan.md#5",
+   "text": "Chờ tới chiều rồi bấm **Tiếp tục**."
+  },
+  {
+   "id": "docs/huong-dan.md#5",
+   "text": "Khi cần hỗ trợ, gửi kèm dòng đó."
+  }
+ ],
+ "ms": 16291,
+ "used": {
+  "calls": 5,
+  "tokens": 5135,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T05:02:34.976Z",
+   "trace_id": "tin-m01",
+   "type": "model",
+   "step": "classify",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 7629,
+   "input_tokens": 515,
+   "output_tokens": 35,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:02:34.976Z",
+   "trace_id": "tin-m01",
+   "type": "gate",
+   "gate": 1,
+   "ok": true,
+   "label": {
+    "category": "gemini_limit",
+    "evidence": "đã hết lượt miễn phí trong ngày của model này",
+    "sure": true,
+    "wants_person": false
+   },
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:02:34.976Z",
+   "trace_id": "tin-m01",
+   "type": "route",
+   "to": "draft",
+   "why": "gemini_limit"
+  },
+  {
+   "time": "2026-12-27T05:02:34.976Z",
+   "trace_id": "tin-m01",
+   "type": "search",
+   "hits": [
+    "docs/huong-dan.md#5",
+    "docs/huong-dan.md#3",
+    "README.md#1",
+    "docs/huong-dan.md#1"
+   ]
+  },
+  {
+   "time": "2026-12-27T05:02:39.794Z",
+   "trace_id": "tin-m01",
+   "type": "model",
+   "step": "draft",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 4817,
+   "input_tokens": 1096,
+   "output_tokens": 170,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:02:39.795Z",
+   "trace_id": "tin-m01",
+   "type": "gate",
+   "gate": 2,
+   "step": "draft",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:02:42.505Z",
+   "trace_id": "tin-m01",
+   "type": "model",
+   "step": "tone",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2710,
+   "input_tokens": 1089,
+   "output_tokens": 11,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:02:43.207Z",
+   "trace_id": "tin-m01",
+   "type": "model",
+   "step": "fit",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 3412,
+   "input_tokens": 1098,
+   "output_tokens": 11,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:02:43.507Z",
+   "trace_id": "tin-m01",
+   "type": "model",
+   "step": "facts",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 3712,
+   "input_tokens": 1099,
+   "output_tokens": 11,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:02:43.507Z",
+   "trace_id": "tin-m01",
+   "type": "merge",
+   "reviews": {
+    "facts": {
+     "score": 5,
+     "problem": "",
+     "change": ""
+    },
+    "fit": {
+     "score": 5,
+     "problem": "",
+     "change": ""
+    },
+    "tone": {
+     "score": 5,
+     "problem": "",
+     "change": ""
+    }
+   },
+   "verdict": {
+    "to": "accept",
+    "changes": [],
+    "missing": []
+   }
+  },
+  {
+   "time": "2026-12-27T05:02:43.507Z",
+   "trace_id": "tin-m01",
+   "type": "stop",
+   "status": "draft",
+   "step": "xong",
+   "calls": 5,
+   "tokens": 5135,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

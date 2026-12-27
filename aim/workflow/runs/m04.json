@@ -1,0 +1,193 @@
+{
+ "id": "m04",
+ "status": "draft",
+ "step": "xong",
+ "label": {
+  "category": "video_unavailable",
+  "evidence": "chủ video đã tắt phát trên trang khác",
+  "sure": true,
+  "wants_person": false
+ },
+ "before": "Tiếc là với video này app không tạo được phụ đề, vì chủ video đã tắt phát trên trang khác. Bạn có thể bấm Mở trên YouTube để xem video trên YouTube. Nếu muốn tạo phụ đề, bạn hãy chọn một video công khai rồi dán link đó vào app nhé.",
+ "reviews": {
+  "facts": {
+   "score": 5,
+   "problem": "",
+   "change": ""
+  },
+  "fit": {
+   "score": 5,
+   "problem": "",
+   "change": ""
+  },
+  "tone": {
+   "score": 5,
+   "problem": "",
+   "change": ""
+  }
+ },
+ "missing": [],
+ "answer": "Tiếc là với video này app không tạo được phụ đề, vì chủ video đã tắt phát trên trang khác. Bạn có thể bấm Mở trên YouTube để xem video trên YouTube. Nếu muốn tạo phụ đề, bạn hãy chọn một video công khai rồi dán link đó vào app nhé.",
+ "quotes": [
+  {
+   "id": "docs/huong-dan.md#2",
+   "text": "Video riêng tư, đã bị xoá, hoặc chủ video đã tắt phát trên trang khác thì app không tạo được phụ đề."
+  },
+  {
+   "id": "docs/huong-dan.md#6",
+   "text": "Không tạo được phụ đề. Bấm **Mở trên YouTube** để xem trên YouTube."
+  },
+  {
+   "id": "docs/huong-dan.md#2",
+   "text": "**Link video:** video phải công khai."
+  }
+ ],
+ "ms": 8721,
+ "used": {
+  "calls": 5,
+  "tokens": 5632,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T05:03:09.712Z",
+   "trace_id": "tin-m04",
+   "type": "model",
+   "step": "classify",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2607,
+   "input_tokens": 512,
+   "output_tokens": 34,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:03:09.712Z",
+   "trace_id": "tin-m04",
+   "type": "gate",
+   "gate": 1,
+   "ok": true,
+   "label": {
+    "category": "video_unavailable",
+    "evidence": "chủ video đã tắt phát trên trang khác",
+    "sure": true,
+    "wants_person": false
+   },
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:03:09.712Z",
+   "trace_id": "tin-m04",
+   "type": "route",
+   "to": "draft",
+   "why": "video_unavailable"
+  },
+  {
+   "time": "2026-12-27T05:03:09.713Z",
+   "trace_id": "tin-m04",
+   "type": "search",
+   "hits": [
+    "docs/huong-dan.md#2",
+    "docs/huong-dan.md#6",
+    "docs/huong-dan.md#3",
+    "README.md#6"
+   ]
+  },
+  {
+   "time": "2026-12-27T05:03:13.326Z",
+   "trace_id": "tin-m04",
+   "type": "model",
+   "step": "draft",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 3613,
+   "input_tokens": 1232,
+   "output_tokens": 169,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:03:13.326Z",
+   "trace_id": "tin-m04",
+   "type": "gate",
+   "gate": 2,
+   "step": "draft",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:03:15.635Z",
+   "trace_id": "tin-m04",
+   "type": "model",
+   "step": "facts",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2309,
+   "input_tokens": 1221,
+   "output_tokens": 11,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:03:15.736Z",
+   "trace_id": "tin-m04",
+   "type": "model",
+   "step": "fit",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2409,
+   "input_tokens": 1220,
+   "output_tokens": 11,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:03:15.736Z",
+   "trace_id": "tin-m04",
+   "type": "model",
+   "step": "tone",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2408,
+   "input_tokens": 1211,
+   "output_tokens": 11,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:03:15.736Z",
+   "trace_id": "tin-m04",
+   "type": "merge",
+   "reviews": {
+    "facts": {
+     "score": 5,
+     "problem": "",
+     "change": ""
+    },
+    "fit": {
+     "score": 5,
+     "problem": "",
+     "change": ""
+    },
+    "tone": {
+     "score": 5,
+     "problem": "",
+     "change": ""
+    }
+   },
+   "verdict": {
+    "to": "accept",
+    "changes": [],
+    "missing": []
+   }
+  },
+  {
+   "time": "2026-12-27T05:03:15.736Z",
+   "trace_id": "tin-m04",
+   "type": "stop",
+   "status": "draft",
+   "step": "xong",
+   "calls": 5,
+   "tokens": 5632,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

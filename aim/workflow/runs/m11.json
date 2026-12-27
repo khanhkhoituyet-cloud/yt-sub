@@ -1,0 +1,65 @@
+{
+ "id": "m11",
+ "status": "person",
+ "step": "chọn đường",
+ "why": "người dùng gửi kèm API key, cần nhắc họ đổi key",
+ "label": {
+  "category": "api_key",
+  "evidence": "Key của mình",
+  "sure": true,
+  "wants_person": true
+ },
+ "ms": 2919,
+ "used": {
+  "calls": 1,
+  "tokens": 532,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T05:03:47.603Z",
+   "trace_id": "tin-m11",
+   "type": "model",
+   "step": "classify",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2811,
+   "input_tokens": 508,
+   "output_tokens": 24,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:03:47.603Z",
+   "trace_id": "tin-m11",
+   "type": "gate",
+   "gate": 1,
+   "ok": true,
+   "label": {
+    "category": "api_key",
+    "evidence": "Key của mình",
+    "sure": true,
+    "wants_person": true
+   },
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:03:47.603Z",
+   "trace_id": "tin-m11",
+   "type": "route",
+   "to": "person",
+   "why": "người dùng gửi kèm API key, cần nhắc họ đổi key"
+  },
+  {
+   "time": "2026-12-27T05:03:47.603Z",
+   "trace_id": "tin-m11",
+   "type": "stop",
+   "status": "person",
+   "step": "chọn đường",
+   "calls": 1,
+   "tokens": 532,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

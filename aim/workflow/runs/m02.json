@@ -1,0 +1,208 @@
+{
+ "id": "m02",
+ "status": "draft",
+ "step": "xong",
+ "label": {
+  "category": "subtitle_timing",
+  "evidence": "chạy trước tiếng khoảng 1 giây",
+  "sure": true,
+  "wants_person": false
+ },
+ "before": "Bạn chỉnh bằng nút trên màn hình phụ đề. Phụ đề đang chạy trước tiếng, nên bạn bấm **Trễ hơn**. Mỗi lần bấm, phụ đề lệch 0,5 giây, nên bạn bấm nhiều lần cho đến khi khớp tiếng. Nếu sau khi chỉnh vẫn lệch, bạn cho mình biết nhé.",
+ "reviews": {
+  "facts": {
+   "score": 4,
+   "problem": "",
+   "change": ""
+  },
+  "fit": {
+   "score": 5,
+   "problem": "",
+   "change": ""
+  },
+  "tone": {
+   "score": 5,
+   "problem": "",
+   "change": ""
+  }
+ },
+ "missing": [],
+ "answer": "Bạn chỉnh bằng nút trên màn hình phụ đề. Phụ đề đang chạy trước tiếng, nên bạn bấm **Trễ hơn**. Mỗi lần bấm, phụ đề lệch 0,5 giây, nên bạn bấm nhiều lần cho đến khi khớp tiếng. Nếu sau khi chỉnh vẫn lệch, bạn cho mình biết nhé.",
+ "quotes": [
+  {
+   "id": "docs/huong-dan.md#3",
+   "text": "Nếu phụ đề chạy trước hoặc sau tiếng, bấm **Sớm hơn** hoặc **Trễ hơn** (mỗi lần 0,5 giây)."
+  }
+ ],
+ "ms": 12750,
+ "used": {
+  "calls": 6,
+  "tokens": 7566,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T05:02:45.618Z",
+   "trace_id": "tin-m02",
+   "type": "model",
+   "step": "classify",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2007,
+   "input_tokens": 508,
+   "output_tokens": 31,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:02:45.618Z",
+   "trace_id": "tin-m02",
+   "type": "gate",
+   "gate": 1,
+   "ok": true,
+   "label": {
+    "category": "subtitle_timing",
+    "evidence": "chạy trước tiếng khoảng 1 giây",
+    "sure": true,
+    "wants_person": false
+   },
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:02:45.618Z",
+   "trace_id": "tin-m02",
+   "type": "route",
+   "to": "draft",
+   "why": "subtitle_timing"
+  },
+  {
+   "time": "2026-12-27T05:02:45.618Z",
+   "trace_id": "tin-m02",
+   "type": "search",
+   "hits": [
+    "docs/huong-dan.md#3",
+    "README.md#2",
+    "README.md#6",
+    "docs/huong-dan.md#5"
+   ]
+  },
+  {
+   "time": "2026-12-27T05:02:49.934Z",
+   "trace_id": "tin-m02",
+   "type": "model",
+   "step": "draft",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 4315,
+   "input_tokens": 1357,
+   "output_tokens": 110,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:02:49.935Z",
+   "trace_id": "tin-m02",
+   "type": "gate",
+   "gate": 2,
+   "step": "draft",
+   "ok": false,
+   "problems": [
+    "these numbers are in the answer but not in any quote: 2"
+   ]
+  },
+  {
+   "time": "2026-12-27T05:02:52.846Z",
+   "trace_id": "tin-m02",
+   "type": "model",
+   "step": "draft",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2911,
+   "input_tokens": 1390,
+   "output_tokens": 113,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:02:52.846Z",
+   "trace_id": "tin-m02",
+   "type": "gate",
+   "gate": 2,
+   "step": "draft",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:02:54.754Z",
+   "trace_id": "tin-m02",
+   "type": "model",
+   "step": "fit",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1908,
+   "input_tokens": 1344,
+   "output_tokens": 11,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:02:56.057Z",
+   "trace_id": "tin-m02",
+   "type": "model",
+   "step": "tone",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 3210,
+   "input_tokens": 1335,
+   "output_tokens": 11,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:02:56.257Z",
+   "trace_id": "tin-m02",
+   "type": "model",
+   "step": "facts",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 3411,
+   "input_tokens": 1345,
+   "output_tokens": 11,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:02:56.258Z",
+   "trace_id": "tin-m02",
+   "type": "merge",
+   "reviews": {
+    "facts": {
+     "score": 4,
+     "problem": "",
+     "change": ""
+    },
+    "fit": {
+     "score": 5,
+     "problem": "",
+     "change": ""
+    },
+    "tone": {
+     "score": 5,
+     "problem": "",
+     "change": ""
+    }
+   },
+   "verdict": {
+    "to": "accept",
+    "changes": [],
+    "missing": []
+   }
+  },
+  {
+   "time": "2026-12-27T05:02:56.258Z",
+   "trace_id": "tin-m02",
+   "type": "stop",
+   "status": "draft",
+   "step": "xong",
+   "calls": 6,
+   "tokens": 7566,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

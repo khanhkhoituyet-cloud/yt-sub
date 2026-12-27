@@ -103,7 +103,7 @@ export function reconcile(reviews) {
   return { to: changes.length ? 'revise' : 'accept', changes, missing };
 }
 
-export async function reply({ id, text }, { models, search, off = false, review = true }, ctx) {
+export async function reply({ id, text }, { models, search, off = false, review = true, given = null }, ctx) {
   const { trace } = ctx;
   const end = (status, step, more = {}) => {
     trace.add('stop', { status, step, ...ctx.budget.used });
@@ -139,7 +139,8 @@ export async function reply({ id, text }, { models, search, off = false, review 
         fix = `\n<fix>Your last reply had these problems: ${bad.join('; ')}. Correct them.</fix>`;
       }
     };
-    const first = await write('draft', WRITE, material);
+    // `given` là bản nháp có sẵn, dùng để thử xem ba nhánh soát có bắt được lỗi không.
+    const first = given ? { d: given, bad: [] } : await write('draft', WRITE, material);
     if (!first.d.found) return end('person', 'viết nháp', { why: first.d.answer, label });
     if (first.bad.length) return end('stopped', 'viết nháp', { why: first.bad.join('; '), label });
     if (!review) return end('draft', 'xong', { label, answer: first.d.answer, quotes: first.d.quotes });

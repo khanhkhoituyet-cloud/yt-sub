@@ -1,0 +1,185 @@
+{
+ "id": "m06",
+ "status": "draft",
+ "step": "xong",
+ "label": {
+  "category": "app_ui",
+  "evidence": "Muốn xem toàn màn hình mà vẫn có chữ thì bấm đâu",
+  "sure": true,
+  "wants_person": false
+ },
+ "before": "Bạn bấm **Xem toàn màn hình (có phụ đề)** để xem video toàn màn hình, và phụ đề vẫn hiện trên video.",
+ "reviews": {
+  "facts": {
+   "score": 5,
+   "problem": "",
+   "change": ""
+  },
+  "fit": {
+   "score": 5,
+   "problem": "",
+   "change": ""
+  },
+  "tone": {
+   "score": 5,
+   "problem": "",
+   "change": ""
+  }
+ },
+ "missing": [],
+ "answer": "Bạn bấm **Xem toàn màn hình (có phụ đề)** để xem video toàn màn hình, và phụ đề vẫn hiện trên video.",
+ "quotes": [
+  {
+   "id": "docs/huong-dan.md#3",
+   "text": "Bấm **Xem toàn màn hình (có phụ đề)** để xem toàn màn hình."
+  }
+ ],
+ "ms": 7438,
+ "used": {
+  "calls": 5,
+  "tokens": 5373,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T05:03:29.506Z",
+   "trace_id": "tin-m06",
+   "type": "model",
+   "step": "classify",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1505,
+   "input_tokens": 503,
+   "output_tokens": 34,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:03:29.506Z",
+   "trace_id": "tin-m06",
+   "type": "gate",
+   "gate": 1,
+   "ok": true,
+   "label": {
+    "category": "app_ui",
+    "evidence": "Muốn xem toàn màn hình mà vẫn có chữ thì bấm đâu",
+    "sure": true,
+    "wants_person": false
+   },
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:03:29.506Z",
+   "trace_id": "tin-m06",
+   "type": "route",
+   "to": "draft",
+   "why": "app_ui"
+  },
+  {
+   "time": "2026-12-27T05:03:29.507Z",
+   "trace_id": "tin-m06",
+   "type": "search",
+   "hits": [
+    "docs/huong-dan.md#3",
+    "docs/huong-dan.md#4",
+    "docs/huong-dan.md#6",
+    "README.md#6"
+   ]
+  },
+  {
+   "time": "2026-12-27T05:03:31.915Z",
+   "trace_id": "tin-m06",
+   "type": "model",
+   "step": "draft",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2408,
+   "input_tokens": 1223,
+   "output_tokens": 68,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:03:31.915Z",
+   "trace_id": "tin-m06",
+   "type": "gate",
+   "gate": 2,
+   "step": "draft",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:03:33.823Z",
+   "trace_id": "tin-m06",
+   "type": "model",
+   "step": "facts",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1908,
+   "input_tokens": 1175,
+   "output_tokens": 11,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:03:34.928Z",
+   "trace_id": "tin-m06",
+   "type": "model",
+   "step": "tone",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 3011,
+   "input_tokens": 1164,
+   "output_tokens": 11,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:03:35.326Z",
+   "trace_id": "tin-m06",
+   "type": "model",
+   "step": "fit",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 3410,
+   "input_tokens": 1173,
+   "output_tokens": 11,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:03:35.326Z",
+   "trace_id": "tin-m06",
+   "type": "merge",
+   "reviews": {
+    "facts": {
+     "score": 5,
+     "problem": "",
+     "change": ""
+    },
+    "fit": {
+     "score": 5,
+     "problem": "",
+     "change": ""
+    },
+    "tone": {
+     "score": 5,
+     "problem": "",
+     "change": ""
+    }
+   },
+   "verdict": {
+    "to": "accept",
+    "changes": [],
+    "missing": []
+   }
+  },
+  {
+   "time": "2026-12-27T05:03:35.327Z",
+   "trace_id": "tin-m06",
+   "type": "stop",
+   "status": "draft",
+   "step": "xong",
+   "calls": 5,
+   "tokens": 5373,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

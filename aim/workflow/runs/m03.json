@@ -1,0 +1,189 @@
+{
+ "id": "m03",
+ "status": "draft",
+ "step": "xong",
+ "label": {
+  "category": "api_key",
+  "evidence": "API key không hợp lệ",
+  "sure": true,
+  "wants_person": false
+ },
+ "before": "Bạn vào Cài đặt, dán lại key, rồi bấm Lưu. Nếu app vẫn báo lỗi, bạn gửi kèm dòng \"(Chi tiết từ Gemini — …)\" hiện trên app để được hỗ trợ nhé.",
+ "reviews": {
+  "facts": {
+   "score": 5,
+   "problem": "",
+   "change": ""
+  },
+  "fit": {
+   "score": 5,
+   "problem": "",
+   "change": ""
+  },
+  "tone": {
+   "score": 5,
+   "problem": "",
+   "change": ""
+  }
+ },
+ "missing": [],
+ "answer": "Bạn vào Cài đặt, dán lại key, rồi bấm Lưu. Nếu app vẫn báo lỗi, bạn gửi kèm dòng \"(Chi tiết từ Gemini — …)\" hiện trên app để được hỗ trợ nhé.",
+ "quotes": [
+  {
+   "id": "docs/huong-dan.md#5",
+   "text": "Vào **Cài đặt**, dán lại key, bấm **Lưu**."
+  },
+  {
+   "id": "docs/huong-dan.md#5",
+   "text": "Mỗi lỗi có kèm dòng \"(Chi tiết từ Gemini — …)\". Khi cần hỗ trợ, gửi kèm dòng đó."
+  }
+ ],
+ "ms": 10757,
+ "used": {
+  "calls": 5,
+  "tokens": 5102,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T05:02:58.481Z",
+   "trace_id": "tin-m03",
+   "type": "model",
+   "step": "classify",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2109,
+   "input_tokens": 506,
+   "output_tokens": 26,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:02:58.481Z",
+   "trace_id": "tin-m03",
+   "type": "gate",
+   "gate": 1,
+   "ok": true,
+   "label": {
+    "category": "api_key",
+    "evidence": "API key không hợp lệ",
+    "sure": true,
+    "wants_person": false
+   },
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:02:58.481Z",
+   "trace_id": "tin-m03",
+   "type": "route",
+   "to": "draft",
+   "why": "api_key"
+  },
+  {
+   "time": "2026-12-27T05:02:58.481Z",
+   "trace_id": "tin-m03",
+   "type": "search",
+   "hits": [
+    "docs/huong-dan.md#5",
+    "README.md#3",
+    "docs/huong-dan.md#2",
+    "README.md#2"
+   ]
+  },
+  {
+   "time": "2026-12-27T05:03:03.800Z",
+   "trace_id": "tin-m03",
+   "type": "model",
+   "step": "draft",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 5319,
+   "input_tokens": 1137,
+   "output_tokens": 110,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:03:03.800Z",
+   "trace_id": "tin-m03",
+   "type": "gate",
+   "gate": 2,
+   "step": "draft",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:03:05.810Z",
+   "trace_id": "tin-m03",
+   "type": "model",
+   "step": "fit",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2009,
+   "input_tokens": 1099,
+   "output_tokens": 11,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:03:06.914Z",
+   "trace_id": "tin-m03",
+   "type": "model",
+   "step": "facts",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 3114,
+   "input_tokens": 1101,
+   "output_tokens": 11,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:03:07.014Z",
+   "trace_id": "tin-m03",
+   "type": "model",
+   "step": "tone",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 3212,
+   "input_tokens": 1090,
+   "output_tokens": 11,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:03:07.014Z",
+   "trace_id": "tin-m03",
+   "type": "merge",
+   "reviews": {
+    "facts": {
+     "score": 5,
+     "problem": "",
+     "change": ""
+    },
+    "fit": {
+     "score": 5,
+     "problem": "",
+     "change": ""
+    },
+    "tone": {
+     "score": 5,
+     "problem": "",
+     "change": ""
+    }
+   },
+   "verdict": {
+    "to": "accept",
+    "changes": [],
+    "missing": []
+   }
+  },
+  {
+   "time": "2026-12-27T05:03:07.014Z",
+   "trace_id": "tin-m03",
+   "type": "stop",
+   "status": "draft",
+   "step": "xong",
+   "calls": 5,
+   "tokens": 5102,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

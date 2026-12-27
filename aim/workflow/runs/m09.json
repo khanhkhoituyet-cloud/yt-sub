@@ -1,0 +1,65 @@
+{
+ "id": "m09",
+ "status": "person",
+ "step": "chọn đường",
+ "why": "chưa rõ người dùng gặp lỗi gì",
+ "label": {
+  "category": "other",
+  "evidence": "",
+  "sure": false,
+  "wants_person": false
+ },
+ "ms": 2013,
+ "used": {
+  "calls": 1,
+  "tokens": 512,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T05:03:42.465Z",
+   "trace_id": "tin-m09",
+   "type": "model",
+   "step": "classify",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1906,
+   "input_tokens": 492,
+   "output_tokens": 20,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:03:42.465Z",
+   "trace_id": "tin-m09",
+   "type": "gate",
+   "gate": 1,
+   "ok": true,
+   "label": {
+    "category": "other",
+    "evidence": "",
+    "sure": false,
+    "wants_person": false
+   },
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:03:42.465Z",
+   "trace_id": "tin-m09",
+   "type": "route",
+   "to": "person",
+   "why": "chưa rõ người dùng gặp lỗi gì"
+  },
+  {
+   "time": "2026-12-27T05:03:42.465Z",
+   "trace_id": "tin-m09",
+   "type": "stop",
+   "status": "person",
+   "step": "chọn đường",
+   "calls": 1,
+   "tokens": 512,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

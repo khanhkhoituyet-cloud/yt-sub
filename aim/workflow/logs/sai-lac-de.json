@@ -1,0 +1,65 @@
+{
+ "loi_cai_san": "trả lời lạc đề, bảo bấm Tạo lại",
+ "id": "sai-lac-de",
+ "status": "person",
+ "step": "chọn đường",
+ "why": "chưa rõ người dùng gặp lỗi gì",
+ "label": {
+  "category": "other",
+  "evidence": "",
+  "sure": false,
+  "wants_person": false
+ },
+ "used": {
+  "calls": 1,
+  "tokens": 528,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T05:05:11.343Z",
+   "trace_id": "sai-sai-lac-de",
+   "type": "model",
+   "step": "classify",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1907,
+   "input_tokens": 508,
+   "output_tokens": 20,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:05:11.343Z",
+   "trace_id": "sai-sai-lac-de",
+   "type": "gate",
+   "gate": 1,
+   "ok": true,
+   "label": {
+    "category": "other",
+    "evidence": "",
+    "sure": false,
+    "wants_person": false
+   },
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:05:11.343Z",
+   "trace_id": "sai-sai-lac-de",
+   "type": "route",
+   "to": "person",
+   "why": "chưa rõ người dùng gặp lỗi gì"
+  },
+  {
+   "time": "2026-12-27T05:05:11.343Z",
+   "trace_id": "sai-sai-lac-de",
+   "type": "stop",
+   "status": "person",
+   "step": "chọn đường",
+   "calls": 1,
+   "tokens": 528,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 // node aim/workflow/run.mjs play <cầu nối|claude>   chạy 14 tin nhắn, lưu vào runs/
+// node aim/workflow/run.mjs seed <cầu nối|claude>   đưa 3 bản nháp cố tình viết sai cho ba nhánh soát
 // node aim/workflow/run.mjs                         chấm các lần chạy đã lưu, so có soát và không soát
 // node aim/workflow/run.mjs "tin nhắn"              trả lời một tin nhắn bằng Claude Code trên máy
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -27,6 +28,16 @@ if (cmd === 'play') {
     const r = await reply(c, deps(models), { budget, trace });
     writeFileSync(here(`./runs/${c.id}.json`), `${JSON.stringify({ ...r, ms: Date.now() - t0, used: budget.used, trace: trace.events }, null, 1)}\n`);
     console.log(c.id, r.status, r.step, r.answer ?? r.why);
+  }
+  for (const m of Object.values(models)) m.end?.();
+} else if (cmd === 'seed') {
+  const models = make(target);
+  for (const s of JSON.parse(readFileSync(here('./seeded.json'), 'utf8'))) {
+    const trace = new Trace(`sai-${s.id}`);
+    const budget = new Budget({ calls: 12 });
+    const r = await reply(s, { ...deps(models), given: s.draft }, { budget, trace });
+    writeFileSync(here(`./logs/${s.id}.json`), `${JSON.stringify({ loi_cai_san: s.planted, ...r, used: budget.used, trace: trace.events }, null, 1)}\n`);
+    console.log(s.id, r.status, r.changes?.map((c) => `${c.from}: ${c.change}`), '\n ', r.answer ?? r.why);
   }
   for (const m of Object.values(models)) m.end?.();
 } else if (cmd) {

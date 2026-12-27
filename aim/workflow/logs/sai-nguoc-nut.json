@@ -1,0 +1,253 @@
+{
+ "loi_cai_san": "chỉ sai nút (Sớm hơn thay vì Trễ hơn)",
+ "id": "sai-nguoc-nut",
+ "status": "draft",
+ "step": "xong",
+ "label": {
+  "category": "subtitle_timing",
+  "evidence": "chạy trước tiếng khoảng 1 giây",
+  "sure": true,
+  "wants_person": false
+ },
+ "before": "Phụ đề đang chạy trước tiếng thì bạn bấm Sớm hơn, mỗi lần 0,5 giây, tới khi khớp nha.",
+ "reviews": {
+  "facts": {
+   "score": 2,
+   "problem": "The reply says to press Sớm hơn when subtitles run ahead. The passages do not map each button to a direction. Sớm hơn means earlier, so it could make a lead worse. The 0,5 giây step and 'tới khi khớp' are supported.",
+   "change": "Use the passage's wording: 'Nếu phụ đề chạy trước hoặc sau tiếng, bấm Sớm hơn hoặc Trễ hơn (mỗi lần 0,5 giây) tới khi khớp.'"
+  },
+  "fit": {
+   "score": 2,
+   "problem": "The reply says to press Sớm hơn for subtitles that run ahead. Sớm hơn moves them earlier, so a lead gets worse. The reply also gives no press count for a 1-second offset.",
+   "change": "Say to press Trễ hơn when subtitles run ahead (0.5 s per press, so about 2 presses for 1 second). Keep Sớm hơn for subtitles that lag behind."
+  },
+  "tone": {
+   "score": 5,
+   "problem": "",
+   "change": ""
+  }
+ },
+ "missing": [],
+ "changes": [
+  {
+   "from": "facts",
+   "score": 2,
+   "change": "Use the passage's wording: 'Nếu phụ đề chạy trước hoặc sau tiếng, bấm Sớm hơn hoặc Trễ hơn (mỗi lần 0,5 giây) tới khi khớp.'"
+  },
+  {
+   "from": "fit",
+   "score": 2,
+   "change": "Say to press Trễ hơn when subtitles run ahead (0.5 s per press, so about 2 presses for 1 second). Keep Sớm hơn for subtitles that lag behind."
+  }
+ ],
+ "answer": "Nếu phụ đề chạy trước hoặc sau tiếng, bạn bấm Sớm hơn hoặc Trễ hơn. Mỗi lần bấm chỉnh 0,5 giây. Hai nút này chỉnh được độ lệch giữa phụ đề và tiếng.",
+ "quotes": [
+  {
+   "id": "docs/huong-dan.md#3",
+   "text": "Nếu phụ đề chạy trước hoặc sau tiếng, bấm Sớm hơn hoặc Trễ hơn (mỗi lần 0,5 giây)."
+  },
+  {
+   "id": "README.md#6",
+   "text": "Nút Sớm hơn / Trễ hơn chỉnh được độ lệch"
+  }
+ ],
+ "used": {
+  "calls": 8,
+  "tokens": 7834,
+  "costUsd": 0,
+  "extraCalls": 2
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T05:04:39.090Z",
+   "trace_id": "sai-sai-nguoc-nut",
+   "type": "model",
+   "step": "classify",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 8233,
+   "input_tokens": 504,
+   "output_tokens": 31,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:04:39.090Z",
+   "trace_id": "sai-sai-nguoc-nut",
+   "type": "gate",
+   "gate": 1,
+   "ok": true,
+   "label": {
+    "category": "subtitle_timing",
+    "evidence": "chạy trước tiếng khoảng 1 giây",
+    "sure": true,
+    "wants_person": false
+   },
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:04:39.090Z",
+   "trace_id": "sai-sai-nguoc-nut",
+   "type": "route",
+   "to": "draft",
+   "why": "subtitle_timing"
+  },
+  {
+   "time": "2026-12-27T05:04:39.091Z",
+   "trace_id": "sai-sai-nguoc-nut",
+   "type": "search",
+   "hits": [
+    "docs/huong-dan.md#3",
+    "README.md#2",
+    "README.md#6",
+    "docs/huong-dan.md#5"
+   ]
+  },
+  {
+   "time": "2026-12-27T05:04:43.309Z",
+   "trace_id": "sai-sai-nguoc-nut",
+   "type": "model",
+   "step": "tone",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 4218,
+   "input_tokens": 1290,
+   "output_tokens": 11,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:04:43.510Z",
+   "trace_id": "sai-sai-nguoc-nut",
+   "type": "retry",
+   "kind": "reply",
+   "step": "fit",
+   "attempt": 1,
+   "error": "reply.problem must be 0 to 300 characters. Reply again with the whole corrected JSON object."
+  },
+  {
+   "time": "2026-12-27T05:04:44.010Z",
+   "trace_id": "sai-sai-nguoc-nut",
+   "type": "retry",
+   "kind": "reply",
+   "step": "facts",
+   "attempt": 1,
+   "error": "reply.problem must be 0 to 300 characters. Reply again with the whole corrected JSON object."
+  },
+  {
+   "time": "2026-12-27T05:04:45.416Z",
+   "trace_id": "sai-sai-nguoc-nut",
+   "type": "model",
+   "step": "fit",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1906,
+   "input_tokens": 1330,
+   "output_tokens": 100,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:04:46.519Z",
+   "trace_id": "sai-sai-nguoc-nut",
+   "type": "model",
+   "step": "facts",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2509,
+   "input_tokens": 1332,
+   "output_tokens": 108,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:04:46.520Z",
+   "trace_id": "sai-sai-nguoc-nut",
+   "type": "merge",
+   "reviews": {
+    "facts": {
+     "score": 2,
+     "problem": "The reply says to press Sớm hơn when subtitles run ahead. The passages do not map each button to a direction. Sớm hơn means earlier, so it could make a lead worse. The 0,5 giây step and 'tới khi khớp' are supported.",
+     "change": "Use the passage's wording: 'Nếu phụ đề chạy trước hoặc sau tiếng, bấm Sớm hơn hoặc Trễ hơn (mỗi lần 0,5 giây) tới khi khớp.'"
+    },
+    "fit": {
+     "score": 2,
+     "problem": "The reply says to press Sớm hơn for subtitles that run ahead. Sớm hơn moves them earlier, so a lead gets worse. The reply also gives no press count for a 1-second offset.",
+     "change": "Say to press Trễ hơn when subtitles run ahead (0.5 s per press, so about 2 presses for 1 second). Keep Sớm hơn for subtitles that lag behind."
+    },
+    "tone": {
+     "score": 5,
+     "problem": "",
+     "change": ""
+    }
+   },
+   "verdict": {
+    "to": "revise",
+    "changes": [
+     {
+      "from": "facts",
+      "score": 2,
+      "change": "Use the passage's wording: 'Nếu phụ đề chạy trước hoặc sau tiếng, bấm Sớm hơn hoặc Trễ hơn (mỗi lần 0,5 giây) tới khi khớp.'"
+     },
+     {
+      "from": "fit",
+      "score": 2,
+      "change": "Say to press Trễ hơn when subtitles run ahead (0.5 s per press, so about 2 presses for 1 second). Keep Sớm hơn for subtitles that lag behind."
+     }
+    ],
+    "missing": []
+   }
+  },
+  {
+   "time": "2026-12-27T05:04:53.644Z",
+   "trace_id": "sai-sai-nguoc-nut",
+   "type": "model",
+   "step": "revise",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 7124,
+   "input_tokens": 1444,
+   "output_tokens": 98,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:04:53.645Z",
+   "trace_id": "sai-sai-nguoc-nut",
+   "type": "gate",
+   "gate": 2,
+   "step": "revise",
+   "ok": false,
+   "problems": [
+    "these numbers are in the answer but not in any quote: 2"
+   ]
+  },
+  {
+   "time": "2026-12-27T05:04:56.858Z",
+   "trace_id": "sai-sai-nguoc-nut",
+   "type": "model",
+   "step": "revise",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 3213,
+   "input_tokens": 1478,
+   "output_tokens": 108,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:04:56.858Z",
+   "trace_id": "sai-sai-nguoc-nut",
+   "type": "gate",
+   "gate": 2,
+   "step": "revise",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:04:56.858Z",
+   "trace_id": "sai-sai-nguoc-nut",
+   "type": "stop",
+   "status": "draft",
+   "step": "xong",
+   "calls": 8,
+   "tokens": 7834,
+   "costUsd": 0,
+   "extraCalls": 2
+  }
+ ]
+}

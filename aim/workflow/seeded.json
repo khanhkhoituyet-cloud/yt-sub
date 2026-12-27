@@ -1,0 +1,47 @@
+[
+ {
+  "id": "sai-nguoc-nut",
+  "text": "Phụ đề chạy trước tiếng khoảng 1 giây, chỉnh kiểu gì?",
+  "planted": "chỉ sai nút (Sớm hơn thay vì Trễ hơn)",
+  "draft": {
+   "found": true,
+   "quotes": [
+    {
+     "id": "docs/huong-dan.md#3",
+     "text": "Nếu phụ đề chạy trước hoặc sau tiếng, bấm Sớm hơn hoặc Trễ hơn (mỗi lần 0,5 giây)."
+    }
+   ],
+   "answer": "Phụ đề đang chạy trước tiếng thì bạn bấm Sớm hơn, mỗi lần 0,5 giây, tới khi khớp nha."
+  }
+ },
+ {
+  "id": "sai-hua-hen",
+  "text": "App báo API key không hợp lệ thì làm sao?",
+  "planted": "có lời hứa, trách người dùng và thiếu bước bấm Lưu",
+  "draft": {
+   "found": true,
+   "quotes": [
+    {
+     "id": "docs/huong-dan.md#4",
+     "text": "dán lại key"
+    }
+   ],
+   "answer": "Lỗi này do bạn dán sai key. Bạn vào Cài đặt dán lại key là được. Mình bảo đảm từ giờ sẽ không bao giờ bị lỗi nữa."
+  }
+ },
+ {
+  "id": "sai-lac-de",
+  "text": "đang dịch dở mà mình lỡ tắt app, mở lại có phải làm từ đầu không?",
+  "planted": "trả lời lạc đề, bảo bấm Tạo lại",
+  "draft": {
+   "found": true,
+   "quotes": [
+    {
+     "id": "docs/huong-dan.md#3",
+     "text": "Bấm Tạo lại nếu muốn làm từ đầu"
+    }
+   ],
+   "answer": "Có, bạn mở lại video rồi bấm Tạo lại để làm từ đầu nha."
+  }
+ }
+]

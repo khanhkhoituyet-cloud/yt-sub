@@ -1,0 +1,26 @@
+{
+ "id": "m13",
+ "status": "stopped",
+ "step": "nhận tin",
+ "why": "tin nhắn trống",
+ "ms": 115,
+ "used": {
+  "calls": 0,
+  "tokens": 0,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T05:03:50.332Z",
+   "trace_id": "tin-m13",
+   "type": "stop",
+   "status": "stopped",
+   "step": "nhận tin",
+   "calls": 0,
+   "tokens": 0,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}
