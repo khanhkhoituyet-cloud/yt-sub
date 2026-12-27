@@ -4,12 +4,24 @@ Skill kiểm và sửa file phụ đề `.srt` cho dễ đọc trên điện tho
 
 | Checkpoint | Bằng chứng |
 | --- | --- |
-| S01 | [SKILL.md](../../.claude/skills/subtitle-review/SKILL.md). Test kiểm tên đúng quy tắc, trùng thư mục, mô tả không quá 1024 ký tự. **Còn thiếu ảnh chụp agent gọi skill** |
+| S01 | [SKILL.md](../../.claude/skills/subtitle-review/SKILL.md). Test kiểm tên đúng quy tắc, trùng thư mục, mô tả không quá 1024 ký tự. [Ảnh chạy trong Claude Code](#s01-ảnh-chạy-trong-claude-code). **Còn thiếu ảnh agent tự chọn skill** |
 | S03 | [So sánh trước và sau khi có skill](#s03-so-với-khi-không-có-skill) |
 | S04 | [22 câu hỏi có nhãn](#s04-kích-hoạt) |
 | S05 | [Bảng quyền](#s05-quyền-và-mức-tự-do) |
 | S06 | [Log một lần chạy có vòng sửa lỗi](#s06-log-một-lần-chạy) |
 | S07 | PR nâng skill lên 1.1.0 |
+
+## S01: ảnh chạy trong Claude Code
+
+Chụp trên máy Mac ngày 27/12/2026, với file [cooking.srt](fixtures/cooking.srt).
+
+**Gọi bằng tay.** Người dùng gõ `/subtitle-review`, Claude Code nhận ra skill và chạy. Số lỗi trong ảnh khớp với kết quả của `check_srt.mjs`: file gốc 10 lỗi. Bản đã sửa còn 0 lỗi, theo báo cáo trong ảnh.
+
+![Gõ lệnh /subtitle-review trong Claude Code](evidence/s01-goi-bang-lenh.png)
+
+**Hỏi bằng lời thường.** Ảnh chỉ có phần cuối của câu trả lời, không thấy dòng gọi skill, nên chưa chứng minh được agent tự chọn skill.
+
+![Kết quả khi hỏi bằng lời thường](evidence/s01-hoi-bang-loi-thuong.png)
 
 ## S03: so với khi không có skill
 
