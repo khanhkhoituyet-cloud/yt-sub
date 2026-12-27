@@ -1,0 +1,174 @@
+{
+ "id": "q29",
+ "question": "Prompt phân loại báo lỗi có mấy mức ưu tiên?",
+ "status": "not_found",
+ "answer": "Không tìm thấy trong tài liệu.",
+ "sources": [],
+ "tried": [
+  "Prompt phân loại báo lỗi có mấy mức ưu tiên?",
+  "mức ưu tiên P0 P1 P2 prompt.v1 báo lỗi",
+  "prompt.v1.md priority P0 P1 P2 P3 cannot_classify"
+ ],
+ "used": {
+  "calls": 3,
+  "tokens": 5871,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T05:00:03.028Z",
+   "trace_id": "rag-q29",
+   "type": "search",
+   "n": 1,
+   "query": "Prompt phân loại báo lỗi có mấy mức ưu tiên?",
+   "hits": [
+    {
+     "id": "aim/p02/README.md#1",
+     "score": 29.47
+    },
+    {
+     "id": "aim/p03/README.md#1",
+     "score": 20.27
+    },
+    {
+     "id": "aim/p02/README.md#4",
+     "score": 15.71
+    },
+    {
+     "id": "aim/p03/README.md#5",
+     "score": 14.33
+    },
+    {
+     "id": "aim/p02/README.md#2",
+     "score": 14.03
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T05:00:04.835Z",
+   "trace_id": "rag-q29",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1807,
+   "input_tokens": 1676,
+   "output_tokens": 35,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:00:04.835Z",
+   "trace_id": "rag-q29",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:00:04.835Z",
+   "trace_id": "rag-q29",
+   "type": "search",
+   "n": 2,
+   "query": "mức ưu tiên P0 P1 P2 prompt.v1 báo lỗi",
+   "hits": [
+    {
+     "id": "aim/p02/README.md#1",
+     "score": 22.86
+    },
+    {
+     "id": "aim/p03/README.md#5",
+     "score": 16.73
+    },
+    {
+     "id": "aim/p02/README.md#4",
+     "score": 16.21
+    },
+    {
+     "id": "aim/p01/README.md#1",
+     "score": 14.13
+    },
+    {
+     "id": "aim/p02/README.md#2",
+     "score": 13.87
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T05:00:06.743Z",
+   "trace_id": "rag-q29",
+   "type": "model",
+   "step": "answer-2",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1907,
+   "input_tokens": 1959,
+   "output_tokens": 38,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:00:06.743Z",
+   "trace_id": "rag-q29",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:00:06.743Z",
+   "trace_id": "rag-q29",
+   "type": "search",
+   "n": 3,
+   "query": "prompt.v1.md priority P0 P1 P2 P3 cannot_classify",
+   "hits": [
+    {
+     "id": "aim/p01/README.md#1",
+     "score": 15.88
+    },
+    {
+     "id": "aim/p02/README.md#4",
+     "score": 15.04
+    },
+    {
+     "id": "aim/p02/README.md#1",
+     "score": 14.56
+    },
+    {
+     "id": "aim/p02/README.md#5",
+     "score": 6.2
+    },
+    {
+     "id": "aim/p03/README.md#5",
+     "score": 5.77
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T05:00:08.450Z",
+   "trace_id": "rag-q29",
+   "type": "model",
+   "step": "answer-3",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1707,
+   "input_tokens": 2123,
+   "output_tokens": 40,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:00:08.450Z",
+   "trace_id": "rag-q29",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:00:08.450Z",
+   "trace_id": "rag-q29",
+   "type": "stop",
+   "status": "not_found",
+   "calls": 3,
+   "tokens": 5871,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "id": "q31",
+ "question": "App có bản Android trên Google Play không?",
+ "status": "not_found",
+ "answer": "Không tìm thấy trong tài liệu.",
+ "sources": [],
+ "tried": [
+  "App có bản Android trên Google Play không?",
+  "Android Google Play cài app"
+ ],
+ "used": {
+  "calls": 2,
+  "tokens": 3547,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T05:00:19.995Z",
+   "trace_id": "rag-q31",
+   "type": "search",
+   "n": 1,
+   "query": "App có bản Android trên Google Play không?",
+   "hits": [
+    {
+     "id": "README.md#3",
+     "score": 9.01
+    },
+    {
+     "id": "docs/huong-dan.md#2",
+     "score": 7.95
+    },
+    {
+     "id": "README.md#2",
+     "score": 6.81
+    },
+    {
+     "id": "aim/p02/README.md#1",
+     "score": 5.55
+    },
+    {
+     "id": "docs/huong-dan.md#6",
+     "score": 5.18
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T05:00:21.902Z",
+   "trace_id": "rag-q31",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1907,
+   "input_tokens": 1551,
+   "output_tokens": 32,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:00:21.902Z",
+   "trace_id": "rag-q31",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:00:21.903Z",
+   "trace_id": "rag-q31",
+   "type": "search",
+   "n": 2,
+   "query": "Android Google Play cài app",
+   "hits": [
+    {
+     "id": "README.md#3",
+     "score": 7.06
+    },
+    {
+     "id": "docs/huong-dan.md#3",
+     "score": 5.07
+    },
+    {
+     "id": "docs/huong-dan.md#2",
+     "score": 5.05
+    },
+    {
+     "id": "README.md#2",
+     "score": 4.22
+    },
+    {
+     "id": "README.md#4",
+     "score": 3.9
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T05:00:23.710Z",
+   "trace_id": "rag-q31",
+   "type": "model",
+   "step": "answer-2",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 1807,
+   "input_tokens": 1932,
+   "output_tokens": 32,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:00:23.710Z",
+   "trace_id": "rag-q31",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:00:23.710Z",
+   "trace_id": "rag-q31",
+   "type": "stop",
+   "status": "not_found",
+   "calls": 2,
+   "tokens": 3547,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

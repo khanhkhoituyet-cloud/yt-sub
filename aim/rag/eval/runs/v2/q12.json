@@ -1,0 +1,85 @@
+{
+ "id": "q12",
+ "question": "Vì sao cứ 8 giây lại có một dòng ping?",
+ "status": "answered",
+ "answer": "Dòng ping được chèn mỗi 8 giây vì Safari trên iPhone tự cắt request nếu khoảng 60 giây không nhận được dữ liệu gì.",
+ "tried": [
+  "Vì sao cứ 8 giây lại có một dòng ping?"
+ ],
+ "sources": [
+  {
+   "id": "README.md#2",
+   "source": "README.md",
+   "line": 6,
+   "title": "YT Sub > Cách hoạt động",
+   "date": "2026-11-21",
+   "quote": "Function chỉ chuyển tiếp dữ liệu và chèn dòng `: ping` mỗi 8 giây, vì Safari trên iPhone tự cắt request nếu ~60 giây không nhận được gì."
+  }
+ ],
+ "used": {
+  "calls": 1,
+  "tokens": 1623,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:59:50.577Z",
+   "trace_id": "rag-q12",
+   "type": "search",
+   "n": 1,
+   "query": "Vì sao cứ 8 giây lại có một dòng ping?",
+   "hits": [
+    {
+     "id": "README.md#2",
+     "score": 20.85
+    },
+    {
+     "id": "aim/agent/README.md#7",
+     "score": 12.28
+    },
+    {
+     "id": "aim/skill/README.md#4",
+     "score": 10.38
+    },
+    {
+     "id": "aim/p02/README.md#6",
+     "score": 8.87
+    },
+    {
+     "id": "aim/p01/README.md#3",
+     "score": 8.66
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:59:53.185Z",
+   "trace_id": "rag-q12",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2608,
+   "input_tokens": 1528,
+   "output_tokens": 95,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:59:53.185Z",
+   "trace_id": "rag-q12",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:59:53.185Z",
+   "trace_id": "rag-q12",
+   "type": "stop",
+   "status": "answered",
+   "calls": 1,
+   "tokens": 1623,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

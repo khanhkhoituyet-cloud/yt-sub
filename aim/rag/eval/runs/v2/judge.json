@@ -1,0 +1,112 @@
+[
+ {
+  "id": "q07",
+  "supported": false,
+  "why": "The claim that an older document also gives 12 minutes is not in the quotes. Only the 12-minute and 10-minute rule is quoted."
+ },
+ {
+  "id": "q08",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q09",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q10",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q11",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q12",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q13",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q14",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q15",
+  "supported": false,
+  "why": "The quotes do not say the API key is a Gemini key. The word Gemini is added to the answer."
+ },
+ {
+  "id": "q16",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q17",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q18",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q20",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q21",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q22",
+  "supported": false,
+  "why": "The quotes are an unlabeled table row. Nothing says 188.000 is the three-session run or that three sessions were run. Only the 2x token and 2.2x speed figures are quoted."
+ },
+ {
+  "id": "q23",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q24",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q25",
+  "supported": false,
+  "why": "The quotes do not say the score rose because the error was dropped. The causal link (so the score went up) is added."
+ },
+ {
+  "id": "q26",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q27",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q28",
+  "supported": true,
+  "why": ""
+ },
+ {
+  "id": "q30",
+  "supported": false,
+  "why": "The quotes cover only v3 and v4. Nothing about v2, so the claim that no version is clearly better than v1 is not fully supported."
+ }
+]

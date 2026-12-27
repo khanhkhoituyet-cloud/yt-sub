@@ -1,0 +1,125 @@
+{
+ "id": "q19",
+ "question": "Agent sửa phụ đề được chạy tối đa bao nhiêu lượt?",
+ "status": "not_found",
+ "answer": "Không tìm thấy trong tài liệu.",
+ "sources": [],
+ "tried": [
+  "Agent sửa phụ đề được chạy tối đa bao nhiêu lượt?",
+  "giới hạn số lần chạy agent A01 A08 tối đa"
+ ],
+ "used": {
+  "calls": 2,
+  "tokens": 3088,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T05:00:00.817Z",
+   "trace_id": "rag-q19",
+   "type": "search",
+   "n": 1,
+   "query": "Agent sửa phụ đề được chạy tối đa bao nhiêu lượt?",
+   "hits": [
+    {
+     "id": "aim/agent/README.md#8",
+     "score": 15.91
+    },
+    {
+     "id": "aim/skill/README.md#8",
+     "score": 15.1
+    },
+    {
+     "id": "aim/agent/README.md#6",
+     "score": 15.08
+    },
+    {
+     "id": "aim/agent/README.md#1",
+     "score": 12.42
+    },
+    {
+     "id": "aim/agent/README.md#7",
+     "score": 12.09
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T05:00:03.729Z",
+   "trace_id": "rag-q19",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2911,
+   "input_tokens": 1459,
+   "output_tokens": 36,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:00:03.729Z",
+   "trace_id": "rag-q19",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:00:03.730Z",
+   "trace_id": "rag-q19",
+   "type": "search",
+   "n": 2,
+   "query": "giới hạn số lần chạy agent A01 A08 tối đa",
+   "hits": [
+    {
+     "id": "aim/agent/README.md#6",
+     "score": 21.03
+    },
+    {
+     "id": "aim/agent/README.md#8",
+     "score": 15.65
+    },
+    {
+     "id": "aim/agent/README.md#9",
+     "score": 15.2
+    },
+    {
+     "id": "aim/agent/README.md#7",
+     "score": 12.6
+    },
+    {
+     "id": "aim/skill/README.md#8",
+     "score": 12.06
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T05:00:06.039Z",
+   "trace_id": "rag-q19",
+   "type": "model",
+   "step": "answer-2",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2309,
+   "input_tokens": 1557,
+   "output_tokens": 36,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:00:06.039Z",
+   "trace_id": "rag-q19",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:00:06.039Z",
+   "trace_id": "rag-q19",
+   "type": "stop",
+   "status": "not_found",
+   "calls": 2,
+   "tokens": 3088,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

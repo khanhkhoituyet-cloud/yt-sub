@@ -1,0 +1,134 @@
+{
+ "id": "q28",
+ "question": "Skill soát phụ đề dùng khi nào?",
+ "status": "answered",
+ "answer": "Skill này dùng để kiểm và sửa file phụ đề .srt cho dễ đọc trên điện thoại. Tài liệu không liệt kê cụ thể các tình huống nên gọi skill.",
+ "tried": [
+  "Skill soát phụ đề dùng khi nào?",
+  "skill subtitle-review khi nào dùng, mô tả kích hoạt SKILL.md"
+ ],
+ "sources": [
+  {
+   "id": "aim/skill/README.md#1",
+   "source": "aim/skill/README.md",
+   "line": 1,
+   "title": "S01, S03 – S07 · Skill `subtitle-review`",
+   "date": "2026-12-27",
+   "quote": "Skill kiểm và sửa file phụ đề `.srt` cho dễ đọc trên điện thoại"
+  }
+ ],
+ "used": {
+  "calls": 2,
+  "tokens": 4062,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T05:00:12.867Z",
+   "trace_id": "rag-q28",
+   "type": "search",
+   "n": 1,
+   "query": "Skill soát phụ đề dùng khi nào?",
+   "hits": [
+    {
+     "id": "aim/mcp/README.md#3",
+     "score": 10.63
+    },
+    {
+     "id": "docs/huong-dan.md#3",
+     "score": 8.29
+    },
+    {
+     "id": "aim/skill/README.md#4",
+     "score": 7.58
+    },
+    {
+     "id": "aim/skill/README.md#9",
+     "score": 7.55
+    },
+    {
+     "id": "aim/orchestrator/README.md#1",
+     "score": 7.39
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T05:00:15.377Z",
+   "trace_id": "rag-q28",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2510,
+   "input_tokens": 1568,
+   "output_tokens": 41,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:00:15.378Z",
+   "trace_id": "rag-q28",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:00:15.378Z",
+   "trace_id": "rag-q28",
+   "type": "search",
+   "n": 2,
+   "query": "skill subtitle-review khi nào dùng, mô tả kích hoạt SKILL.md",
+   "hits": [
+    {
+     "id": "aim/skill/README.md#1",
+     "score": 34.1
+    },
+    {
+     "id": "aim/skill/README.md#6",
+     "score": 33.36
+    },
+    {
+     "id": "aim/skill/README.md#9",
+     "score": 31.61
+    },
+    {
+     "id": "aim/skill/README.md#2",
+     "score": 30.23
+    },
+    {
+     "id": "aim/skill/README.md#3",
+     "score": 21.13
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T05:00:19.994Z",
+   "trace_id": "rag-q28",
+   "type": "model",
+   "step": "answer-2",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 4616,
+   "input_tokens": 2370,
+   "output_tokens": 83,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:00:19.994Z",
+   "trace_id": "rag-q28",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:00:19.994Z",
+   "trace_id": "rag-q28",
+   "type": "stop",
+   "status": "answered",
+   "calls": 2,
+   "tokens": 4062,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

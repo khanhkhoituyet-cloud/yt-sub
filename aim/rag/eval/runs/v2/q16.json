@@ -1,0 +1,93 @@
+{
+ "id": "q16",
+ "question": "Muốn tự deploy lên Vercel thì có cần biến môi trường không?",
+ "status": "answered",
+ "answer": "Không cần biến môi trường. Vercel tự nhận framework Vite, và sau khi deploy bạn nhập API key trong phần Cài đặt của app.",
+ "tried": [
+  "Muốn tự deploy lên Vercel thì có cần biến môi trường không?"
+ ],
+ "sources": [
+  {
+   "id": "README.md#4",
+   "source": "README.md",
+   "line": 20,
+   "title": "YT Sub > Deploy (Vercel)",
+   "date": "2026-11-21",
+   "quote": "Framework: Vite (Vercel tự nhận). Không cần biến môi trường."
+  },
+  {
+   "id": "README.md#4",
+   "source": "README.md",
+   "line": 20,
+   "title": "YT Sub > Deploy (Vercel)",
+   "date": "2026-11-21",
+   "quote": "Mở app → Cài đặt → dán API key → Lưu."
+  }
+ ],
+ "used": {
+  "calls": 1,
+  "tokens": 1645,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:59:58.306Z",
+   "trace_id": "rag-q16",
+   "type": "search",
+   "n": 1,
+   "query": "Muốn tự deploy lên Vercel thì có cần biến môi trường không?",
+   "hits": [
+    {
+     "id": "README.md#4",
+     "score": 35.01
+    },
+    {
+     "id": "aim/mcp/README.md#6",
+     "score": 17.99
+    },
+    {
+     "id": "aim/p03/README.md#5",
+     "score": 9.15
+    },
+    {
+     "id": "aim/p01/README.md#1",
+     "score": 8.4
+    },
+    {
+     "id": "aim/agent/README.md#6",
+     "score": 8.37
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T05:00:00.817Z",
+   "trace_id": "rag-q16",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2510,
+   "input_tokens": 1551,
+   "output_tokens": 94,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:00:00.817Z",
+   "trace_id": "rag-q16",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:00:00.817Z",
+   "trace_id": "rag-q16",
+   "type": "stop",
+   "status": "answered",
+   "calls": 1,
+   "tokens": 1645,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

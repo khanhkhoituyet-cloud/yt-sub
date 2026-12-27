@@ -1,0 +1,109 @@
+{
+ "id": "q22",
+ "question": "Chia ba phiên song song tốn thêm bao nhiêu token so với một phiên?",
+ "status": "answered",
+ "answer": "Ba phiên song song tốn khoảng gấp đôi token so với một phiên: khoảng 188.000 so với khoảng 93.000. Đổi lại nhanh hơn khoảng 2,2 lần. Mỗi bên chỉ chạy một lần nên con số chỉ mang tính tham khảo.",
+ "tried": [
+  "Chia ba phiên song song tốn thêm bao nhiêu token so với một phiên?"
+ ],
+ "sources": [
+  {
+   "id": "aim/multi/README.md#4",
+   "source": "aim/multi/README.md",
+   "line": 36,
+   "title": "M01–M03: Ba phiên làm song song > Có đáng không",
+   "date": "2026-12-27",
+   "quote": "Token | khoảng 188.000 | khoảng 93.000"
+  },
+  {
+   "id": "aim/multi/README.md#4",
+   "source": "aim/multi/README.md",
+   "line": 36,
+   "title": "M01–M03: Ba phiên làm song song > Có đáng không",
+   "date": "2026-12-27",
+   "quote": "Tốn gấp đôi token để nhanh hơn khoảng 2,2 lần và bắt thêm 2 lỗi."
+  },
+  {
+   "id": "aim/multi/README.md#4",
+   "source": "aim/multi/README.md",
+   "line": 36,
+   "title": "M01–M03: Ba phiên làm song song > Có đáng không",
+   "date": "2026-12-27",
+   "quote": "Mỗi bên mới chạy một lần nên con số chỉ để tham khảo."
+  },
+  {
+   "id": "aim/multi/README.md#5",
+   "source": "aim/multi/README.md",
+   "line": 47,
+   "title": "M01–M03: Ba phiên làm song song > Chọn kiểu nào",
+   "date": "2026-12-27",
+   "quote": "Mức tốn thêm đo được là khoảng 2 lần token."
+  }
+ ],
+ "used": {
+  "calls": 1,
+  "tokens": 1515,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T05:00:06.040Z",
+   "trace_id": "rag-q22",
+   "type": "search",
+   "n": 1,
+   "query": "Chia ba phiên song song tốn thêm bao nhiêu token so với một phiên?",
+   "hits": [
+    {
+     "id": "aim/multi/README.md#4",
+     "score": 32.64
+    },
+    {
+     "id": "aim/multi/README.md#5",
+     "score": 29.48
+    },
+    {
+     "id": "aim/multi/README.md#6",
+     "score": 22.53
+    },
+    {
+     "id": "aim/multi/README.md#1",
+     "score": 20.59
+    },
+    {
+     "id": "aim/multi/README.md#2",
+     "score": 15.29
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T05:00:09.754Z",
+   "trace_id": "rag-q22",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 3714,
+   "input_tokens": 1342,
+   "output_tokens": 173,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:00:09.754Z",
+   "trace_id": "rag-q22",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:00:09.754Z",
+   "trace_id": "rag-q22",
+   "type": "stop",
+   "status": "answered",
+   "calls": 1,
+   "tokens": 1515,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

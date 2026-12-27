@@ -1,0 +1,114 @@
+{
+ "id": "q27",
+ "question": "Xoá phụ đề qua MCP có được không?",
+ "status": "answered",
+ "answer": "Không. Việc xoá phụ đề qua MCP bị chặn ở cả host lẫn server: host đặt quyền xoá ở mức deny, và nếu host cấu hình sai thì server vẫn từ chối.",
+ "tried": [
+  "Xoá phụ đề qua MCP có được không?"
+ ],
+ "sources": [
+  {
+   "id": "aim/mcp/README.md#1",
+   "source": "aim/mcp/README.md",
+   "line": 1,
+   "title": "T01 – T03 · MCP server thư viện phụ đề",
+   "date": "2026-12-27",
+   "quote": "Việc xoá bị chặn ở cả host lẫn server."
+  },
+  {
+   "id": "aim/mcp/README.md#7",
+   "source": "aim/mcp/README.md",
+   "line": 59,
+   "title": "T01 – T03 · MCP server thư viện phụ đề > T03: quyền",
+   "date": "2026-12-27",
+   "quote": "Host `deny`. Nếu host cấu hình sai thì server vẫn từ chối"
+  }
+ ],
+ "used": {
+  "calls": 2,
+  "tokens": 3484,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T05:00:05.337Z",
+   "trace_id": "rag-q27",
+   "type": "search",
+   "n": 1,
+   "query": "Xoá phụ đề qua MCP có được không?",
+   "hits": [
+    {
+     "id": "aim/mcp/README.md#1",
+     "score": 8.69
+    },
+    {
+     "id": "aim/mcp/README.md#3",
+     "score": 7.56
+    },
+    {
+     "id": "aim/mcp/README.md#4",
+     "score": 7.54
+    },
+    {
+     "id": "aim/mcp/README.md#7",
+     "score": 7.45
+    },
+    {
+     "id": "aim/mcp/README.md#8",
+     "score": 7.19
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T05:00:09.854Z",
+   "trace_id": "rag-q27",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 4517,
+   "input_tokens": 1610,
+   "output_tokens": 104,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:00:09.855Z",
+   "trace_id": "rag-q27",
+   "type": "check",
+   "ok": false,
+   "problems": [
+    "this quote is not in passage \"aim/mcp/README.md#8\": Host `deny`. Nếu host cấu hình sai thì server vẫn từ chối"
+   ]
+  },
+  {
+   "time": "2026-12-27T05:00:12.163Z",
+   "trace_id": "rag-q27",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2308,
+   "input_tokens": 1666,
+   "output_tokens": 104,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T05:00:12.163Z",
+   "trace_id": "rag-q27",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T05:00:12.163Z",
+   "trace_id": "rag-q27",
+   "type": "stop",
+   "status": "answered",
+   "calls": 2,
+   "tokens": 3484,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "id": "q15",
+ "question": "Lấy API key ở trang nào?",
+ "status": "answered",
+ "answer": "Lấy API key Gemini ở trang aistudio.google.com/apikey: vào trang đó và tạo key.",
+ "tried": [
+  "Lấy API key ở trang nào?"
+ ],
+ "sources": [
+  {
+   "id": "docs/huong-dan.md#2",
+   "source": "docs/huong-dan.md",
+   "line": 5,
+   "title": "Hướng dẫn dùng YT Sub > Chuẩn bị",
+   "date": "2026-12-27",
+   "quote": "vào aistudio.google.com/apikey và tạo key."
+  }
+ ],
+ "used": {
+  "calls": 1,
+  "tokens": 1335,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-27T04:59:53.186Z",
+   "trace_id": "rag-q15",
+   "type": "search",
+   "n": 1,
+   "query": "Lấy API key ở trang nào?",
+   "hits": [
+    {
+     "id": "docs/huong-dan.md#2",
+     "score": 10.36
+    },
+    {
+     "id": "README.md#2",
+     "score": 9.87
+    },
+    {
+     "id": "aim/p01/README.md#4",
+     "score": 9.18
+    },
+    {
+     "id": "README.md#3",
+     "score": 8.96
+    },
+    {
+     "id": "README.md#4",
+     "score": 8.69
+    }
+   ]
+  },
+  {
+   "time": "2026-12-27T04:59:55.594Z",
+   "trace_id": "rag-q15",
+   "type": "model",
+   "step": "answer-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2408,
+   "input_tokens": 1275,
+   "output_tokens": 60,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-27T04:59:55.594Z",
+   "trace_id": "rag-q15",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "time": "2026-12-27T04:59:55.594Z",
+   "trace_id": "rag-q15",
+   "type": "stop",
+   "status": "answered",
+   "calls": 1,
+   "tokens": 1335,
+   "costUsd": 0,
+   "extraCalls": 0
+  }
+ ]
+}
