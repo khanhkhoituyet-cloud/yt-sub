@@ -1,0 +1,185 @@
+{
+ "question": "Key Gemini được lưu ở đâu, và phụ đề đã tạo được lưu ở đâu?",
+ "stop": "enough_sources",
+ "searches": 2,
+ "answer": "Key Gemini được lưu trên máy này, trong localStorage của trình duyệt (docs/huong-dan.md và README.md). Phụ đề đã tạo cũng được lưu trên máy đó trong localStorage của trình duyệt, nên mở lại video không tốn thêm lượt Gemini (README.md và docs/huong-dan.md).",
+ "parts": [
+  {
+   "part": 1,
+   "question": "Key Gemini được lưu ở đâu?",
+   "sources": 2,
+   "status": "enough",
+   "quotes": [
+    {
+     "id": "docs/huong-dan.md#3",
+     "text": "Dán key vào ô \"Dán key từ Google AI Studio\", rồi bấm **Lưu**. Key được lưu trên máy này.",
+     "source": "docs/huong-dan.md",
+     "line": 11,
+     "date": "2026-12-27"
+    },
+    {
+     "id": "README.md#2",
+     "text": "Phụ đề và API key chỉ lưu trong `localStorage` của trình duyệt trên máy đó.",
+     "source": "README.md",
+     "line": 6,
+     "date": "2026-11-21"
+    }
+   ]
+  },
+  {
+   "part": 2,
+   "question": "Phụ đề đã tạo được lưu ở đâu?",
+   "sources": 2,
+   "status": "enough",
+   "quotes": [
+    {
+     "id": "README.md#2",
+     "text": "Phụ đề và API key chỉ lưu trong `localStorage` của trình duyệt trên máy đó.",
+     "source": "README.md",
+     "line": 6,
+     "date": "2026-11-21"
+    },
+    {
+     "id": "docs/huong-dan.md#4",
+     "text": "Phụ đề được lưu trên máy, mở lại không tốn thêm lượt.",
+     "source": "docs/huong-dan.md",
+     "line": 11,
+     "date": "2026-12-27"
+    }
+   ]
+  }
+ ],
+ "used": {
+  "calls": 4,
+  "tokens": 3010,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-29T14:37:21.303Z",
+   "trace_id": "deep-1798555024327",
+   "type": "model",
+   "step": "split",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 16362,
+   "input_tokens": 219,
+   "output_tokens": 48,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-29T14:37:21.304Z",
+   "trace_id": "deep-1798555024327",
+   "type": "search",
+   "round": 1,
+   "part": 1,
+   "query": "Gemini key lưu trữ",
+   "hits": [
+    "README.md#4",
+    "README.md#2",
+    "docs/huong-dan.md#3",
+    "docs/huong-dan.md#5"
+   ]
+  },
+  {
+   "time": "2026-12-29T14:37:21.305Z",
+   "trace_id": "deep-1798555024327",
+   "type": "search",
+   "round": 1,
+   "part": 2,
+   "query": "phụ đề lưu đường dẫn output",
+   "hits": [
+    "README.md#4",
+    "docs/huong-dan.md#3",
+    "aim/mcp/README.md#7",
+    "docs/huong-dan.md#4"
+   ]
+  },
+  {
+   "time": "2026-12-29T14:37:24.319Z",
+   "trace_id": "deep-1798555024327",
+   "type": "model",
+   "step": "read-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 3014,
+   "input_tokens": 1692,
+   "output_tokens": 150,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-29T14:37:24.319Z",
+   "trace_id": "deep-1798555024327",
+   "type": "sources",
+   "round": 1,
+   "part": 1,
+   "files": [
+    "docs/huong-dan.md",
+    "README.md"
+   ]
+  },
+  {
+   "time": "2026-12-29T14:37:24.319Z",
+   "trace_id": "deep-1798555024327",
+   "type": "sources",
+   "round": 1,
+   "part": 2,
+   "files": [
+    "README.md",
+    "docs/huong-dan.md"
+   ]
+  },
+  {
+   "time": "2026-12-29T14:37:24.319Z",
+   "trace_id": "deep-1798555024327",
+   "type": "stop",
+   "stop": "enough_sources",
+   "searches": 2,
+   "parts": [
+    "enough",
+    "enough"
+   ]
+  },
+  {
+   "time": "2026-12-29T14:37:26.327Z",
+   "trace_id": "deep-1798555024327",
+   "type": "model",
+   "step": "write-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2007,
+   "input_tokens": 354,
+   "output_tokens": 89,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-29T14:37:26.327Z",
+   "trace_id": "deep-1798555024327",
+   "type": "check",
+   "ok": false,
+   "problems": [
+    "these numbers are in the answer but not in any quote: 27, 12, 2026, 21, 11, 2026"
+   ]
+  },
+  {
+   "time": "2026-12-29T14:37:28.435Z",
+   "trace_id": "deep-1798555024327",
+   "type": "model",
+   "step": "write-2",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2108,
+   "input_tokens": 380,
+   "output_tokens": 78,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-29T14:37:28.435Z",
+   "trace_id": "deep-1798555024327",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  }
+ ]
+}

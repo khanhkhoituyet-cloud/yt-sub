@@ -1,0 +1,298 @@
+{
+ "question": "Bài điều phối nhiều worker và bài chạy nhiều phiên song song kết luận thế nào về việc nhỏ, và mỗi bài tốn thêm bao nhiêu token?",
+ "stop": "no_new_search",
+ "searches": 5,
+ "answer": "Bài điều phối nhiều worker kết luận: với file cỡ 12 dòng không nên dùng điều phối, vì một lần gọi model tìm đúng lỗi và rẻ hơn khoảng 5 lần. Điều phối chỉ đáng khi chưa biết trước phải chia việc thế nào. Bài chạy nhiều phiên song song kết luận: với việc nhỏ cỡ này một phiên là đủ, chia ra chỉ đáng khi cần nhanh và các phần thật sự độc lập. Về token, bài điều phối đo theo từng file (ước lượng) là 989 token cho một lần gọi, 2.704 cho chia cố định bằng code, và 4.879 cho cách có người điều phối và vòng chấm. Bài chạy song song khoảng 188.000 token cho ba phiên so với khoảng 93.000 cho một phiên.\nÝ 1 mới có một nguồn. Ý 2 mới có một nguồn.",
+ "parts": [
+  {
+   "part": 1,
+   "question": "Bài điều phối nhiều worker kết luận thế nào về việc nhỏ (scale down / thu nhỏ quy mô) ?",
+   "sources": 1,
+   "status": "one_source",
+   "quotes": [
+    {
+     "id": "aim/orchestrator/README.md#2",
+     "text": "Với file cỡ 12 dòng, không nên dùng điều phối. Một lần gọi tìm được đúng bằng cách chia cho nhiều worker, mà rẻ hơn khoảng 5 lần.",
+     "source": "aim/orchestrator/README.md",
+     "line": 7,
+     "date": "2026-12-29"
+    },
+    {
+     "id": "aim/orchestrator/README.md#3",
+     "text": "Điều phối chỉ đáng khi chưa biết trước phải chia việc thế nào.",
+     "source": "aim/orchestrator/README.md",
+     "line": 19,
+     "date": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "part": 2,
+   "question": "Bài chạy nhiều phiên song song kết luận thế nào về việc nhỏ?",
+   "sources": 1,
+   "status": "one_source",
+   "quotes": [
+    {
+     "id": "aim/multi/README.md#4",
+     "text": "Với việc nhỏ cỡ này, **một phiên là đủ**. Chia ra chỉ đáng khi cần nhanh và các phần thật sự độc lập.",
+     "source": "aim/multi/README.md",
+     "line": 36,
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "part": 3,
+   "question": "Mỗi bài điều phối nhiều worker và bài chạy nhiều phiên song song tốn thêm bao nhiêu token?",
+   "sources": 2,
+   "status": "enough",
+   "quotes": [
+    {
+     "id": "aim/orchestrator/README.md#2",
+     "text": "| Một lần gọi | 26/28 | 0 | 1,0 | 989 | 5 giây |",
+     "source": "aim/orchestrator/README.md",
+     "line": 7,
+     "date": "2026-12-29"
+    },
+    {
+     "id": "aim/orchestrator/README.md#2",
+     "text": "| Chia cố định bằng code | 26/28 | 2 | 3,0 | 2.704 | 4 giây |",
+     "source": "aim/orchestrator/README.md",
+     "line": 7,
+     "date": "2026-12-29"
+    },
+    {
+     "id": "aim/orchestrator/README.md#2",
+     "text": "| Có người điều phối và vòng chấm | 26/28 | 2 | 5,1 | 4.879 | 10 giây |",
+     "source": "aim/orchestrator/README.md",
+     "line": 7,
+     "date": "2026-12-29"
+    },
+    {
+     "id": "aim/multi/README.md#4",
+     "text": "| Token | khoảng 188.000 | khoảng 93.000 |",
+     "source": "aim/multi/README.md",
+     "line": 36,
+     "date": "2026-12-27"
+    }
+   ]
+  }
+ ],
+ "used": {
+  "calls": 5,
+  "tokens": 6406,
+  "costUsd": 0,
+  "extraCalls": 0
+ },
+ "trace": [
+  {
+   "time": "2026-12-29T14:37:20.388Z",
+   "trace_id": "deep-1798555024307",
+   "type": "model",
+   "step": "split",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 15459,
+   "input_tokens": 238,
+   "output_tokens": 125,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-29T14:37:20.389Z",
+   "trace_id": "deep-1798555024307",
+   "type": "search",
+   "round": 1,
+   "part": 1,
+   "query": "điều phối nhiều worker kết luận",
+   "hits": [
+    "aim/orchestrator/README.md#2",
+    "aim/orchestrator/README.md#1",
+    "aim/orchestrator/README.md#7",
+    "aim/orchestrator/README.md#3"
+   ]
+  },
+  {
+   "time": "2026-12-29T14:37:20.389Z",
+   "trace_id": "deep-1798555024307",
+   "type": "search",
+   "round": 1,
+   "part": 2,
+   "query": "chạy nhiều phiên song song kết luận",
+   "hits": [
+    "aim/multi/README.md#6",
+    "aim/multi/README.md#2",
+    "aim/multi/README.md#4",
+    "aim/orchestrator/README.md#2"
+   ]
+  },
+  {
+   "time": "2026-12-29T14:37:20.390Z",
+   "trace_id": "deep-1798555024307",
+   "type": "search",
+   "round": 1,
+   "part": 3,
+   "query": "token mỗi bài nhiều worker song song",
+   "hits": [
+    "aim/orchestrator/README.md#2",
+    "aim/orchestrator/README.md#6",
+    "aim/multi/README.md#6",
+    "aim/multi/README.md#4"
+   ]
+  },
+  {
+   "time": "2026-12-29T14:37:24.805Z",
+   "trace_id": "deep-1798555024307",
+   "type": "model",
+   "step": "read-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 4415,
+   "input_tokens": 1672,
+   "output_tokens": 290,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-29T14:37:24.806Z",
+   "trace_id": "deep-1798555024307",
+   "type": "sources",
+   "round": 1,
+   "part": 1,
+   "files": [
+    "aim/orchestrator/README.md"
+   ]
+  },
+  {
+   "time": "2026-12-29T14:37:24.806Z",
+   "trace_id": "deep-1798555024307",
+   "type": "sources",
+   "round": 1,
+   "part": 2,
+   "files": [
+    "aim/multi/README.md"
+   ]
+  },
+  {
+   "time": "2026-12-29T14:37:24.806Z",
+   "trace_id": "deep-1798555024307",
+   "type": "sources",
+   "round": 1,
+   "part": 3,
+   "files": [
+    "aim/orchestrator/README.md",
+    "aim/multi/README.md"
+   ]
+  },
+  {
+   "time": "2026-12-29T14:37:24.807Z",
+   "trace_id": "deep-1798555024307",
+   "type": "search",
+   "round": 2,
+   "part": 1,
+   "query": "thu nhỏ quy mô một lần gọi",
+   "hits": [
+    "aim/orchestrator/README.md#2",
+    "aim/skill/README.md#3",
+    "aim/orchestrator/README.md#6",
+    "aim/skill/README.md#1"
+   ]
+  },
+  {
+   "time": "2026-12-29T14:37:24.807Z",
+   "trace_id": "deep-1798555024307",
+   "type": "search",
+   "round": 2,
+   "part": 2,
+   "query": "một phiên là đủ",
+   "hits": [
+    "aim/multi/README.md#4",
+    "aim/multi/README.md#5",
+    "aim/multi/README.md#6",
+    "aim/p01/README.md#4"
+   ]
+  },
+  {
+   "time": "2026-12-29T14:37:27.516Z",
+   "trace_id": "deep-1798555024307",
+   "type": "model",
+   "step": "read-2",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 2709,
+   "input_tokens": 2389,
+   "output_tokens": 146,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-29T14:37:27.516Z",
+   "trace_id": "deep-1798555024307",
+   "type": "sources",
+   "round": 2,
+   "part": 1,
+   "files": [
+    "aim/orchestrator/README.md"
+   ]
+  },
+  {
+   "time": "2026-12-29T14:37:27.516Z",
+   "trace_id": "deep-1798555024307",
+   "type": "sources",
+   "round": 2,
+   "part": 2,
+   "files": [
+    "aim/multi/README.md"
+   ]
+  },
+  {
+   "time": "2026-12-29T14:37:27.516Z",
+   "trace_id": "deep-1798555024307",
+   "type": "stop",
+   "stop": "no_new_search",
+   "searches": 5,
+   "parts": [
+    "one_source",
+    "one_source",
+    "enough"
+   ]
+  },
+  {
+   "time": "2026-12-29T14:37:31.329Z",
+   "trace_id": "deep-1798555024307",
+   "type": "model",
+   "step": "write-1",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 3813,
+   "input_tokens": 569,
+   "output_tokens": 210,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-29T14:37:31.329Z",
+   "trace_id": "deep-1798555024307",
+   "type": "check",
+   "ok": false,
+   "problems": [
+    "these numbers are in the answer but not in any quote: 1, 3, 2,2"
+   ]
+  },
+  {
+   "time": "2026-12-29T14:37:34.442Z",
+   "trace_id": "deep-1798555024307",
+   "type": "model",
+   "step": "write-2",
+   "model": "claude-haiku (Claude Code subagent)",
+   "stop_reason": "end_turn",
+   "ms": 3113,
+   "input_tokens": 591,
+   "output_tokens": 176,
+   "estimated": true
+  },
+  {
+   "time": "2026-12-29T14:37:34.442Z",
+   "trace_id": "deep-1798555024307",
+   "type": "check",
+   "ok": true,
+   "problems": []
+  }
+ ]
+}

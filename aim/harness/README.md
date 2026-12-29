@@ -67,3 +67,33 @@ Log này chứng minh phần **harness**: skill được tìm thấy và nạp �
 Tự viết hợp khi muốn hiểu và kiểm soát từng bước, như bài tập này. Làm thật thì mình chọn harness có sẵn, chỉ thêm quyền, hook và công cụ riêng.
 
 **Vì sao Claude Code sửa được bug còn vòng lặp Python gọi API thì chưa chắc?** Cùng một model, khác ở harness: có công cụ đọc, sửa, chạy test, có quyền và biết dọn ngữ cảnh.
+
+## Khái niệm, nói ngắn gọn
+
+- **H01, chương trình bao quanh model.** Harness là chương trình gọi model theo vòng lặp, chạy công cụ model xin dùng, và giữ ngữ cảnh, quyền, giới hạn, nhật ký.
+- **H02, skill "sống dậy" thế nào.** Skill chỉ là một thư mục file, tự nó không chạy. Harness quét thư mục, cho model thấy tên và mô tả, nạp SKILL.md khi model chọn, rồi cho model mượn công cụ để đọc file kèm theo và chạy script.
+
+## Khi nào cần
+
+| Tình huống | Cần harness? | Đóng gói thành skill? |
+| --- | --- | --- |
+| Hỏi một câu, trả lời một lần | Không, gọi model là đủ | Không |
+| Phải dùng công cụ, làm nhiều bước, hoặc ghi file | Có | Chưa chắc |
+| Một quy trình cả nhóm làm đi làm lại, như soát phụ đề | Có | Có, để ai cũng làm giống nhau |
+| Luật bắt buộc, như không đẩy thẳng lên main | Có, đặt ở quyền hoặc hook | Không, vì model có thể không chọn skill |
+
+## Hai tình huống mẫu
+
+**H01: Claude Code sửa bug, và vòng lặp Python nối Jira với Splunk.** Cả hai đều là harness.
+
+| Harness giữ gì | Claude Code | Vòng lặp Python của nhóm |
+| --- | --- | --- |
+| Công cụ | đọc, sửa file, chạy lệnh, chạy test | chỉ có hàm nhóm viết: tìm ticket Jira, tìm log Splunk |
+| Quyền | cho phép, hỏi, chặn; có hook | phải tự viết, ví dụ chỉ đọc Jira, không tự đóng ticket |
+| Giới hạn | có sẵn, chỉnh được | phải tự đặt số lượt, thời gian, token |
+| Ngữ cảnh | tự dọn khi đầy | phải tự cắt bớt log dài |
+| Nhật ký | có sẵn | phải tự ghi |
+
+Vì vậy vòng lặp Python hợp để tìm nguyên nhân bug từ ticket và log, nhưng không sửa được code nếu nhóm chưa viết công cụ sửa file và chạy test. Trong cả hai, model chỉ đề xuất bước kế tiếp.
+
+**H02: skill thiết kế test case.** Skill có hướng dẫn và một script sinh bảng test. Trong Claude Code nó chạy được vì harness cho đọc file và chạy script. Đem sang harness không có công cụ chạy lệnh thì model vẫn đọc được hướng dẫn, nhưng script không chạy. Harness quyết định skill có được thấy không, nạp lúc nào, và script có được phép chạy không. Skill không tự có thêm quyền.
