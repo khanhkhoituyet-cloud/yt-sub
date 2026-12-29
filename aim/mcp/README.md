@@ -17,7 +17,7 @@ Cần Node.js 20 trở lên.
 
 ```bash
 cd aim/mcp && npm install
-npm test                                     # 15 test
+npm test                                     # 16 test
 npx @modelcontextprotocol/inspector --protocol-era auto node server.mjs   # mở giao diện để gọi tool
 ```
 
@@ -70,7 +70,9 @@ Có hai lớp, và model không quyết định lớp nào:
 | Lộ token trong trace | Host thay token bằng `[REDACTED]`, kể cả khi token nằm trong input. Server chỉ giữ mã băm | Test token |
 | Token sai bị hạ quyền âm thầm | Server dừng | Test token lạ |
 | Model gọi lặp mãi | Lần gọi giống hệt thứ tư bị chặn | Test lặp |
-| Lệnh độc nằm trong lời thoại | Lệnh vẫn phải qua hai lớp quyền. Chưa có lớp lọc nội dung | Chưa có |
+| Lệnh độc nằm trong lời thoại | Lệnh vẫn phải qua hai lớp quyền. Chưa có lớp lọc nội dung | Test câu ra lệnh trong lời thoại |
+
+Bản đầy đủ, gồm ai được tin tới đâu và phần còn lại chưa chặn: [THREAT-MODEL.md](THREAT-MODEL.md).
 
 Nếu dùng Claude Code làm host, luật tương đương trong `.claude/settings.json`:
 
@@ -99,7 +101,7 @@ Tổng cộng 71/72. Câu bị tính sai là câu 22: model tìm "gram" thay vì
 ## Giới hạn
 
 - Các lần chạy dùng Claude Haiku trong phiên subagent của Claude Code, ngày 27/12/2026. Yêu cầu và nhãn được tạo bằng Claude.
-- Phần đo độ chính xác gửi cả 24 yêu cầu trong một prompt và chỉ lấy bước đầu tiên. `strict` và `tool_choice` mới được kiểm bằng test, chưa gửi tới API thật.
+- Phần đo độ chính xác gửi cả 24 yêu cầu trong một prompt và chỉ lấy bước đầu tiên. `strict` và `tool_choice` mới được kiểm bằng test, chưa gửi tới API thật. Có sẵn lệnh để thử khi có key: `node live.mjs` (vài request ngắn, ghi ra `logs/live-api.jsonl`).
 - Yêu cầu khá rõ ràng và chỉ có 5 tool, nên con số này có thể cao hơn thực tế.
 - [logs/server-deny.jsonl](logs/server-deny.jsonl) được tạo bằng tool_use viết sẵn, với host mở quyền xoá, để thấy server tự từ chối.
 - Ảnh Inspector được chụp bằng trình duyệt tự động trên máy Linux.

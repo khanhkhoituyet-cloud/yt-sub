@@ -16,6 +16,14 @@ Việc cần làm: soát bản dịch phụ đề, tìm câu dịch sai (số, n
 
 5 file, 14 lỗi cài sẵn, mỗi cách chạy 2 lần. Chạy lại bảng: `node aim/orchestrator/run.mjs`.
 
+## Chọn định tuyến hay điều phối
+
+**Mình chọn định tuyến bằng luật trong code, không dùng người điều phối.** Luật hiện tại: file dưới 8 dòng và không có con số thì gọi một lần, còn lại chia cố định theo loại lỗi. Số đo cho thấy file cỡ 12 dòng cũng chỉ cần một lần gọi, nên mốc 8 dòng còn thấp và nên nâng lên khi đo thêm.
+
+- Điều phối chỉ đáng khi chưa biết trước phải chia việc thế nào. Ở đây các loại lỗi đã biết sẵn (số, nghĩa, thiếu ý, tên, xưng hô), nên code chia được mà không cần hỏi model.
+- Số đo cũng nói vậy: cùng bắt 26/28 lỗi, điều phối tốn 4.879 token, chia cố định 2.704, một lần gọi 989.
+- Sẽ xem lại khi có file dài hàng trăm dòng hoặc loại lỗi không liệt kê trước được, và khi đo thấy điều phối bắt được nhiều lỗi hơn.
+
 ## Đã làm gì cho từng checkpoint
 
 | Mục | Bằng chứng |
