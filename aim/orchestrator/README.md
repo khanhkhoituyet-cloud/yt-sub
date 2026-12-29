@@ -64,10 +64,10 @@ Worker chỉ đọc và trả kết quả, không ghi gì ra ngoài, nên gọi 
 | Câu hỏi | Người chấm "có" | Model chấm "có" | Trùng nhau | Kappa |
 | --- | --- | --- | --- | --- |
 | Lỗi có thật? | 30/30 | 17/30 | 57% | 0,00 |
-| Câu đề xuất đúng? | 30/30 | 24/30 | 80% | 0,00 |
+| Câu đề xuất đúng? | 29/30 | 24/30 | 83% | 0,24 |
 
-- Điểm của người ngày 29/12/2026 là **một câu trả lời chung cho cả 30 câu** (đúng hết ở cả hai cột), không phải chấm từng câu. Ghi lại nguyên như vậy, không chỉnh.
-- Khi một bên chấm giống nhau cho mọi câu thì kappa luôn bằng 0. Nên số này chưa nói được model chấm giỏi hay dở.
+- Điểm của người ngày 29/12/2026 là **một câu trả lời chung cho cả 30 câu** (đúng hết ở cả hai cột), không phải chấm từng câu. Sau đó câu 6 được sửa thành "đề xuất sai", sau khi trợ lý AI chỉ ra câu này. Các điểm khác ghi lại nguyên như vậy.
+- Cột đầu chấm "có" cho mọi câu nên kappa luôn bằng 0. Cột sau có 0,24 chỉ nhờ một câu đã được chỉ sẵn. Hai số này chưa nói được model chấm giỏi hay dở.
 - **Kết luận: chưa hiệu chỉnh xong**, chưa được dùng điểm của model để tự quyết. Cần một lượt chấm từng câu, có thể kèm người thứ hai.
 
 ## Còn hạn chế
