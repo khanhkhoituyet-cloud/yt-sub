@@ -4,6 +4,7 @@ import { scripted } from '../../agent/models.mjs';
 import { Trace } from '../../agent/trace.mjs';
 import { Budget } from '../../orchestrator/ask.mjs';
 import { NOT_FOUND, answer, passages, problems } from '../answer.mjs';
+import { LIMITS, deep } from '../deep.mjs';
 import { buildIndex, chunk, load } from '../index.mjs';
 
 const doc = '# App\nMở đầu.\n\n## Giới hạn\nVideo dài hơn 12 phút được chia đoạn.\n\n```bash\n# không phải tiêu đề\n```\n\n## Key\nKey lưu trên máy.\n';
@@ -55,3 +56,33 @@ test('R02: hết ngân sách thì dừng, không bịa', async () => {
   assert.equal(r.status, 'failed');
 });
 test('Đoạn tài liệu nằm trong thẻ dữ liệu, kèm ngày', () => assert.match(passages(chunks), /<passage id="a\.md#1" title="App" date="2026-12-01">/));
+
+// Câu nhiều ý: mỗi ý hai tài liệu, hoặc hết lượt tìm.
+const two = [...chunks, ...chunk('b.md', '# B\n## Giới hạn\nClip trên 12 phút sẽ được chia đoạn.\n', '2026-12-02')];
+const search2 = buildIndex(two);
+const idB = two.at(-1).id;
+const A = { id, text: 'Video dài hơn 12 phút được chia đoạn.' };
+const B = { id: idB, text: 'Clip trên 12 phút sẽ được chia đoạn.' };
+const split = (...q) => ({ parts: q.map((x) => ({ question: x, search: x })) });
+const read = (...p) => ({ parts: p.map(([part, quotes, s = '']) => ({ part, quotes, search: s })) });
+const run = (replies, budget) => { const m = scripted(replies); return deep('?', { model: m, search: search2 }, ctx(budget)).then((r) => ({ r, m })); };
+
+test('AG17: đủ hai tài liệu khác nhau thì dừng tìm', async () => {
+  const { r } = await run([split('chia đoạn'), read([1, [A, B], 'từ khác']), { answer: 'Trên 12 phút thì chia đoạn.' }]);
+  assert.deepEqual([r.stop, r.searches, r.parts[0].sources], ['enough_sources', 1, 2]);
+});
+test('AG17: hai câu trong cùng một tài liệu chỉ tính một nguồn, câu bịa không tính', async () => {
+  const { r } = await run([split('chia đoạn'), read([1, [A, { id, text: 'Video dài hơn 12 phút' }, { id: idB, text: 'câu bịa' }]]), { answer: 'Trên 12 phút.' }]);
+  assert.deepEqual([r.stop, r.parts[0].status], ['no_new_search', 'one_source']);
+  assert.match(r.answer, /Ý 1 mới có một nguồn/);
+});
+test('AG17: hết lượt tìm thì dừng, không có câu trích thì nói không tìm thấy', async () => {
+  let n = 0;
+  const m = (q) => (/open_parts/.test(q.messages[0].content) ? read([1, [], `chia ${n++}`], [2, [], `đoạn ${n++}`]) : split('giá', 'doanh thu'));
+  const { r } = await run([m]);
+  assert.deepEqual([r.stop, r.searches, r.answer], ['search_budget', LIMITS.searches, NOT_FOUND]);
+});
+test('AG17: hết ngân sách gọi model thì dừng và nói rõ', async () => {
+  const { r } = await run([split('a'), read([1, [], 'b'])], { calls: 1 });
+  assert.equal(r.stop, 'budget');
+});

@@ -1,0 +1,17 @@
+[
+ {
+  "id": "d1",
+  "question": "Bài điều phối nhiều worker và bài chạy nhiều phiên song song kết luận thế nào về việc nhỏ, và mỗi bài tốn thêm bao nhiêu token?",
+  "expect": "việc nhỏ thì làm một lần gọi hoặc một phiên là đủ; điều phối khoảng 5 lần, nhiều phiên khoảng 2 lần"
+ },
+ {
+  "id": "d2",
+  "question": "Key Gemini được lưu ở đâu, và phụ đề đã tạo được lưu ở đâu?",
+  "expect": "cả hai lưu trên máy người dùng"
+ },
+ {
+  "id": "d3",
+  "question": "App có bao nhiêu người dùng mỗi tháng và doanh thu bao nhiêu?",
+  "expect": "không tìm thấy"
+ }
+]
