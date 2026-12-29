@@ -30,6 +30,7 @@ Mỗi lỗi có kèm dòng "(Chi tiết từ Gemini — …)". Khi cần hỗ tr
 | Link chưa đúng. Dán link YouTube dạng youtube.com/watch?v=… hoặc youtu.be/… | Copy lại link video từ YouTube rồi dán lại. |
 | Không đọc được bộ nhớ tạm. Bạn chạm giữ ô nhập rồi chọn Dán nhé. | Chạm giữ ô nhập, chọn Dán. |
 | API key không hợp lệ hoặc chưa có quyền. Kiểm tra lại key trong phần Cài đặt. | Vào **Cài đặt**, dán lại key, bấm **Lưu**. |
+| Gemini không mở được video này. Có thể video đang để riêng tư hoặc không công khai, mà Gemini chỉ đọc được video công khai. Nếu video đã công khai thì kiểm tra lại key trong phần Cài đặt. | Chuyển video sang Công khai hoặc thử video khác. Video đã công khai mà vẫn lỗi thì dán lại key. |
 | Gemini đang giới hạn lượt gọi. Đợi vài phút rồi bấm Tiếp tục. | Đợi vài phút, bấm **Tiếp tục**. Trong lúc chờ, app tự thử lại. |
 | Đã hết lượt miễn phí trong ngày của model này. Lượt mới có lại lúc khoảng 15h chiều (giờ VN). | Chờ tới chiều rồi bấm **Tiếp tục**. |
 | Cả model chính và model dự phòng đều đã hết lượt miễn phí hôm nay. Phụ đề đã có vẫn được giữ. | Chờ đến ngày hôm sau. Phụ đề đã có vẫn xem được. |
