@@ -5,7 +5,10 @@
 // video dài thì im lặng lâu hơn thế. Trạm này chuyển tiếp nguyên dữ liệu stream của Gemini
 // và chèn dòng ": ping" (dòng chú thích SSE, trình đọc bỏ qua) mỗi vài giây cho Safari.
 //
-// Không lưu gì cả: API key đi kèm request từ điện thoại, chỉ được chuyển tiếp sang Google.
+// Không lưu key hay nội dung: API key đi kèm request từ điện thoại, chỉ được chuyển tiếp sang Google.
+// Mỗi lượt ghi một dòng log (mã lượt, model, trạng thái, thời gian) để theo dõi, xem docs/van-hanh.md.
+//
+// Tắt khẩn cấp: đặt biến môi trường RELAY_OFF=1 rồi deploy lại. App tự chuyển sang gọi thẳng Google.
 
 const UPSTREAM = 'https://generativelanguage.googleapis.com/';
 const PATH_RE = /^v1beta\/models\/[A-Za-z0-9._-]+:streamGenerateContent$/;
@@ -13,21 +16,32 @@ const enc = new TextEncoder();
 
 const errorEvent = (code, message, status) => `data: ${JSON.stringify({ error: { code, message, status } })}\n\n`;
 
-export function createProxy({ fetchImpl = (...a) => fetch(...a), heartbeatMs = 8000, timeoutMs = 280000 } = {}) {
+export function createProxy({ fetchImpl = (...a) => fetch(...a), heartbeatMs = 8000, timeoutMs = 280000, isOff = () => globalThis.process?.env?.RELAY_OFF === '1', log = (line) => console.log(line) } = {}) {
   return async function handle(request) {
     // vercel.json chuyển /api/g/<đường dẫn> về đây với ?p=<đường dẫn>.
     const url = new URL(request.url);
     const path = decodeURIComponent(url.searchParams.get('p') ?? url.pathname.replace(/^\/api\/(g|gemini)\/?/, ''));
 
     if (request.method === 'GET' && path === 'health') {
-      return Response.json({ ok: true });
+      return Response.json({ ok: !isOff() });
     }
     if (request.method !== 'POST' || !PATH_RE.test(path)) {
       return new Response('Not allowed', { status: 404 });
     }
+    if (isOff()) return new Response('Relay is off', { status: 503 });
     const key = request.headers.get('x-goog-api-key');
     if (!key) return new Response('Missing API key', { status: 401 });
     const body = await request.text();
+
+    const trace = crypto.randomUUID();
+    const t0 = Date.now();
+    let status = 'cancelled';
+    let logged = false;
+    const finish = () => {
+      if (logged) return;
+      logged = true;
+      log(JSON.stringify({ event: 'relay', trace, model: path.slice(14).split(':')[0], status, ms: Date.now() - t0 }));
+    };
 
     const upstreamAbort = new AbortController();
     request.signal?.addEventListener?.('abort', () => upstreamAbort.abort());
@@ -54,6 +68,7 @@ export function createProxy({ fetchImpl = (...a) => fetch(...a), heartbeatMs = 8
             signal: upstreamAbort.signal,
           });
 
+          status = up.status;
           if (!up.ok || !up.body) {
             const text = await up.text();
             let json = null;
@@ -89,6 +104,7 @@ export function createProxy({ fetchImpl = (...a) => fetch(...a), heartbeatMs = 8
           }
         } catch (e) {
           const timedOut = upstreamAbort.signal.reason?.message === 'proxy-timeout';
+          status = timedOut ? 504 : upstreamAbort.signal.aborted ? 'cancelled' : 502;
           send(
             timedOut
               ? errorEvent(504, 'Trạm trung chuyển hết thời gian chờ (gần 5 phút). App sẽ chạy tiếp từ câu cuối.', 'DEADLINE_EXCEEDED')
@@ -97,11 +113,14 @@ export function createProxy({ fetchImpl = (...a) => fetch(...a), heartbeatMs = 8
         } finally {
           clearInterval(timer);
           clearTimeout(deadline);
+          finish();
           closed = true;
           controller.close();
         }
       },
       cancel() {
+        status = 'cancelled';
+        finish();
         upstreamAbort.abort();
       },
     });
@@ -111,6 +130,7 @@ export function createProxy({ fetchImpl = (...a) => fetch(...a), heartbeatMs = 8
         'content-type': 'text/event-stream; charset=utf-8',
         'cache-control': 'no-cache, no-transform',
         'x-accel-buffering': 'no',
+        'x-trace-id': trace,
       },
     });
   };

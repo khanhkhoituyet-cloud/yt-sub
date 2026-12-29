@@ -303,4 +303,20 @@ describe('describeError', () => {
     expect(describeError(new TypeError('Failed to fetch')).kind).toBe('network');
     expect(describeError({ name: 'AbortError' }).kind).toBe('abort');
   });
+  it('403 vì video không công khai: báo về video, không bảo key sai', () => {
+    const e = describeError(apiErr(403, 'The caller does not have permission'));
+    expect(e.kind).toBe('video');
+    expect(e.message).toMatch(/riêng tư hoặc không công khai/);
+    expect(e.message).not.toMatch(/API key không hợp lệ/);
+  });
+  it('key sai thật thì vẫn báo key', () => {
+    expect(describeError(apiErr(400, 'API key not valid. Please pass a valid API key.')).kind).toBe('key');
+    expect(describeError(apiErr(403, 'Your API key was reported as leaked.')).kind).toBe('key');
+    expect(describeError(apiErr(401, 'Unauthorized')).kind).toBe('key');
+  });
+  it('video không công khai: dừng ngay, không thử lại', async () => {
+    const ai = fakeAi([{ error: apiErr(403, 'The caller does not have permission') }]);
+    await expect(transcribe({ ai, videoId: 'dQw4w9WgXcQ', sleep: noSleep })).rejects.toMatchObject({ kind: 'video' });
+    expect(ai.calls).toHaveLength(1);
+  });
 });

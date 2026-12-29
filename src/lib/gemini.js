@@ -128,6 +128,10 @@ export function describeError(err) {
   const status = statusOf(err);
   const msg = apiMessage(err);
   const detail = `\n(Chi tiết từ Gemini — ${shortReason(err)})`;
+  // Key đúng nhưng video không công khai thì Gemini cũng trả 403 với đúng câu này.
+  if (status === 403 && /caller does not have permission/i.test(msg)) {
+    return new TranscribeError('video', `Gemini không mở được video này. Có thể video đang để riêng tư hoặc không công khai, mà Gemini chỉ đọc được video công khai. Nếu video đã công khai thì kiểm tra lại key trong phần Cài đặt.${detail}`, err);
+  }
   if (/api key not valid|API_KEY_INVALID|unauthori[sz]ed/i.test(msg) || status === 401 || status === 403) {
     return new TranscribeError('key', `API key không hợp lệ hoặc chưa có quyền. Kiểm tra lại key trong phần Cài đặt.${detail}`, err);
   }

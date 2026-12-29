@@ -103,6 +103,30 @@ describe('proxy', () => {
     expect(got.map((s) => s.vi)).toEqual(['Xin chào', 'Vâng']);
   });
 
+  it('ghi một dòng log mỗi lượt, không lộ key hay nội dung', async () => {
+    const lines = [];
+    const run = async (fetchImpl) => {
+      const res = await createProxy({ fetchImpl, log: (l) => lines.push(l) })(new Request(`https://app.test${PATH}`, { method: 'POST', headers: { 'x-goog-api-key': 'KEY-BI-MAT' }, body: 'link-video' }));
+      await res.text();
+      return res;
+    };
+    const ok = await run(async () => slowUpstream([ev('0:01|0:02|a|a|a\n')], 1));
+    await run(async () => new Response('{}', { status: 429 }));
+    await run(async () => { throw new Error('mất mạng'); });
+    const logs = lines.map((l) => JSON.parse(l));
+    expect(logs.map((l) => l.status)).toEqual([200, 429, 502]);
+    expect(logs[0]).toMatchObject({ event: 'relay', model: 'gemini-4-hydrogen', trace: ok.headers.get('x-trace-id') });
+    expect(lines.join()).not.toMatch(/KEY-BI-MAT|link-video/);
+  });
+
+  it('tắt khẩn cấp: không gọi Google, app chuyển sang gọi thẳng', async () => {
+    const fetchImpl = vi.fn();
+    const h = createProxy({ fetchImpl, isOff: () => true });
+    expect((await h(post())).status).toBe(503);
+    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(await pickBaseUrl('https://app.test', (u) => h(new Request(u)))).toBeUndefined();
+  });
+
   it('pickBaseUrl: có trạm thì dùng, không có thì gọi thẳng', async () => {
     const h = createProxy();
     expect(await pickBaseUrl('https://app.test', (u) => h(new Request(u)))).toBe('https://app.test/api/g');
