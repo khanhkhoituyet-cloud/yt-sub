@@ -1,4 +1,16 @@
-# P02 (lần 2) · Ví dụ cho sổ lỗi phụ đề
+# P02 · Ví dụ cho sổ lỗi phụ đề
+
+**Kết luận sau ba bài thử: ở việc ghi sổ lỗi, 5 ví dụ giúp thật, đã xác nhận trên holdout 65 mục.**
+
+| Bài thử | Holdout | Không ví dụ | Có ví dụ | Đạt mức đặt trước? |
+| --- | --- | --- | --- | --- |
+| [Phân loại báo lỗi](../p02/README.md) | 24 | 65/72 | 64/72 | Không |
+| Sổ lỗi, lượt đầu (trang này) | 24 | 41/72 | 49/72 | Không, sát mức |
+| [Sổ lỗi, lượt xác nhận](confirm/README.md) | 65 | 43/195 | **98/195** | **Đạt**, tăng 28 điểm phần trăm |
+
+Hai lượt sổ lỗi dùng cùng prompt, cùng 5 ví dụ. Mức đạt của lượt xác nhận khác lượt đầu và được chốt trước khi có dữ liệu. Ở lượt đầu, viết quy ước thành luật (62/72) còn tốt hơn thêm ví dụ.
+
+## Lượt đầu
 
 **Kết quả: 5 ví dụ giúp hơn một chút (49/72 so với 41/72) nhưng chưa đạt mức mình đặt trước. Viết quy ước thành luật giúp nhiều hơn hẳn (62/72).**
 
