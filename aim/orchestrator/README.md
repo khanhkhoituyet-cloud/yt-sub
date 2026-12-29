@@ -63,12 +63,20 @@ Worker chỉ đọc và trả kết quả, không ghi gì ra ngoài, nên gọi 
 
 | Câu hỏi | Người chấm "có" | Model chấm "có" | Trùng nhau | Kappa |
 | --- | --- | --- | --- | --- |
-| Lỗi có thật? | 30/30 | 17/30 | 57% | 0,00 |
-| Câu đề xuất đúng? | 29/30 | 24/30 | 83% | 0,24 |
+| Lỗi có thật? | 25/30 | 17/30 | 73% (22/30) | 0,41 |
+| Câu đề xuất đúng? | 27/30 | 24/30 | 90% (27/30) | 0,62 |
 
-- Điểm của người ngày 29/12/2026 là **một câu trả lời chung cho cả 30 câu** (đúng hết ở cả hai cột), không phải chấm từng câu. Sau đó câu 6 được sửa thành "đề xuất sai", sau khi trợ lý AI chỉ ra câu này. Các điểm khác ghi lại nguyên như vậy.
-- Cột đầu chấm "có" cho mọi câu nên kappa luôn bằng 0. Cột sau có 0,24 chỉ nhờ một câu đã được chỉ sẵn. Hai số này chưa nói được model chấm giỏi hay dở.
-- **Kết luận: chưa hiệu chỉnh xong**, chưa được dùng điểm của model để tự quyết. Cần một lượt chấm từng câu, có thể kèm người thứ hai.
+**Đọc kết quả thế nào**
+
+- **Câu đề xuất đúng hay không: tạm tin được model.** Hai bên khá khớp.
+- **Lỗi có thật hay không: chưa để model tự quyết.** Cả 8 câu lệch đều cùng một kiểu: người nói có lỗi, model nói không. Model gạt đi quá tay, giống lỗi đã thấy ở file ramen.
+- **Đã sửa theo kết quả này:** ý nào bị model gạt thì đưa vào danh sách `for_human` cho người xem, không bỏ im lặng nữa. Có test.
+
+**Điểm của người được ghi thế nào**
+
+- Một người chấm từng câu ngày 29/12/2026. Lượt này thay cho một câu trả lời chung cho cả 30 câu trước đó.
+- Trước khi chấm, người chấm đã được chỉ ra câu 6 có vấn đề và được nhắc rằng có câu dịch đã đúng sẵn. Không được cho xem điểm của model.
+- Câu 2, 13, 18, 21 người chấm ghi "dịch đúng rồi, đề xuất không cần". Mình hiểu là không có lỗi, còn câu đề xuất không sai. Nếu tính các đề xuất đó là sai thì cột sau còn 83%, kappa 0,51.
 
 ## Còn hạn chế
 
@@ -77,4 +85,4 @@ Worker chỉ đọc và trả kết quả, không ghi gì ra ngoài, nên gọi 
 - Token là ước lượng theo độ dài chữ.
 - "Báo nhầm" 2 lần đều là góp ý có lý về câu mình không cài lỗi (dòng 2 của bank và hike).
 
-Chạy test: `node --test aim/orchestrator/test/orchestrator.test.mjs` (13 test).
+Chạy test: `node --test aim/orchestrator/test/orchestrator.test.mjs` (14 test).

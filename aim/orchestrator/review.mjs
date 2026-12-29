@@ -150,7 +150,9 @@ export async function orchestrated(c, deps, ctx) {
   const merged = merge(c, reports);
   ctx.trace.add('merge', { findings: merged.findings, dropped: merged.dropped });
   const checked = await evaluate(c, merged.findings, deps, ctx);
-  return { status: failed.length || !checked.complete ? 'partial' : 'complete', findings: checked.findings, dropped: merged.dropped, failed, skipped_kinds: skipped, before: merged.findings, rounds: checked.rounds };
+  // So với người, model chấm hay gạt nhầm lỗi có thật. Ý bị gạt được đưa cho người xem, không bỏ im lặng.
+  const forHuman = merged.findings.filter((f) => !checked.findings.some((k) => k.line === f.line));
+  return { status: failed.length || !checked.complete ? 'partial' : 'complete', findings: checked.findings, for_human: forHuman, dropped: merged.dropped, failed, skipped_kinds: skipped, before: merged.findings, rounds: checked.rounds };
 }
 
 // Chấm rồi sửa, tối đa LIMITS.rounds vòng. Trả bản điểm cao nhất, không phải bản cuối.

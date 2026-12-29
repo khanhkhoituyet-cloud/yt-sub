@@ -96,6 +96,13 @@ test('O03: vòng chấm tối đa 3, giữ bản tốt nhất chứ không phả
   assert.deepEqual([r.rounds.length, r.findings.length], [2, 2]);
 });
 
+test('O03: ý bị người chấm gạt đi được đưa cho người xem', async () => {
+  const judge = [{ scores: [{ line: 1, real: true, fix_ok: true, feedback: '' }, { line: 2, real: false, fix_ok: true, feedback: 'văn phong' }] }, ok(1)];
+  const { models, ctx } = setup({ lead: [plan(2), { findings: [f(1)] }], workers: [[{ findings: [f(1)] }], [{ findings: [f(2)] }], [none]], judge });
+  const r = await orchestrated(c, { models }, ctx);
+  assert.deepEqual([r.findings.map((x) => x.line), r.for_human.map((x) => x.line)], [[1], [2]]);
+});
+
 test('O03: người sửa không được thêm ý mới', async () => {
   const { models, ctx } = setup({ lead: [{ findings: [f(1), f(2)] }], judge: [{ scores: [{ line: 1, real: true, fix_ok: false, feedback: 'x' }] }, ok(1)] });
   const r = await evaluate(c, [f(1)], { models }, ctx);
