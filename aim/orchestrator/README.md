@@ -57,7 +57,18 @@ Worker chỉ đọc và trả kết quả, không ghi gì ra ngoài, nên gọi 
 
 Ở file ramen, dòng 8 là lỗi cài sẵn: tên món bị gọi khác với phần còn lại. Lần 1, worker tìm ra lỗi này. Người chấm (cũng là model) lại nói đó là chuyện văn phong nên bỏ đi. Điểm tăng từ 0,85 lên 1,0 nhưng kết quả thật ra kém hơn. Vì vậy điểm của model chấm chưa đủ tin cho tới khi so với người.
 
-[calibration/dk.csv](calibration/dk.csv) có 30 câu để mình tự chấm. Model đã chấm riêng trong `judge.json`. Chấm xong thì chạy `node aim/orchestrator/calibration/agree.mjs` để xem hai bên trùng bao nhiêu. **Hiện chưa có điểm của người**, nên mục này mới xong một phần.
+### So với điểm của người
+
+[calibration/dk.csv](calibration/dk.csv) có 30 câu, mỗi câu hai cột cho người chấm. Model chấm riêng trong `calibration/judge.json`. So hai bên: `node aim/orchestrator/calibration/agree.mjs`.
+
+| Câu hỏi | Người chấm "có" | Model chấm "có" | Trùng nhau | Kappa |
+| --- | --- | --- | --- | --- |
+| Lỗi có thật? | 30/30 | 17/30 | 57% | 0,00 |
+| Câu đề xuất đúng? | 30/30 | 24/30 | 80% | 0,00 |
+
+- Điểm của người ngày 29/12/2026 là **một câu trả lời chung cho cả 30 câu** (đúng hết ở cả hai cột), không phải chấm từng câu. Ghi lại nguyên như vậy, không chỉnh.
+- Khi một bên chấm giống nhau cho mọi câu thì kappa luôn bằng 0. Nên số này chưa nói được model chấm giỏi hay dở.
+- **Kết luận: chưa hiệu chỉnh xong**, chưa được dùng điểm của model để tự quyết. Cần một lượt chấm từng câu, có thể kèm người thứ hai.
 
 ## Còn hạn chế
 
